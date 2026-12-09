@@ -23,7 +23,7 @@ Deterministic tooling supplies the numbers. The Custom Validator MCP server (`mc
 
 ## Tools and data
 - Validator MCP: `validate_draft`, `validate_dita`, `check_terminology`.
-- Local RAG: keyword BM25 index over `samples/knowledge-base/*.md`, top 3 chunks, no cloud services.
+- Local RAG: keyword BM25 index over `01-samples/knowledge-base/*.md`, top 3 chunks, no cloud services.
 - GitHub: source of truth. Pipeline output is committed to a branch and opened as a pull request.
 
 ## Success criteria
@@ -66,9 +66,9 @@ Technical writers and product teams spend excessive manual effort converting uns
 - **Documentation Reviewers & Content Leads:** Receive deterministic pre-review readiness scores and source-traceability checks prior to human approval.
 
 ### 3. Input Sources
-- **Unstructured Demo Transcripts:** Raw spoken walkthroughs containing timestamps, speaker labels, and conversational filler (e.g., `samples/sample-2-supply-chain-transcript.txt`).
-- **Legacy Wiki Pages & Marketing Blurbs:** Outdated internal notes and promotional copy containing deprecated branding (`AcmeCloud`), passive voice, and unresolved `[TODO]` tags (e.g., `samples/sample-1-customer-support-wiki.md`).
-- **Verified Knowledge Base (Local RAG Ground Truth):** `samples/knowledge-base/product-facts.md` and `samples/terms.csv`.
+- **Unstructured Demo Transcripts:** Raw spoken walkthroughs containing timestamps, speaker labels, and conversational filler (e.g., `01-samples/sample-2-supply-chain-transcript.txt`).
+- **Legacy Wiki Pages & Marketing Blurbs:** Outdated internal notes and promotional copy containing deprecated branding (`AcmeCloud`), passive voice, and unresolved `[TODO]` tags (e.g., `01-samples/sample-1-customer-support-wiki.md`).
+- **Verified Knowledge Base (Local RAG Ground Truth):** `01-samples/knowledge-base/product-facts.md` and `01-samples/terms.csv`.
 
 ### 4. Expected Output
 - **Structured First Draft (`outputs/draft-v1.md`):** Task-based Markdown topic grounded in `[KB-XX]` source facts.

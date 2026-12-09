@@ -11,7 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-KB_DIR = REPO / "samples" / "knowledge-base"
+KB_DIR = REPO / "01-samples" / "knowledge-base"
 STORE = REPO / "rag" / "vector-store.json"
 MAX_WORDS = 350
 STOPWORDS = {

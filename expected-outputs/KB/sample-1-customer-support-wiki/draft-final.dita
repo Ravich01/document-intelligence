@@ -35,7 +35,28 @@
     <section>
       <title>Troubleshooting</title>
     <p>Standard and Pro tiers do not create a Tier 2 queue item when escalation is attempted.</p>
+    <p>---</p>
+    <p><b>Source Type:</b> Product Leadership &amp; PMM Strategy Sync <b>Module:</b> Northwind Support Hub (v8.5 Preview) <b>Status:</b> Approved Product Change — Update Positioning, Messaging House &amp; User Docs</p>
+    <p>---</p>
+    </section>
+    <section>
+      <title>1. What Changed in the Product</title>
+    <p>Previously (v8.4), Northwind Support Hub was positioned as a structured <b>manual escalation workflow</b> for <b>Enterprise</b> SLA accounts—requiring Tier 1 agents to triage tickets in <codeph>Agent Console &gt; Ticket Queue</codeph>, select the red flame icon, route tickets to <codeph>Tier 2 Engineering</codeph>, and manually send canned template <codeph>ESC-99</codeph>.</p>
+    <p>Starting in <b>v8.5</b>, we are replacing manual Tier 1 triage with <b>Autonomous Resolution Agents</b> and expanding access beyond Enterprise:</p>
+    <ul>
+      <li><p><b>Tier Expansion:</b> Automated triage and self-service deflection are now included in <b>both Pro and Enterprise</b> tiers (retiring the Enterprise-only gate for routine escalations).</p></li>
+      <li><p><b>Autonomous Deflection First:</b> Incoming portal and chat issues are automatically diagnosed against verified <codeph>[KB-XX]</codeph> product runbooks before reaching a human queue—resolving <b>65% of routine configuration and API errors</b> without Tier 1 agent intervention.</p></li>
+      <li><p><b>One-Click Diagnostic Bundles:</b> When an issue still requires <codeph>Tier 2 Engineering</codeph>, Northwind Support Hub automatically attaches live environment logs and reproduction steps to the escalation payload, retiring manual canned response <codeph>ESC-99</codeph> in favor of live status tracking.</p></li>
+      <li><p><b>Target Buyer Shift:</b> Primary buyer shifts from <b>Tier 1 Support Team Leads</b> (focused on manual queue routing) to <b>VP of Customer Experience &amp; Head of Support Operations</b> (focused on ticket deflection, MTTR reduction, and scaling support without adding headcount).</p></li>
+    </ul>
+    </section>
+    <section>
+      <title>2. Raw PMM Notes (Needs Cleanup &amp; Re-Positioning)</title>
+    <ul>
+      <li><p>Note to PMM: Stop calling Northwind Support Hub an "escalation routing tool for Enterprise teams." That pigeonholes us as a basic ticketing add-on!</p></li>
+      <li><p>We are now competing directly with AI-first support platforms by preventing tickets from ever hitting Tier 2.</p></li>
+      <li><p>[TODO: Update <codeph>product-facts.md</codeph> chunk `<codeph> to reflect Pro + Enterprise availability and retirement of </codeph>ESC-99` before running the final validator.]</p></li>
+    </ul>
     </section>
   </body>
 </topic>
-<!-- approved=true -->

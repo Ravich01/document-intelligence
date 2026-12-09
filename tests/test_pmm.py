@@ -36,7 +36,7 @@ Select Forgot password and open the reset link within 30 minutes. [KB-02]
 If five failed sign-in attempts lock your account, wait 15 minutes before you try again. [KB-01]
 """
 
-FACTS = REPO / "samples" / "knowledge-base" / "product-facts.md"
+FACTS = REPO / "01-samples" / "knowledge-base" / "product-facts.md"
 
 
 def test_every_pmm_type_has_its_sections_and_a_gap():

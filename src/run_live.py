@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Run the live Claude pipeline (src/run_pipeline.py) on the Confluence inputs and arrange the output
-into the draftbase/ layout:
+into the 02-draftbase/ layout:
 
-  draftbase/KB/draft-kb-<module>/draft-<name>/draft-final.md, draft-final.dita
-  draftbase/KB/draft-kb-<module>/draft-<name>/drafts/draft-v*.md, review-report.json
+  02-draftbase/KB/draft-kb-<module>/draft-<name>/draft-final.md, draft-final.dita
+  02-draftbase/KB/draft-kb-<module>/draft-<name>/drafts/draft-v*.md, review-report.json
 
 Needs ANTHROPIC_API_KEY in the environment. Each input takes a few minutes and costs API tokens.
 """
@@ -19,7 +19,7 @@ import run_pipeline  # noqa: E402
 from feed_layout import find_input, kb_draft_dir  # noqa: E402
 from outputs import archive_previous  # noqa: E402
 
-KB_OUT = REPO / "draftbase" / "KB"
+KB_OUT = REPO / "02-draftbase" / "KB"
 STAGING = REPO / ".live-staging"
 
 INPUTS = (  # (name, input file stem, query)
@@ -37,7 +37,7 @@ INPUTS = (  # (name, input file stem, query)
 
 
 def arrange(stage: Path, out: Path) -> None:
-    """Move the pipeline's flat files into draftbase/KB/<name>/ with the drafts/ layout."""
+    """Move the pipeline's flat files into 02-draftbase/KB/<name>/ with the drafts/ layout."""
     final_md = stage / "draft-final-branded.md"
     final_text = final_md.read_text(encoding="utf-8")
     archive_previous(out, final_text)
@@ -53,7 +53,7 @@ def main() -> None:
     for name, stem, query in INPUTS:
         source = find_input(stem)
         if source is None:
-            print(f"SKIP {name}: no samples/feed-*/{stem}.* found", flush=True)
+            print(f"SKIP {name}: no 01-samples/feed-*/{stem}.* found", flush=True)
             continue
         stage = STAGING / name
         if stage.exists():

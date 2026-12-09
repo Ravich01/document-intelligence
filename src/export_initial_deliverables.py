@@ -13,9 +13,9 @@ import markdown
 
 
 REPO = Path(__file__).resolve().parent.parent
-DRAFTBASE = REPO / "draftbase"
-SAMPLES = REPO / "samples"
-OUT = REPO / "initialdeliverables"
+DRAFTBASE = REPO / "02-draftbase"
+SAMPLES = REPO / "01-samples"
+OUT = REPO / "03-initialdeliverables"
 
 sys.path.insert(0, str(REPO / "src"))
 
@@ -131,6 +131,66 @@ def write_formats(source: Path, destination: Path, title: str) -> Path:
 
 
 ACCENTS = ("#2e7d32", "#ef6c00", "#1565c0", "#6a1b9a", "#00838f", "#ad1457")
+
+
+def render_tile_page(title: str, subtitle: str, tiles: list[tuple[str, str, str]], accent_key: list[str]) -> str:
+    """Square link tiles (same card style as the release-notes index). tiles: (label, href, desc)."""
+    cards = []
+    for label, href, desc in tiles:
+        accent = ACCENTS[accent_key.index(desc) % len(ACCENTS)]
+        cards.append(
+            f'<a class="tile" href="{html_lib.escape(href)}" style="--accent: {accent}">'
+            f'<span class="label">{html_lib.escape(label)}</span>'
+            f'<span class="desc">{html_lib.escape(desc)}</span>'
+            f'<span class="open">Open &rarr;</span></a>'
+        )
+    return (
+        "<!doctype html><html><head><meta charset=\"utf-8\">"
+        f"<title>{html_lib.escape(title)}</title><style>{CSS}</style></head><body>"
+        f"<main class=\"page\"><h1>{html_lib.escape(title)}</h1>"
+        f"<p class=\"sub\">{html_lib.escape(subtitle)}</p>"
+        f"<div class=\"grid\">{''.join(cards)}</div></main></body></html>"
+    )
+
+
+def write_indexes() -> None:
+    """Square-tile index pages: one per module folder, one per area, and one at the top of 03-initialdeliverables/."""
+    top_tiles = []
+    for area in ("KB", "PMM"):
+        area_dir = OUT / area
+        if not area_dir.is_dir():
+            continue
+        module_dirs = sorted(d for d in area_dir.iterdir() if d.is_dir())
+        area_label = "Knowledge Base" if area == "KB" else "Product Marketing"
+        area_tiles = []
+        for module_dir in module_dirs:
+            docs = sorted(f for f in module_dir.glob("*.html") if f.name != "index.html")
+            if not docs:
+                continue
+            doc_tiles = [(f.stem.replace("initial-", "", 1), urllib.parse.quote(f.name), module_dir.name) for f in docs]
+            module_html = render_tile_page(
+                f"{area_label}: {module_dir.name}",
+                "Approved documents in this module.",
+                doc_tiles,
+                [module_dir.name],
+            )
+            (module_dir / "index.html").write_text(module_html, encoding="utf-8")
+            area_tiles.append((module_dir.name, urllib.parse.quote(f"{module_dir.name}/index.html"), area))
+        consolidated = area_dir / f"{area.lower()}-consolidated.html"
+        if consolidated.exists():
+            area_tiles.insert(0, (f"All {area_label} documents", urllib.parse.quote(consolidated.name), area))
+        if area_tiles:
+            (area_dir / "index.html").write_text(
+                render_tile_page(f"Northwind App {area_label}", "Choose a module or the full consolidated view.",
+                                 area_tiles, [area]),
+                encoding="utf-8",
+            )
+            top_tiles.append((f"{area_label}", urllib.parse.quote(f"{area}/index.html"), "Area"))
+    if top_tiles:
+        (OUT / "index.html").write_text(
+            render_tile_page("Northwind App initial deliverables", "Choose an area.", top_tiles, ["Area"]),
+            encoding="utf-8",
+        )
 
 
 def write_consolidated(area: str, documents: list[tuple[str, str, str, Path]]) -> Path:
@@ -299,6 +359,7 @@ def main() -> None:
     for area in ("KB", "PMM"):
         if consolidated[area]:
             write_consolidated(area, consolidated[area])
+    write_indexes()
     propagate_to_initialdeliverables()
     print(f"Exported {exported} approved deliverables to {(OUT).relative_to(REPO)}")
 

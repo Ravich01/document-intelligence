@@ -36,9 +36,9 @@ If Settings is unavailable, confirm workspace access. [KB-01]
 
 
 def test_module_generator_creates_five_unapproved_drafts_per_module(tmp_path):
-    kb_root = tmp_path / "draftbase" / "KB"
-    pmm_root = tmp_path / "draftbase" / "PMM"
-    facts_path = tmp_path / "samples" / "knowledge-base" / "facts.md"
+    kb_root = tmp_path / "02-draftbase" / "KB"
+    pmm_root = tmp_path / "02-draftbase" / "PMM"
+    facts_path = tmp_path / "01-samples" / "knowledge-base" / "facts.md"
     facts_path.parent.mkdir(parents=True)
     facts_path.write_text("<!-- KB-01 -->\n## Workspace\nAdministrators can configure a workspace.\n", encoding="utf-8")
 
@@ -47,7 +47,7 @@ def test_module_generator_creates_five_unapproved_drafts_per_module(tmp_path):
         drafts_dir.mkdir(parents=True)
         (drafts_dir / "draft-v2.md").write_text(KB_DRAFT, encoding="utf-8")
         (drafts_dir / "review-report.json").write_text(
-            json.dumps({"facts_source": "samples/knowledge-base/facts.md"}),
+            json.dumps({"facts_source": "01-samples/knowledge-base/facts.md"}),
             encoding="utf-8",
         )
 

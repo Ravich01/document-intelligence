@@ -10,7 +10,7 @@ Stages:
   6. Status is set for human review. Nothing publishes automatically.
 
 Usage:
-  python src/run_pipeline.py --source samples/sample-1-transcript.txt \
+  python src/run_pipeline.py --source 01-samples/sample-1-transcript.txt \
       --query "sign in and export a project in Northwind App" --out outputs/KB/sample-1
 """
 import argparse

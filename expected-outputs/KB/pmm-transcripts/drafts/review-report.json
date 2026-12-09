@@ -1,7 +1,7 @@
 {
   "sample": "pmm-transcripts",
-  "source": "samples/pmm-transcripts.txt",
-  "facts_source": "samples/knowledge-base/product-facts.md",
+  "source": "01-samples/pmm-transcripts.txt",
+  "facts_source": "01-samples/knowledge-base/product-facts.md",
   "retrieved_chunks": [
     "KB-01",
     "KB-02",

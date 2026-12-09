@@ -35,10 +35,10 @@ def _write(scope: str, report: dict) -> None:
 
 def sync_sample_inventory() -> dict:
     """Record newly available prose inputs for the grammar reviewer."""
-    report = _load("samples")
+    report = _load("01-samples")
     current_files = sorted(
         path.relative_to(REPO).as_posix()
-        for path in (REPO / "samples").rglob("*")
+        for path in (REPO / "01-samples").rglob("*")
         if path.is_file()
         and path.suffix.lower() in TEXT_SUFFIXES
         and path.name != REPORT_NAME
@@ -50,7 +50,7 @@ def sync_sample_inventory() -> dict:
         report["status"] = "pending_review"
     elif report.get("status") == "pending_review":
         report["status"] = "reviewed"
-    _write("samples", report)
+    _write("01-samples", report)
     return report
 
 
@@ -102,22 +102,22 @@ def propagate_entries(upstream_scope: str, downstream_scope: str) -> dict:
 
 
 def propagate_to_draftbase() -> dict:
-    return _carry_entries("samples", "draftbase")
+    return _carry_entries("01-samples", "02-draftbase")
 
 
 def propagate_to_initialdeliverables() -> dict:
-    sample_report = _load("samples")
-    draftbase_report = _load("draftbase")
+    sample_report = _load("01-samples")
+    draftbase_report = _load("02-draftbase")
     # Carry the full lineage even when draftbase has not yet been refreshed.
-    target = _load("initialdeliverables")
+    target = _load("03-initialdeliverables")
     inherited = target.setdefault("inherited_entries", [])
     known = {_entry_key(item) for item in inherited}
     for entry in [*sample_report.get("inherited_entries", []), *sample_report.get("entries", [])]:
-        entry.setdefault("origin_scope", "samples")
+        entry.setdefault("origin_scope", "01-samples")
         entry.setdefault("origin_file", entry.get("file", ""))
-        entry["available_in"] = "initialdeliverables"
+        entry["available_in"] = "03-initialdeliverables"
         if _entry_key(entry) not in known:
             inherited.append(entry)
             known.add(_entry_key(entry))
-    _write("initialdeliverables", target)
-    return _carry_entries("draftbase", "initialdeliverables")
+    _write("03-initialdeliverables", target)
+    return _carry_entries("02-draftbase", "03-initialdeliverables")

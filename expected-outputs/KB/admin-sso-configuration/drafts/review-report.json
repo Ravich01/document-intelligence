@@ -1,7 +1,7 @@
 {
   "sample": "admin-sso-configuration",
-  "source": "samples/engineering-transcripts/admin-sso-configuration.txt",
-  "facts_source": "samples/knowledge-base/product-access.md",
+  "source": "01-samples/engineering-transcripts/admin-sso-configuration.txt",
+  "facts_source": "01-samples/knowledge-base/product-access.md",
   "retrieved_chunks": [
     "KB-01",
     "KB-02",

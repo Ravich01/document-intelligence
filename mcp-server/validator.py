@@ -1,7 +1,7 @@
 """Deterministic validator MCP server (FastMCP). Reads the repo's real knowledge-base files.
 
-- Terms: samples/knowledge-base/terminology.csv (columns: old,new,kind)
-- KB chunks: samples/knowledge-base/product-facts.md, delimited by <!-- KB-NN --> markers
+- Terms: 01-samples/knowledge-base/terminology.csv (columns: old,new,kind)
+- KB chunks: 01-samples/knowledge-base/product-facts.md, delimited by <!-- KB-NN --> markers
 
 Run: python mcp-server/validator.py  (stdio transport)
 """

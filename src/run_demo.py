@@ -40,7 +40,7 @@ class DemoSample:
     required_chunks: tuple[str, ...]
     title: str
     sections: tuple[tuple[str, tuple[str, ...]], ...]
-    facts_path: str = "samples/knowledge-base/product-facts.md"
+    facts_path: str = "01-samples/knowledge-base/product-facts.md"
     final_markdown_name: str = "draft-final.md"
     final_dita_name: str = "draft-final.dita"
 
@@ -48,7 +48,7 @@ class DemoSample:
 SAMPLES = (
     DemoSample(
         name="sample-1-customer-support-wiki",
-        source="samples/sample-1-customer-support-wiki.md",
+        source="01-samples/sample-1-customer-support-wiki.md",
         query="Northwind Support Hub Enterprise SLA ticket escalation Tier 2 ESC-99",
         required_chunks=("KB-02",),
         title="Escalate a Northwind Support Hub ticket",
@@ -72,11 +72,11 @@ SAMPLES = (
                 "Standard and Pro tiers do not create a Tier 2 queue item when escalation is attempted. [KB-02]",
             )),
         ),
-        facts_path="samples/knowledge-base/product-access.md",
+        facts_path="01-samples/knowledge-base/product-access.md",
     ),
     DemoSample(
         name="sample-2-supply-chain-transcript",
-        source="samples/sample-2-supply-chain-transcript.txt",
+        source="01-samples/sample-2-supply-chain-transcript.txt",
         query="Supply Chain low stock Warehouse Rules SKU bulk CSV 5 MB $10,000 Finance Manager",
         required_chunks=("KB-03",),
         title="Review Northwind Supply Chain low-stock reordering",
@@ -100,11 +100,11 @@ SAMPLES = (
                 "A bulk upload larger than 5 MB returns 413 Payload Too Large. [KB-03]",
             )),
         ),
-        facts_path="samples/knowledge-base/product-access.md",
+        facts_path="01-samples/knowledge-base/product-access.md",
     ),
     DemoSample(
         name="sample-3-retail-marketing",
-        source="samples/sample-3-retail-marketing.txt",
+        source="01-samples/sample-3-retail-marketing.txt",
         query="Northwind Retail POS Sync barcode scan inventory 2 seconds iOS 16 Android 13 curbside offline",
         required_chunks=("KB-04",),
         title="Review Northwind Retail POS Sync capabilities",
@@ -128,11 +128,11 @@ SAMPLES = (
                 "When store Wi-Fi disconnects, the POS app queues sales locally and syncs them after connectivity returns. [KB-04]",
             )),
         ),
-        facts_path="samples/knowledge-base/product-access.md",
+        facts_path="01-samples/knowledge-base/product-access.md",
     ),
     DemoSample(
         name="sample-4-finance-wiki",
-        source="samples/sample-4-finance-wiki.md",
+        source="01-samples/sample-4-finance-wiki.md",
         query="Finance month-end invoice reconciliation 2% $50 Finance_Controller CSV PDF",
         required_chunks=("KB-05",),
         title="Review Northwind Finance invoice reconciliation",
@@ -157,11 +157,11 @@ SAMPLES = (
                 "A variance above $50 requires manual review and approval by a user with the Finance_Controller role. [KB-05]",
             )),
         ),
-        facts_path="samples/knowledge-base/product-access.md",
+        facts_path="01-samples/knowledge-base/product-access.md",
     ),
     DemoSample(
         name="sample-5-admin-transcript",
-        source="samples/sample-5-admin-transcript.txt",
+        source="01-samples/sample-5-admin-transcript.txt",
         query="Admin Center SAML 2.0 Single Sign-On Organization Owner Metadata URL role mapping",
         required_chunks=("KB-06",),
         title="Configure Northwind Admin Center single sign-on",
@@ -186,11 +186,11 @@ SAMPLES = (
                 "Role mapping changes take effect on the user's next sign-in. [KB-06]",
             )),
         ),
-        facts_path="samples/knowledge-base/product-access.md",
+        facts_path="01-samples/knowledge-base/product-access.md",
     ),
     DemoSample(
         name="general-kb-inputs",
-        source="samples/engineering-transcripts/general-kb-inputs.txt",
+        source="01-samples/engineering-transcripts/general-kb-inputs.txt",
         query="sign in Northwind App work email password two-step verification authenticator export project CSV PDF rows",
         required_chunks=("KB-01", "KB-03", "KB-05"),
         title="Sign in and export a project in the Northwind App",
@@ -221,7 +221,7 @@ SAMPLES = (
     ),
     DemoSample(
         name="sample-2-wiki",
-        source="samples/sample-2-wiki.md",
+        source="01-samples/sample-2-wiki.md",
         query="forgot password reset link sign in Northwind App 30 minutes Forgot password work email",
         required_chunks=("KB-01", "KB-02"),
         title="Reset a forgotten password in the Northwind App",
@@ -248,7 +248,7 @@ SAMPLES = (
     ),
     DemoSample(
         name="pmm-transcripts",
-        source="samples/pmm-transcripts.txt",
+        source="01-samples/pmm-transcripts.txt",
         query="export project CSV PDF 10,000 rows sign in work email password",
         required_chunks=("KB-05",),
         title="Export a project from the Northwind App",
@@ -279,15 +279,15 @@ SAMPLES = (
 # Confluence inputs (ProductInputs space, folder 163881). Each reuses the section set of the
 # matching demo input, with its own name, source file, and PMM document type.
 CONFLUENCE_INPUTS = (
-    ("customer-support-ticket-escalation", "samples/wiki/customer-support-ticket-escalation.md",
+    ("customer-support-ticket-escalation", "01-samples/wiki/customer-support-ticket-escalation.md",
      "sample-1-customer-support-wiki", "launch-brief"),
-    ("finance-month-end-reconciliation", "samples/wiki/finance-month-end-reconciliation.md",
+    ("finance-month-end-reconciliation", "01-samples/wiki/finance-month-end-reconciliation.md",
      "sample-4-finance-wiki", "launch-brief"),
-    ("supply-chain-low-stock-reorder", "samples/engineering-transcripts/supply-chain-low-stock-reorder.txt",
+    ("supply-chain-low-stock-reorder", "01-samples/engineering-transcripts/supply-chain-low-stock-reorder.txt",
      "sample-2-supply-chain-transcript", "sales-one-pager"),
-    ("admin-sso-configuration", "samples/engineering-transcripts/admin-sso-configuration.txt",
+    ("admin-sso-configuration", "01-samples/engineering-transcripts/admin-sso-configuration.txt",
      "sample-5-admin-transcript", "sales-one-pager"),
-    ("retail-pos-sync-marketing", "samples/pmm-scripts/retail-pos-sync-marketing.txt",
+    ("retail-pos-sync-marketing", "01-samples/pmm-scripts/retail-pos-sync-marketing.txt",
      "sample-3-retail-marketing", "datasheet"),
 )
 _BASE = {sample.name: sample for sample in SAMPLES}
@@ -393,10 +393,10 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
 
     try:
         for sample in SAMPLES:
-            # Look the input up by file stem under samples/feed-*/ (the sample's declared path may be stale).
+            # Look the input up by file stem under 01-samples/feed-*/ (the sample's declared path may be stale).
             source_path = find_input(Path(sample.source).stem)
             if source_path is None:
-                print(f"SKIP {sample.name}: no samples/feed-*/{Path(sample.source).stem}.* (renamed or moved?)")
+                print(f"SKIP {sample.name}: no 01-samples/feed-*/{Path(sample.source).stem}.* (renamed or moved?)")
                 skipped.append(sample.name)
                 continue
             source_text = source_path.read_text(encoding="utf-8")
@@ -538,11 +538,11 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
     summary = {
         "offline": True,
         "elapsed_seconds": round(elapsed, 3),
-        "samples": summaries,
+        "01-samples": summaries,
         "skipped_inputs": skipped,
         "cross_document_terminology": cross_document,
     }
-    summary_path = output_dir.parent / "run-summary.json"  # draftbase/run-summary.json
+    summary_path = output_dir.parent / "run-summary.json"  # 02-draftbase/run-summary.json
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     for sample in SAMPLES:
@@ -564,8 +564,8 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", default="draftbase/KB", help="KB output directory (relative to repo root)")
-    parser.add_argument("--pmm-out", default="draftbase/PMM", help="PMM output directory (relative to repo root)")
+    parser.add_argument("--out", default="02-draftbase/KB", help="KB output directory (relative to repo root)")
+    parser.add_argument("--pmm-out", default="02-draftbase/PMM", help="PMM output directory (relative to repo root)")
     parser.add_argument("--expected-out", default="expected-outputs", help="Reference snapshot directory (relative to repo root)")
     args = parser.parse_args()
     run(REPO / args.out, REPO / args.expected_out, REPO / args.pmm_out)

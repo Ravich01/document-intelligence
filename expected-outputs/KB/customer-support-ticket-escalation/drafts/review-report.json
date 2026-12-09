@@ -1,7 +1,7 @@
 {
   "sample": "customer-support-ticket-escalation",
-  "source": "samples/wiki/customer-support-ticket-escalation.md",
-  "facts_source": "samples/knowledge-base/product-access.md",
+  "source": "01-samples/wiki/customer-support-ticket-escalation.md",
+  "facts_source": "01-samples/knowledge-base/product-access.md",
   "retrieved_chunks": [
     "KB-01",
     "KB-02",
@@ -10,11 +10,7 @@
     "KB-06"
   ],
   "status": "PENDING_HUMAN_APPROVAL",
-  "named_gaps": [
-    "Last updated: [MISSING INFO - NEED HUMAN]",
-    "- Agent role or permission required to escalate: [MISSING INFO - NEED HUMAN]",
-    "- **Customer is on a Standard or Pro tier.** Resolution: [MISSING INFO - NEED HUMAN]"
-  ],
+  "named_gaps": [],
   "before": {
     "score": 35,
     "readiness": "Needs Major Rewrite"

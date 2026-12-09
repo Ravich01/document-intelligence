@@ -1,8 +1,8 @@
 {
   "sample": "pmm-transcripts",
   "doc_type": "datasheet",
-  "kb_source": "draftbase/KB/draft-kb-general/draft-pmm-transcripts/drafts/draft-v2.md",
-  "facts_source": "samples/knowledge-base/product-facts.md",
+  "kb_source": "02-draftbase/KB/draft-kb-general/draft-pmm-transcripts/drafts/draft-v2.md",
+  "facts_source": "01-samples/knowledge-base/product-facts.md",
   "status": "NEEDS_HUMAN_EDIT",
   "named_gaps": [
     "- The source says sign-in takes seconds. No verified sign-in time is in the facts. [MISSING INFO - NEED HUMAN]",

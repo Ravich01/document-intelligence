@@ -15,7 +15,7 @@ You are an evaluator, not an author. Do **not** rewrite `draft-v1.md`. Output a 
    - **Gate 2 (Prerequisites):** Explicitly states required licenses, roles, or file limits before step 1.
    - **Gate 3 (Numbered Steps):** Procedure uses numbered steps (`1.`, `2.`) with imperative verbs.
    - **Gate 4 (Traceability):** Every numeric threshold, error code, role ID, and template code cites a valid `[KB-XX]` chunk and matches `product-facts.md`.
-   - **Gate 5 (Terminology):** Zero matches against `deprecated_term` in `samples/terms.csv`.
+   - **Gate 5 (Terminology):** Zero matches against `deprecated_term` in `01-samples/terms.csv`.
    - **Gate 6 (No Unresolved Tags):** Zero `[TODO]` or `[MISSING INFO - NEED HUMAN]` tags remain unresolved.
    - **Gate 7 (Readability):** No prose block exceeds 4 lines; passive voice is kept below 20%.
 

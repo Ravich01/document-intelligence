@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch Confluence folder pages and route them into samples/."""
+"""Fetch Confluence folder pages and route them into 01-samples/."""
 
 import argparse
 import base64
@@ -31,9 +31,9 @@ class TextParser(HTMLParser):
 
 
 def route(title: str) -> tuple[Path, str]:
-    """Pick the samples/feed-* folder and file name for a Confluence page title."""
+    """Pick the 01-samples/feed-* folder and file name for a Confluence page title."""
     title_lower = title.lower()
-    samples = REPO / "samples"
+    samples = REPO / "01-samples"
     if "pmm" in title_lower or "script" in title_lower:
         # PMM meeting scripts live in feed-pmm-scripts, whatever product module they cover.
         safe = re.sub(r"[^a-z0-9]+", "-", title_lower).strip("-")

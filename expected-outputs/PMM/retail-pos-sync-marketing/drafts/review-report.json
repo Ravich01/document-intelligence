@@ -1,8 +1,8 @@
 {
   "sample": "retail-pos-sync-marketing",
   "doc_type": "datasheet",
-  "kb_source": "draftbase/KB/draft-kb-retail/draft-retail-pos-sync-marketing/drafts/draft-v2.md",
-  "facts_source": "samples/knowledge-base/product-access.md",
+  "kb_source": "02-draftbase/KB/draft-kb-retail/draft-retail-pos-sync-marketing/drafts/draft-v2.md",
+  "facts_source": "01-samples/knowledge-base/product-access.md",
   "status": "NEEDS_HUMAN_EDIT",
   "named_gaps": [
     "Pricing, packaging, and ordering: [MISSING INFO - NEED HUMAN]"

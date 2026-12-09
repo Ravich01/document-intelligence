@@ -1,0 +1,35 @@
+{
+  "sample": "finance-month-end-reconciliation",
+  "source": "01-samples/wiki/finance-month-end-reconciliation.md",
+  "facts_source": "01-samples/knowledge-base/product-access.md",
+  "retrieved_chunks": [
+    "KB-01",
+    "KB-02",
+    "KB-03",
+    "KB-04",
+    "KB-05",
+    "KB-06"
+  ],
+  "status": "PENDING_HUMAN_APPROVAL",
+  "named_gaps": [
+    "Version: [MISSING INFO - NEED HUMAN]",
+    "Last updated: [MISSING INFO - NEED HUMAN]",
+    "- [MISSING INFO - NEED HUMAN] The role or permission you need to run the 3-way match and export the audit log.",
+    "[MISSING INFO - NEED HUMAN] The UI label of the control that starts the match.",
+    "[MISSING INFO - NEED HUMAN] The outcome for a variance that is above the auto-approval limit but does not exceed $50.",
+    "[MISSING INFO - NEED HUMAN] The UI path and control for exporting the audit log.",
+    "[MISSING INFO - NEED HUMAN] A concrete walkthrough with real values (for example, a sample PO, GRN, invoice, and variance amount). The retrieved chunks do not include one."
+  ],
+  "before": {
+    "score": 25,
+    "readiness": "Needs Major Rewrite"
+  },
+  "after": {
+    "score": 100,
+    "readiness": "Ready",
+    "terminology_violations": 0,
+    "claims_traceable": true,
+    "dita_well_formed": true
+  },
+  "score_jump": 75
+}

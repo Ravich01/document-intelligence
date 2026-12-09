@@ -10,16 +10,16 @@ import grammar_reports  # noqa: E402
 
 def test_findings_propagate_between_scopes_without_duplicates(tmp_path, monkeypatch):
     monkeypatch.setattr(grammar_reports, "REPO", tmp_path)
-    samples = tmp_path / "samples"
+    samples = tmp_path / "01-samples"
     samples.mkdir()
     (samples / grammar_reports.REPORT_NAME).write_text(
         json.dumps({
             "version": 1,
-            "scope": "samples",
+            "scope": "01-samples",
             "status": "reviewed",
-            "files_reviewed": ["samples/input.md"],
+            "files_reviewed": ["01-samples/input.md"],
             "entries": [{
-                "file": "samples/input.md",
+                "file": "01-samples/input.md",
                 "line": 2,
                 "type": "spelling",
                 "incorrect": "recieve",
@@ -30,21 +30,21 @@ def test_findings_propagate_between_scopes_without_duplicates(tmp_path, monkeypa
         }),
         encoding="utf-8",
     )
-    (tmp_path / "draftbase").mkdir()
-    (tmp_path / "initialdeliverables").mkdir()
+    (tmp_path / "02-draftbase").mkdir()
+    (tmp_path / "03-initialdeliverables").mkdir()
 
     grammar_reports.propagate_to_draftbase()
     grammar_reports.propagate_to_draftbase()
     grammar_reports.propagate_to_initialdeliverables()
 
     draftbase_report = json.loads(
-        (tmp_path / "draftbase" / grammar_reports.REPORT_NAME).read_text(encoding="utf-8")
+        (tmp_path / "02-draftbase" / grammar_reports.REPORT_NAME).read_text(encoding="utf-8")
     )
     initial_report = json.loads(
-        (tmp_path / "initialdeliverables" / grammar_reports.REPORT_NAME).read_text(encoding="utf-8")
+        (tmp_path / "03-initialdeliverables" / grammar_reports.REPORT_NAME).read_text(encoding="utf-8")
     )
     assert len(draftbase_report["inherited_entries"]) == 1
-    assert draftbase_report["inherited_entries"][0]["origin_scope"] == "samples"
+    assert draftbase_report["inherited_entries"][0]["origin_scope"] == "01-samples"
     assert len(initial_report["inherited_entries"]) == 1
     assert initial_report["inherited_entries"][0]["incorrect"] == "recieve"
-    assert initial_report["inherited_entries"][0]["available_in"] == "initialdeliverables"
+    assert initial_report["inherited_entries"][0]["available_in"] == "03-initialdeliverables"

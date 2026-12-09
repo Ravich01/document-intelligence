@@ -31,4 +31,4 @@ description: Converts finished Northwind App Markdown topics into well-formed DI
 - Do not put `--` inside an XML comment.
 - Output must be well-formed XML. The validator checks well-formedness, a `topic` root, and a `title` child.
 - Output only XML. No code fences and no commentary.
-- Never add `approved=true` to generated DITA. Only a human may add `<!-- approved=true -->` after reviewing the final KB Markdown and DITA. Until then, neither file is eligible for `initialdeliverables/`.
+- Never add `approved=true` to generated DITA. Only a human may add `<!-- approved=true -->` after reviewing the final KB Markdown and DITA. Until then, neither file is eligible for `03-initialdeliverables/`.

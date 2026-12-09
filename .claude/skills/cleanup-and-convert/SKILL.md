@@ -29,6 +29,6 @@ Run `validate_draft(draft_path="outputs/draft-final.md", dita_path="outputs/draf
 
 ## Initial Deliverables Approval
 - Never set `approved=true` on behalf of a writer or reviewer.
-- Export to `initialdeliverables/` only after a human adds `<!-- approved=true -->` to the final file. For KB, require the marker in both `draft-final.md` and `draft-final.dita`; for PMM, require it in the final Markdown deliverable.
+- Export to `03-initialdeliverables/` only after a human adds `<!-- approved=true -->` to the final file. For KB, require the marker in both `draft-final.md` and `draft-final.dita`; for PMM, require it in the final Markdown deliverable.
 - Any newly generated content clears the approval marker and requires another human review.
-- Run the `grammar-and-spelling` agent against prose in `samples/`, `draftbase/`, and `initialdeliverables/`; save findings in the JSON report located at each respective root before approval.
+- Run the `grammar-and-spelling` agent against prose in `01-samples/`, `02-draftbase/`, and `03-initialdeliverables/`; save findings in the JSON report located at each respective root before approval.

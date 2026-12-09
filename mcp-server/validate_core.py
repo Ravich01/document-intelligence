@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-KB_DIR = REPO / "samples" / "knowledge-base"
+KB_DIR = REPO / "01-samples" / "knowledge-base"
 TERM_SOURCES = (KB_DIR / "terms.csv", KB_DIR / "terminology.csv")
 TERMS_PATH = TERM_SOURCES[0]
 STORE_PATH = REPO / "rag" / "vector-store.json"
@@ -208,7 +208,7 @@ def check_terminology_file(path):
 # carry a [KB-NN] citation, and every such token must appear in the cited chunk.
 # Chunks in product-facts.md are delimited by <!-- KB-NN --> markers.
 
-KB_PATH = REPO / "samples" / "knowledge-base" / "product-facts.md"
+KB_PATH = REPO / "01-samples" / "knowledge-base" / "product-facts.md"
 KB_CITATION_RE = re.compile(r"\[KB-(\d+)\]")
 KB_MARKER_RE = re.compile(r"^<!--[ \t]*KB-(\d+)[ \t]*-->[ \t]*$", re.M)
 RAG_CITATION_RE = re.compile(r"\[C:[^\]]*\]")

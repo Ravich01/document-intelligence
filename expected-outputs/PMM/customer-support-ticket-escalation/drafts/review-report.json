@@ -1,19 +1,19 @@
 {
   "sample": "customer-support-ticket-escalation",
   "doc_type": "launch-brief",
-  "kb_source": "draftbase/KB/draft-kb-customer-support/draft-customer-support-ticket-escalation/drafts/draft-v2.md",
-  "facts_source": "samples/knowledge-base/product-access.md",
+  "kb_source": "02-draftbase/KB/draft-kb-customer-support/draft-customer-support-ticket-escalation/drafts/draft-v2.md",
+  "facts_source": "01-samples/knowledge-base/product-access.md",
   "status": "NEEDS_HUMAN_EDIT",
   "named_gaps": [
     "- Launch date, approvers, and channels: [MISSING INFO - NEED HUMAN]"
   ],
   "before": {
-    "score": 29,
+    "score": 43,
     "readiness": "Needs Major Rewrite"
   },
   "after": {
-    "score": 86,
-    "readiness": "Needs Minor Fix"
+    "score": 57,
+    "readiness": "Needs Major Rewrite"
   },
   "checks": [
     {
@@ -36,17 +36,22 @@
     },
     {
       "check": "no_placeholders",
-      "pass": true,
-      "found": []
+      "pass": false,
+      "found": [
+        "[TODO: Update `product-facts.md` chunk `[KB-02]"
+      ]
     },
     {
       "check": "claims_traceable",
-      "pass": true,
+      "pass": false,
       "cited_chunks": [
         "KB-02"
       ],
       "invalid_chunk_ids": [],
-      "unverified_facts": []
+      "unverified_facts": [
+        "65%",
+        "v8.4"
+      ]
     },
     {
       "check": "no_open_gaps",

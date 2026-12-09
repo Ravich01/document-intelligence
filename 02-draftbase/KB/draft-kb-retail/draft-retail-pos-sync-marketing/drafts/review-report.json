@@ -1,0 +1,31 @@
+{
+  "sample": "retail-pos-sync-marketing",
+  "source": "01-samples/pmm-scripts/retail-pos-sync-marketing.txt",
+  "facts_source": "01-samples/knowledge-base/product-access.md",
+  "retrieved_chunks": [
+    "KB-01",
+    "KB-02",
+    "KB-03",
+    "KB-04",
+    "KB-05",
+    "KB-06"
+  ],
+  "status": "PENDING_HUMAN_APPROVAL",
+  "named_gaps": [
+    "- A Northwind App account with access to the Retail POS Sync module. [MISSING INFO - NEED HUMAN]",
+    "1. Sign in to the Northwind App on the tablet. [MISSING INFO - NEED HUMAN]",
+    "2. [MISSING INFO - NEED HUMAN] (How to open the Retail POS Sync module and start scanning is not in the retrieved chunks.)"
+  ],
+  "before": {
+    "score": 15,
+    "readiness": "Needs Major Rewrite"
+  },
+  "after": {
+    "score": 100,
+    "readiness": "Ready",
+    "terminology_violations": 0,
+    "claims_traceable": true,
+    "dita_well_formed": true
+  },
+  "score_jump": 85
+}

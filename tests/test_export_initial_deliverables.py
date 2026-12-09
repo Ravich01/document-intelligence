@@ -10,9 +10,9 @@ import export_initial_deliverables as exporter  # noqa: E402
 
 def test_exporter_routes_approved_module_pmm_to_module_folder(tmp_path, monkeypatch):
     repo = tmp_path
-    draftbase = repo / "draftbase"
-    samples = repo / "samples"
-    out = repo / "initialdeliverables"
+    draftbase = repo / "02-draftbase"
+    samples = repo / "01-samples"
+    out = repo / "03-initialdeliverables"
     source_dir = draftbase / "PMM" / "modules" / "finance" / "buyers-guide"
     drafts_dir = source_dir / "drafts"
     drafts_dir.mkdir(parents=True)

@@ -32,8 +32,8 @@ MODULE_DELIVERABLE_TYPES = (
 
 
 def generate_module_pmm(
-    kb_root: Path = REPO / "draftbase" / "KB",
-    pmm_root: Path = REPO / "draftbase" / "PMM",
+    kb_root: Path = REPO / "02-draftbase" / "KB",
+    pmm_root: Path = REPO / "02-draftbase" / "PMM",
     repo_root: Path = REPO,
 ) -> int:
     """Create five grounded, approval-gated PMM drafts for each canonical module."""

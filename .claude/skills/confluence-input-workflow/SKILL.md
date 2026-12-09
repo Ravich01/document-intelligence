@@ -1,11 +1,11 @@
 ---
 name: confluence-input-workflow
-description: Pull module inputs from the ProductInp Confluence folder (163881), save them into the matching samples/ team folder, and regenerate KB and PMM outputs under draftbase/. Use when the user asks to fetch, add, or refresh inputs from Confluence, or to regenerate draftbase from new samples.
+description: Pull module inputs from the ProductInp Confluence folder (163881), save them into the matching 01-samples/ team folder, and regenerate KB and PMM outputs under 02-draftbase/. Use when the user asks to fetch, add, or refresh inputs from Confluence, or to regenerate draftbase from new samples.
 ---
 
 # Confluence input workflow
 
-Takes new inputs from product, engineering, and product marketing modules and produces KB and PMM outputs in `draftbase/`.
+Takes new inputs from product, engineering, and product marketing modules and produces KB and PMM outputs in `02-draftbase/`.
 
 ## Source
 
@@ -24,47 +24,47 @@ Takes new inputs from product, engineering, and product marketing modules and pr
 5. **Save each page as plain text.** Use the page body. Remove escape backslashes (`\[`, `\]`). Keep the page's wording otherwise unchanged.
 6. **Route to the team folder** (see table below). Use a lowercase, hyphenated name for the file. The output folder name is the file stem, so keep the name stable across refreshes.
 7. **Register the input.** Add an alias in `CONFLUENCE_INPUTS` in `src/run_demo.py` if an existing demo section set covers the topic. Otherwise add a new `DemoSample` with a title, sections, query, and required chunks. Every numbered step needs a `[KB-NN]` citation, or `[MISSING INFO - NEED HUMAN]`.
-8. **Build.** Run `python src/run_demo.py`. Inputs whose files are missing are skipped and listed under `skipped_inputs` in `draftbase/run-summary.json`.
-9. **Verify.** Run `python -m pytest tests -q`. Check each new `draftbase/KB/<name>/` and `draftbase/PMM/<name>/` folder.
-10. **Review spelling and grammar.** Run the `grammar-and-spelling` agent for `samples/`, `draftbase/`, and `initialdeliverables/`. It records new sample files for review in `samples/grammar-spelling-report.json`. After recording or updating findings, run `python src/refresh_outputs.py` to carry sample findings into the draftbase report; the exporter carries draftbase findings into the initialdeliverables report.
+8. **Build.** Run `python src/run_demo.py`. Inputs whose files are missing are skipped and listed under `skipped_inputs` in `02-draftbase/run-summary.json`.
+9. **Verify.** Run `python -m pytest tests -q`. Check each new `02-draftbase/KB/<name>/` and `02-draftbase/PMM/<name>/` folder.
+10. **Review spelling and grammar.** Run the `grammar-and-spelling` agent for `01-samples/`, `02-draftbase/`, and `03-initialdeliverables/`. It records new sample files for review in `01-samples/grammar-spelling-report.json`. After recording or updating findings, run `python src/refresh_outputs.py` to carry sample findings into the draftbase report; the exporter carries draftbase findings into the initialdeliverables report.
 
 ## Routing
 
 | Page type | Team | Folder | Output |
 |---|---|---|---|
-| Transcript | Engineering | `samples/engineering-transcripts/` | KB folder, PMM sales one-pager |
-| Marketing script or copy | Product marketing | `samples/pmm-scripts/` | KB folder, PMM datasheet |
-| Wiki draft or notes | Product | `samples/wiki/` | KB folder, PMM launch brief |
-| Release-notes HTML | Product | `samples/release-notes/` | KB topic, PMM suite (see below) |
-| Facts, terms, style | KB reference | `samples/knowledge-base/` | Used by every run |
+| Transcript | Engineering | `01-samples/engineering-transcripts/` | KB folder, PMM sales one-pager |
+| Marketing script or copy | Product marketing | `01-samples/pmm-scripts/` | KB folder, PMM datasheet |
+| Wiki draft or notes | Product | `01-samples/wiki/` | KB folder, PMM launch brief |
+| Release-notes HTML | Product | `01-samples/release-notes/` | KB topic, PMM suite (see below) |
+| Facts, terms, style | KB reference | `01-samples/knowledge-base/` | Used by every run |
 
 Current mapping:
 
 | Confluence page | Saved as |
 |---|---|
-| Customer support (163843) | `samples/wiki/customer-support-ticket-escalation.md` |
-| Finance Module (163861) | `samples/wiki/finance-month-end-reconciliation.md` |
-| Supply Chain Management (491522) | `samples/engineering-transcripts/supply-chain-low-stock-reorder.txt` |
-| Admin module (524307) | `samples/engineering-transcripts/admin-sso-configuration.txt` |
-| Retail Module (65781) | `samples/pmm-scripts/retail-pos-sync-marketing.txt` |
+| Customer support (163843) | `01-samples/wiki/customer-support-ticket-escalation.md` |
+| Finance Module (163861) | `01-samples/wiki/finance-month-end-reconciliation.md` |
+| Supply Chain Management (491522) | `01-samples/engineering-transcripts/supply-chain-low-stock-reorder.txt` |
+| Admin module (524307) | `01-samples/engineering-transcripts/admin-sso-configuration.txt` |
+| Retail Module (65781) | `01-samples/pmm-scripts/retail-pos-sync-marketing.txt` |
 
 ## Release notes
 
-`src/release_notes.py` reads `samples/release-notes/*.html`. Status comes from the file name:
+`src/release_notes.py` reads `01-samples/release-notes/*.html`. Status comes from the file name:
 
 - `consolidcomplete.html` is **Released**. It feeds the product facts (KB-07 to KB-11), the KB topic, and the PMM suite.
 - `consolidreview.html`, `consoliddraft.html`, and `consolismefeedback.html` are **not released**. They appear only in the launch brief's "Not yet released" section, marked not for publication.
 
-Build with `python src/refresh_outputs.py` (rebuilds when `samples/` changes) or `--force`.
+Build with `python src/refresh_outputs.py` (rebuilds when `01-samples/` changes) or `--force`.
 
 ## Output contract
 
-KB folder `draftbase/KB/<name>/`:
+KB folder `02-draftbase/KB/<name>/`:
 - `draft-final.md` and `draft-final.dita` at the top level.
 - `drafts/draft-v1.md` (raw source), `drafts/draft-v2.md` (latest grounded draft), `drafts/review-report.json`.
 - Previous versions move to `drafts/previous/<timestamp>/` when the final changes.
 
-PMM folder `draftbase/PMM/<name>/`:
+PMM folder `02-draftbase/PMM/<name>/`:
 - `draft-final.md` at the top level, and `drafts/` with the same kinds of files.
 
 Status: `PENDING_HUMAN_APPROVAL` only when no gaps remain. Otherwise `NEEDS_HUMAN_EDIT`, with gaps named in the report.
@@ -74,4 +74,4 @@ Status: `PENDING_HUMAN_APPROVAL` only when no gaps remain. Otherwise `NEEDS_HUMA
 - The demo drafts reuse hand-written section sets. They are not model-drafted from the source.
 - The live pipeline (`src/run_pipeline.py`) needs `ANTHROPIC_API_KEY`, and it still writes the older layout.
 - Samples are synthetic. Do not add real customer or internal content.
-- Do not overwrite or delete existing files in `samples/` root. They may belong to someone else.
+- Do not overwrite or delete existing files in `01-samples/` root. They may belong to someone else.

@@ -1,8 +1,8 @@
-"""Shared layout rules for samples/feed-* inputs and draftbase/ output folders.
+"""Shared layout rules for 01-samples/feed-* inputs and 02-draftbase/ output folders.
 
-Inputs live in samples/feed-<module>/ (feed-pmm-scripts/ keeps the PMM scripts).
-Outputs live in draftbase/KB/draft-kb-<module>/draft-<name>/ and
-draftbase/PMM/draft-PMM-<module>/draft-<name>/.
+Inputs live in 01-samples/feed-<module>/ (feed-pmm-scripts/ keeps the PMM scripts).
+Outputs live in 02-draftbase/KB/draft-kb-<module>/draft-<name>/ and
+02-draftbase/PMM/draft-PMM-<module>/draft-<name>/.
 
 Scripts ask this module where things are instead of hard-coding folder names.
 """
@@ -11,8 +11,8 @@ from pathlib import Path
 
 
 REPO = Path(__file__).resolve().parent.parent
-SAMPLES = REPO / "samples"
-DRAFTBASE = REPO / "draftbase"
+SAMPLES = REPO / "01-samples"
+DRAFTBASE = REPO / "02-draftbase"
 
 INPUT_EXTENSIONS = {".txt", ".md", ".html"}
 DRAFT_PREFIX = "draft-"
@@ -53,7 +53,7 @@ def module_of_draft_dir(path: Path) -> str | None:
 
 
 def find_input(stem: str) -> Path | None:
-    """Find a sample input by file stem, wherever it sits under samples/feed-*/."""
+    """Find a sample input by file stem, wherever it sits under 01-samples/feed-*/."""
     matches = sorted(
         path
         for path in SAMPLES.rglob("*")
@@ -66,7 +66,7 @@ def find_input(stem: str) -> Path | None:
 
 
 def feed_inputs() -> list[tuple[str, Path]]:
-    """Every input under samples/feed-*/ as (module, path), sorted by path."""
+    """Every input under 01-samples/feed-*/ as (module, path), sorted by path."""
     found = []
     for path in sorted(SAMPLES.rglob("*")):
         if not path.is_file() or path.suffix.lower() not in INPUT_EXTENSIONS:

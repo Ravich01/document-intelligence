@@ -8,7 +8,7 @@ description: Enforce Northwind App brand naming, UI action verbs, plain language
 ## Purpose
 Eliminate legacy brand names (`AcmeCloud`), non-standard UI verbs, and subjective marketing hype across all documentation drafts.
 
-## Mandatory Replacements (`samples/terms.csv`)
+## Mandatory Replacements (`01-samples/terms.csv`)
 Apply these rules during both initial drafting and final rebranding:
 - **Brand Names:** Replace `AcmeCloud` with `Northwind App`, `AcmeCloud Support Hub` with `Northwind Support Hub`, `AcmeCloud Agent Console` with `Northwind Agent Console`, `AcmeCloud Supply Chain` with `Northwind Supply Chain`, and `AcmeCloud Finance` with `Northwind Finance`.
 - **UI Verbs:** Replace `login` or `log in` (verb) with `sign in`. Replace `click on` or `hit` with `select`.

@@ -11,8 +11,6 @@ To escalate a ticket:
 - Note: Make sure the customer's SLA tier is Enterprise before escalating, otherwise the escalation will fail silently! (We should probably mention Enterprise license is required before step 1).
 - Agents should utilize the canned response template `ESC-99` to notify the user. Once submitted, the ticket status is changed to Escalated by the system.
 
-
-
 # Product Strategy Update: Northwind Support Hub v8.5 Pivot (Internal PMM & Docs Input)
 
 **Source Type:** Product Leadership & PMM Strategy Sync  
@@ -36,3 +34,5 @@ Starting in **v8.5**, we are replacing manual Tier 1 triage with **Autonomous Re
 - Note to PMM: Stop calling Northwind Support Hub an "escalation routing tool for Enterprise teams." That pigeonholes us as a basic ticketing add-on!
 - We are now competing directly with AI-first support platforms by preventing tickets from ever hitting Tier 2.
 - [TODO: Update `product-facts.md` chunk `[KB-02]` to reflect Pro + Enterprise availability and retirement of `ESC-99` before running the final validator.]
+
+<!-- approved=true -->

@@ -5,8 +5,8 @@ This repository produces Northwind App product documentation from synthetic sour
 ## Where the rules live
 - Project scope and success criteria: `charter.md`
 - Topic structure, tone, and citation format: `.claude/skills/doc-drafting-style/SKILL.md`
-- Approved terms and banned words: `samples/terms.csv` (columns: `deprecated_term`, `approved_term`, `category`, `rule_note`)
-- Verified facts: `samples/knowledge-base/product-facts.md`, split into chunks by `<!-- KB-NN -->` markers
+- Approved terms and banned words: `01-samples/terms.csv` (columns: `deprecated_term`, `approved_term`, `category`, `rule_note`)
+- Verified facts: `01-samples/knowledge-base/product-facts.md`, split into chunks by `<!-- KB-NN -->` markers
 
 ## Drafting rules
 - Use this heading order: `# Title`, `Version:` and `Last updated:` lines, `## Overview`, `## Prerequisites`, `## Steps`, `## Example`, `## Troubleshooting`.
@@ -14,7 +14,7 @@ This repository produces Northwind App product documentation from synthetic sour
 - Use only facts found in `product-facts.md`. If a step is not supported, write `[MISSING INFO - NEED HUMAN]` in its place. Never guess.
 - Keep numbers, limits, UI labels, role names, and template codes exactly as they appear in the chunk.
 - Do not use banned words: "revolutionary," "cutting-edge," "game-changing," or "seamless."
-- Use "Northwind App" and the approved terms from `samples/terms.csv`. Do not use retired names such as `AcmeCloud`.
+- Use "Northwind App" and the approved terms from `01-samples/terms.csv`. Do not use retired names such as `AcmeCloud`.
 
 ## Validation
 - Run the local MCP validator (`northwind-doc-validator`, from `mcp-server/validator.py`) before proposing a draft as ready.
