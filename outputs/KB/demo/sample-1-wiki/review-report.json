@@ -1,0 +1,27 @@
+{
+  "sample": "sample-1-wiki",
+  "source": "samples/sample-2-wiki.md",
+  "facts_source": "samples/knowledge-base/product-facts.md",
+  "retrieved_chunks": [
+    "KB-01",
+    "KB-02",
+    "KB-03",
+    "KB-04",
+    "KB-05"
+  ],
+  "before": {
+    "score": 30,
+    "readiness": "Needs Major Rewrite"
+  },
+  "after": {
+    "score": 90,
+    "readiness": "Ready",
+    "terminology_violations": 0,
+    "claims_traceable": true,
+    "dita_well_formed": true
+  },
+  "score_jump": 60,
+  "validated_draft": "draft-v2.md",
+  "final_markdown": "draft-final.md",
+  "final_dita": "draft-final.dita"
+}

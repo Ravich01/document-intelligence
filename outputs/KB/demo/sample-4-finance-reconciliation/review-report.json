@@ -1,0 +1,28 @@
+{
+  "sample": "sample-4-finance-reconciliation",
+  "source": "samples/sample-4-finance-wiki.md",
+  "facts_source": "samples/product-access.md",
+  "retrieved_chunks": [
+    "KB-01",
+    "KB-02",
+    "KB-03",
+    "KB-04",
+    "KB-05",
+    "KB-06"
+  ],
+  "before": {
+    "score": 35,
+    "readiness": "Needs Major Rewrite"
+  },
+  "after": {
+    "score": 100,
+    "readiness": "Ready",
+    "terminology_violations": 0,
+    "claims_traceable": true,
+    "dita_well_formed": true
+  },
+  "score_jump": 65,
+  "validated_draft": "draft-v2.md",
+  "final_markdown": "draft-final.md",
+  "final_dita": "draft-final.dita"
+}

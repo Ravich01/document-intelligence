@@ -1,0 +1,143 @@
+{
+  "offline": true,
+  "elapsed_seconds": 0.581,
+  "samples": [
+    {
+      "sample": "sample-1-customer-support-wiki",
+      "source": "samples/sample-1-customer-support-wiki.md",
+      "facts_source": "samples/product-access.md",
+      "retrieved_chunks": [
+        "KB-01",
+        "KB-02",
+        "KB-04",
+        "KB-05",
+        "KB-06"
+      ],
+      "before": {
+        "score": 35,
+        "readiness": "Needs Major Rewrite"
+      },
+      "after": {
+        "score": 100,
+        "readiness": "Ready",
+        "terminology_violations": 0,
+        "claims_traceable": true,
+        "dita_well_formed": true
+      },
+      "score_jump": 65,
+      "validated_draft": "draft-v2.md",
+      "final_markdown": "draft-final.md",
+      "final_dita": "draft-final.dita"
+    },
+    {
+      "sample": "sample-2-supply-chain-transcript",
+      "source": "samples/sample-2-supply-chain-transcript.txt",
+      "facts_source": "samples/product-access.md",
+      "retrieved_chunks": [
+        "KB-01",
+        "KB-03",
+        "KB-04",
+        "KB-05"
+      ],
+      "before": {
+        "score": 30,
+        "readiness": "Needs Major Rewrite"
+      },
+      "after": {
+        "score": 100,
+        "readiness": "Ready",
+        "terminology_violations": 0,
+        "claims_traceable": true,
+        "dita_well_formed": true
+      },
+      "score_jump": 70,
+      "validated_draft": "draft-v2.md",
+      "final_markdown": "draft-final.md",
+      "final_dita": "draft-final.dita"
+    },
+    {
+      "sample": "sample-3-retail-marketing",
+      "source": "samples/sample-3-retail-marketing.txt",
+      "facts_source": "samples/product-access.md",
+      "retrieved_chunks": [
+        "KB-01",
+        "KB-02",
+        "KB-03",
+        "KB-04",
+        "KB-05",
+        "KB-06"
+      ],
+      "before": {
+        "score": 20,
+        "readiness": "Needs Major Rewrite"
+      },
+      "after": {
+        "score": 100,
+        "readiness": "Ready",
+        "terminology_violations": 0,
+        "claims_traceable": true,
+        "dita_well_formed": true
+      },
+      "score_jump": 80,
+      "validated_draft": "draft-v2.md",
+      "final_markdown": "final.md",
+      "final_dita": "final.dita"
+    },
+    {
+      "sample": "sample-4-finance-reconciliation",
+      "source": "samples/sample-4-finance-wiki.md",
+      "facts_source": "samples/product-access.md",
+      "retrieved_chunks": [
+        "KB-01",
+        "KB-02",
+        "KB-03",
+        "KB-04",
+        "KB-05",
+        "KB-06"
+      ],
+      "before": {
+        "score": 35,
+        "readiness": "Needs Major Rewrite"
+      },
+      "after": {
+        "score": 100,
+        "readiness": "Ready",
+        "terminology_violations": 0,
+        "claims_traceable": true,
+        "dita_well_formed": true
+      },
+      "score_jump": 65,
+      "validated_draft": "draft-v2.md",
+      "final_markdown": "draft-final.md",
+      "final_dita": "draft-final.dita"
+    },
+    {
+      "sample": "sample-5-admin-transcript",
+      "source": "samples/sample-5-admin-transcript.txt",
+      "facts_source": "samples/product-access.md",
+      "retrieved_chunks": [
+        "KB-01",
+        "KB-02",
+        "KB-03",
+        "KB-04",
+        "KB-05",
+        "KB-06"
+      ],
+      "before": {
+        "score": 40,
+        "readiness": "Needs Major Rewrite"
+      },
+      "after": {
+        "score": 100,
+        "readiness": "Ready",
+        "terminology_violations": 0,
+        "claims_traceable": true,
+        "dita_well_formed": true
+      },
+      "score_jump": 60,
+      "validated_draft": "draft-v2.md",
+      "final_markdown": "draft-final.md",
+      "final_dita": "draft-final.dita"
+    }
+  ]
+}
