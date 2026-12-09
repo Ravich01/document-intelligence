@@ -56,3 +56,26 @@ Example ticket ID: [MISSING INFO - NEED HUMAN]
 - **Escalation fails with no error message.** Escalation on Standard or Pro SLA tiers fails silently. It does not create a Tier 2 queue item. Confirm the customer has an Enterprise SLA tier before you start. [C:product-access#3]
 - **Ticket does not show `Escalated`.** The system sets this status only after a successful submission. Check the customer's SLA tier. [C:product-access#3]
 - **Steps to resolve a tier mismatch.** [MISSING INFO - NEED HUMAN]
+
+# High-Priority Ticket Escalation to Tier 2 Engineering (Internal Wiki Dump)
+
+**Last Updated:** Oct 2026 | **Owner:** Support Operations | **Status:** Unverified Draft
+
+## Overview
+
+In AcmeCloud Support Hub, Tier 1 support agents escalate urgent customer issues directly to Tier 2 Engineering when root-cause debugging is required.
+
+## Escalation Steps
+
+- First, login to the AcmeCloud Agent Console.
+- Navigate to the Ticket Queue and click on the red flame icon next to the ticket ID.
+- Choose `Tier 2 Engineering` from the escalation dropdown and hit Submit.
+- Utilize canned response template `ESC-99` to confirm the handoff with the customer.
+- Note: The customer must have an active Enterprise SLA tier license before you escalate! If an agent tries this on a Standard or Pro ticket, it fails silently with no queue item created. (Should we move this license check to Prerequisites?)
+- \[TODO: Add screenshot of the red flame icon and Tier 2 Engineering dropdown\]
+
+## Post-Escalation Behavior
+
+- Once submitted, the ticket status is changed to `Escalated` by the system.
+
+<!-- approved=true -->

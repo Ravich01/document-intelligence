@@ -1,0 +1,10 @@
+{
+  "module": "customer-support",
+  "doc_type": "competitive-battlecard",
+  "source": "v8.5 Pivot PMM strategy sync (pasted input)",
+  "status": "NEEDS_HUMAN_EDIT",
+  "named_gaps": [
+    "Competitor names and comparison points",
+    "Competitor facts file"
+  ]
+}

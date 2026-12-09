@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "scope": "draftbase",
+  "status": "reviewed",
+  "files_reviewed": [
+    "draftbase/PMM/draft-PMM-finance/draft-finance-month-end-reconciliation/draft-final.md",
+    "draftbase/PMM/draft-PMM-finance/draft-finance-month-end-reconciliation/drafts/draft-v1.md",
+    "draftbase/PMM/draft-PMM-finance/draft-finance-month-end-reconciliation/drafts/draft-v2.md"
+  ],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [],
+  "inherited_entries": [],
+  "upstream_reports": [],
+  "needs_human_review": [
+    {
+      "file": "draftbase/PMM/draft-PMM-finance/draft-finance-month-end-reconciliation/drafts/draft-v1.md",
+      "line": 12,
+      "type": "needs_human_review",
+      "incorrect": "Marketinh input",
+      "suggested": "Remove the stray text, or correct to \"Marketing input\" if it is intended content",
+      "context": "6. Export the final audit log in CSV or PDF format for tax compliance. Do not utilize legacy `.xls` exports as they are deprecated in v8.4.Marketinh input",
+      "reason": "Stray fragment with a missing space after the period. It looks like a leftover source label, and it is unclear whether it should be removed or kept as text."
+    },
+    {
+      "file": "draftbase/PMM/draft-PMM-finance/draft-finance-month-end-reconciliation/drafts/draft-v1.md",
+      "line": 68,
+      "type": "needs_human_review",
+      "incorrect": "Marketinh input",
+      "suggested": "Remove the stray text, or correct to \"Marketing input\" if it is intended content",
+      "context": "6. Export the final audit log in CSV or PDF format for tax compliance. Do not utilize legacy `.xls` exports as they are deprecated in v8.4.Marketinh input",
+      "reason": "Same stray fragment as line 12, repeated in the duplicated Internal Notes section. Whether it should be removed or kept cannot be decided from the text alone."
+    }
+  ]
+}

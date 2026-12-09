@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "scope": "draftbase",
+  "status": "reviewed",
+  "files_reviewed": [
+    "draftbase/PMM/draft-PMM-finance/draft-pmmprepared-4-finance-wiki/draft-final.md",
+    "draftbase/PMM/draft-PMM-finance/draft-pmmprepared-4-finance-wiki/drafts/draft-v1.md",
+    "draftbase/PMM/draft-PMM-finance/draft-pmmprepared-4-finance-wiki/drafts/draft-v2.md"
+  ],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [],
+  "inherited_entries": [],
+  "upstream_reports": [],
+  "needs_human_review": []
+}

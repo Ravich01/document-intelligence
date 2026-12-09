@@ -1,0 +1,10 @@
+{
+  "module": "customer-support",
+  "doc_type": "buyers-guide",
+  "source": "v8.5 Pivot PMM strategy sync (pasted input)",
+  "status": "NEEDS_HUMAN_EDIT",
+  "named_gaps": [
+    "Known issues for v8.5 Preview",
+    "Trial, contact, and purchase path"
+  ]
+}

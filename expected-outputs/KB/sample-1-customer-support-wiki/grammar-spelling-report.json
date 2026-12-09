@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "scope": "draftbase",
+  "status": "reviewed",
+  "files_reviewed": [
+    "draftbase/KB/draft-kb-customer-support/draft-sample-1-customer-support-wiki/draft-final.md",
+    "draftbase/KB/draft-kb-customer-support/draft-sample-1-customer-support-wiki/draft-final.dita",
+    "draftbase/KB/draft-kb-customer-support/draft-sample-1-customer-support-wiki/drafts/draft-v1.md",
+    "draftbase/KB/draft-kb-customer-support/draft-sample-1-customer-support-wiki/drafts/draft-v2.md"
+  ],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [
+    {
+      "file": "draftbase/KB/draft-kb-customer-support/draft-sample-1-customer-support-wiki/drafts/draft-v1.md",
+      "line": 8,
+      "type": "grammar",
+      "incorrect": "First login to",
+      "suggested": "First, log in to",
+      "context": "- First login to the AcmeCloud Agent Console."
+    }
+  ],
+  "inherited_entries": [],
+  "upstream_reports": [],
+  "needs_human_review": []
+}

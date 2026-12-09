@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "scope": "draftbase",
+  "status": "reviewed",
+  "files_reviewed": [
+    "draftbase/PMM/draft-PMM-retail/draft-retail-pos-sync-marketing/draft-final.md",
+    "draftbase/PMM/draft-PMM-retail/draft-retail-pos-sync-marketing/drafts/draft-v1.md",
+    "draftbase/PMM/draft-PMM-retail/draft-retail-pos-sync-marketing/drafts/draft-v2.md"
+  ],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [
+    {
+      "file": "draftbase/PMM/draft-PMM-retail/draft-retail-pos-sync-marketing/drafts/draft-v1.md",
+      "line": 9,
+      "type": "grammar",
+      "incorrect": "login",
+      "suggested": "log in",
+      "context": "* Store associates can login on any iPad or Android tablet (iOS 16+ or Android 13+) to check stock across all locations."
+    }
+  ],
+  "inherited_entries": [],
+  "upstream_reports": [],
+  "needs_human_review": []
+}

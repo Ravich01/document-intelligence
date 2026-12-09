@@ -69,3 +69,5 @@ Escalate an Enterprise-tier ticket and send template ESC-99. [KB-02]
 ## Troubleshooting
 
 Standard and Pro tiers do not create a Tier 2 queue item when escalation is attempted. [KB-02]
+
+<!-- approved=true -->

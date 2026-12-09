@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "scope": "draftbase",
+  "status": "reviewed",
+  "files_reviewed": [
+    "draftbase/KB/draft-kb-supply-chain/draft-supply-chain-low-stock-reorder/draft-final.md",
+    "draftbase/KB/draft-kb-supply-chain/draft-supply-chain-low-stock-reorder/draft-final.dita",
+    "draftbase/KB/draft-kb-supply-chain/draft-supply-chain-low-stock-reorder/drafts/draft-v1.md",
+    "draftbase/KB/draft-kb-supply-chain/draft-supply-chain-low-stock-reorder/drafts/draft-v2.md"
+  ],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [],
+  "inherited_entries": [],
+  "upstream_reports": [],
+  "needs_human_review": [
+    {
+      "file": "draftbase/KB/draft-kb-supply-chain/draft-supply-chain-low-stock-reorder/drafts/draft-v1.md",
+      "line": 6,
+      "incorrect": "it!demo",
+      "suggested": "it!",
+      "context": "[00:00:51] Speaker 2 (Eng): Yep, and once approved, the PO is sent straight to the vendor EDI endpoint. That's pretty much it!demo",
+      "type": "needs_human_review",
+      "reason": "Hyphenation, verb-form, or stray-text judgment that depends on context and house style; not a clear error."
+    }
+  ]
+}

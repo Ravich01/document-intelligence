@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Release-notes module: parse the product team's HTML release notes and build KB and PMM outputs.
 
-Inputs: samples/release-notes/*.html. Status comes from the file name:
+Inputs: samples/feed-general/release-notes/*.html. Status comes from the file name:
   consolidcomplete -> Released      (verified; feeds product facts, KB, and PMM)
   consolidreview   -> In review     (not released; PMM launch brief only)
   consoliddraft    -> In draft      (not released; PMM launch brief only)
   consolismefeedback -> SME feedback (not released; PMM launch brief only)
 
 Outputs (draftbase/ is the output root):
-  draftbase/KB/consolidcomplete/                 draft-final.md, draft-final.dita, drafts/
+  draftbase/KB/draft-kb-general/draft-consolidcomplete/   draft-final.md, draft-final.dita, drafts/
   draftbase/PMM/01..05 *.md                      positioning, buyers guide, datasheet, battlecard, launch brief
   draftbase/PMM/review-report.json               deterministic pre-review for the PMM suite
 Also syncs the KB-07..KB-11 chunks of samples/knowledge-base/product-facts.md to the released items.
@@ -28,8 +28,9 @@ from outputs import additive_update, archive_previous  # noqa: E402
 from grammar_reports import propagate_to_draftbase, sync_sample_inventory  # noqa: E402
 from validate_core import validate_dita_text  # noqa: E402
 from validator import pmm_review  # noqa: E402
+from feed_layout import SAMPLES, kb_draft_dir  # noqa: E402
 
-RN_DIR = REPO / "samples" / "release-notes"
+RN_DIR = SAMPLES / "feed-general" / "release-notes"
 KB_DIR = REPO / "samples" / "knowledge-base"
 FACTS = KB_DIR / "product-facts.md"
 DRAFTBASE = REPO / "draftbase"
@@ -245,7 +246,7 @@ def kb_markdown(released: list[dict]) -> str:
 
 
 def build_kb(released: list[dict]) -> dict:
-    out = KB_OUT / "consolidcomplete"
+    out = kb_draft_dir(KB_OUT, "consolidcomplete", "general")
     draft_v2 = kb_markdown(released)
     drafts_dir = out / "drafts"
     draft_v2_path = drafts_dir / "draft-v2.md"
@@ -278,7 +279,7 @@ def build_kb(released: list[dict]) -> dict:
     report = {
         "sample": "consolidcomplete",
         "doc_type": "release-notes-topic",
-        "source": "samples/release-notes/consolidcomplete.html",
+        "source": "samples/feed-general/release-notes/consolidcomplete.html",
         "facts_source": "samples/knowledge-base/product-facts.md",
         "status": review["status"],
         "named_gaps": review["named_gaps"],

@@ -88,3 +88,5 @@ Test SSO with a non-admin account before enabling it for the organization.
 ## Troubleshooting
 
 Role mapping changes take effect on the user's next sign-in.
+
+<!-- approved=true -->

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "scope": "draftbase",
+  "status": "reviewed",
+  "files_reviewed": [
+    "draftbase/PMM/draft-PMM-general/draft-pmm-transcripts/draft-final.md",
+    "draftbase/PMM/draft-PMM-general/draft-pmm-transcripts/drafts/draft-v1.md",
+    "draftbase/PMM/draft-PMM-general/draft-pmm-transcripts/drafts/draft-v2.md"
+  ],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [
+    {
+      "file": "draftbase/PMM/draft-PMM-general/draft-pmm-transcripts/drafts/draft-v1.md",
+      "line": 1,
+      "type": "grammar",
+      "incorrect": "Login in seconds",
+      "suggested": "Log in within seconds",
+      "context": "Meet AcmeCloud's revolutionary, cutting-edge workspace. Login in seconds and enjoy a seamless experience on every device. Our game-changing exports are the best in the business, so start utilizing them today."
+    },
+    {
+      "file": "draftbase/PMM/draft-PMM-general/draft-pmm-transcripts/drafts/draft-v1.md",
+      "line": 13,
+      "type": "grammar",
+      "incorrect": "login",
+      "suggested": "log in",
+      "context": "[00:00:26] Raj (Solutions Engineer): Right, and now when you login to AcmeCloud Supply Chain, you just click on Inventory > Warehouse Rules and set an automated reorder threshold per SKU."
+    }
+  ],
+  "inherited_entries": [],
+  "upstream_reports": [],
+  "needs_human_review": []
+}

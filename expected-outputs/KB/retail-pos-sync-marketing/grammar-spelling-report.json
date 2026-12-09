@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "scope": "draftbase",
+  "status": "reviewed",
+  "files_reviewed": [
+    "draftbase/KB/draft-kb-retail/draft-retail-pos-sync-marketing/draft-final.md",
+    "draftbase/KB/draft-kb-retail/draft-retail-pos-sync-marketing/draft-final.dita",
+    "draftbase/KB/draft-kb-retail/draft-retail-pos-sync-marketing/drafts/draft-v1.md",
+    "draftbase/KB/draft-kb-retail/draft-retail-pos-sync-marketing/drafts/draft-v2.md"
+  ],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [
+    {
+      "file": "draftbase/KB/draft-kb-retail/draft-retail-pos-sync-marketing/drafts/draft-v1.md",
+      "line": 6,
+      "type": "grammar",
+      "incorrect": "can login on any",
+      "suggested": "can log in on any",
+      "context": "* Store associates can login on any iPad or Android tablet (iOS 16+ or Android 13+) to check stock across all locations."
+    }
+  ],
+  "inherited_entries": [],
+  "upstream_reports": [],
+  "needs_human_review": []
+}

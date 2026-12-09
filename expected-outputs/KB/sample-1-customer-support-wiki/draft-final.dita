@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<topic id="escalate-a-northwind-support-hub-ticket">
+  <title>Escalate a Northwind Support Hub ticket</title>
+  <body>
+    <p>Version: 1.0 Last updated: 2026-12-09</p>
+    <section>
+      <title>Overview</title>
+    <p>An active Enterprise SLA tier is required to escalate a ticket to Tier 2 Engineering.</p>
+    </section>
+    <section>
+      <title>Prerequisites</title>
+    <ul>
+      <li><p>Confirm that the customer has an active Enterprise SLA tier.</p></li>
+    </ul>
+    </section>
+    <section>
+      <title>Steps</title>
+    <ol>
+      <li><p>Sign in to the Northwind Agent Console.</p></li>
+    </ol>
+    <ol>
+      <li><p>Open the Ticket Queue and select the red flame icon next to the target ticket ID.</p></li>
+    </ol>
+    <ol>
+      <li><p>Select Tier 2 Engineering from the escalation menu, then select Submit.</p></li>
+    </ol>
+    <ol>
+      <li><p>Send canned response template ESC-99 after submission.</p></li>
+    </ol>
+    </section>
+    <section>
+      <title>Example</title>
+    <p>Escalate an Enterprise-tier ticket and send template ESC-99.</p>
+    </section>
+    <section>
+      <title>Troubleshooting</title>
+    <p>Standard and Pro tiers do not create a Tier 2 queue item when escalation is attempted.</p>
+    </section>
+  </body>
+</topic>
+<!-- approved=true -->

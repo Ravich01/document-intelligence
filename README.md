@@ -17,6 +17,7 @@ draftbase/
   PMM/<sample>/               PMM output per input: draft-final.md, drafts/
   PMM/01..05 *.md             PMM suite from the release notes: positioning, buyers guide,
                               datasheet, battlecard, launch brief
+  PMM/modules/<module>/<type>/ Five module-specific PMM drafts for each canonical KB module
   PMM/review-report.json      Pre-review for the PMM suite
   run-summary.json            Summary of the last demo run
 rag/                          Local keyword RAG (ingest + retriever)
@@ -60,8 +61,9 @@ Status is `PENDING_HUMAN_APPROVAL` only when no gaps remain. Otherwise it is `NE
 - Each output folder is named after its input file's stem. For example, `draftbase/KB/consolidcomplete/`.
 - KB folder: `draft-final.md` and `draft-final.dita` at the top level. `drafts/` holds `draft-v1.md`, `draft-v2.md` (the latest grounded draft), and `review-report.json`.
 - PMM folder: `draft-final.md` at the top level, and `drafts/` with the same kinds of files.
+- `PMM/modules/<module>/<type>/` contains five grounded PMM drafts for each of General, Customer Support, Supply Chain, Retail, Finance, and Admin. These are generated from each module's KB draft and facts source; unsupported details remain marked `[MISSING INFO - NEED HUMAN]`.
 - **Previous versions:** when an input changes, the superseded finals and drafts move to `drafts/previous/<timestamp>/` before the new ones are written. Unchanged inputs leave no archive.
-- The release-notes module writes its PMM suite at `draftbase/PMM/` (not per input), because the five documents cover the whole release.
+- The release-notes module writes its aggregate PMM suite at `draftbase/PMM/`. The module-specific set supplements, and does not replace, those five aggregate documents.
 
 ## Refresh
 
@@ -101,7 +103,7 @@ Refreshes preserve existing Markdown in `draftbase/` and add new entries from `s
 ```bash
 python src/export_initial_deliverables.py
 ```
-This command exports approved KB `draft-final.md` files from `draftbase/KB/` into `initialdeliverables/KB/<module>/`. For each KB article, add `<!-- approved=true -->` at the end of both `draft-final.md` and `draft-final.dita`. Both files must have the marker. PMM exports include the five top-level deliverables—Positioning + Messaging House, Buyer’s Guide, Sales One-Pager / Datasheet, Competitive Battlecard, and Launch Solutions Brief—and approved module-level PMM drafts of type `launch-brief`, `sales-one-pager`, or `datasheet`. Add the same marker at the end of each PMM `.md` file. Unapproved files are skipped, and existing deliverables are left untouched. New generated content clears an existing approval marker; re-approve after reviewing. Remove the marker when making manual edits, then add it again after approval. The command writes PDF and HTML files and maintains `samples/draftbase-entry.json` for sample-to-draftbase history and `draftbase/initialdeliverables-entry.json` for draftbase-to-initialdeliverables history.
+This command exports approved KB `draft-final.md` files from `draftbase/KB/` into `initialdeliverables/KB/<module>/`. For each KB article, add `<!-- approved=true -->` at the end of both `draft-final.md` and `draft-final.dita`. Both files must have the marker. PMM exports include the five aggregate deliverables—Positioning + Messaging House, Buyer’s Guide, Sales One-Pager / Datasheet, Competitive Battlecard, and Launch Solutions Brief—plus five module-specific drafts for each of the six modules. Add `<!-- approved=true -->` at the end of each PMM `.md` file to approve it; newly generated module drafts are unapproved by default. Unapproved files are skipped, and existing deliverables are left untouched. New generated content clears an existing approval marker; re-approve after reviewing. Remove the marker when making manual edits, then add it again after approval. The command writes PDF and HTML files and maintains `samples/draftbase-entry.json` for sample-to-draftbase history and `draftbase/initialdeliverables-entry.json` for draftbase-to-initialdeliverables history.
 
 ## Run the live pipeline on the Confluence inputs (needs ANTHROPIC_API_KEY)
 ```bash

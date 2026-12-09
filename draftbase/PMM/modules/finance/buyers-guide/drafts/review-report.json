@@ -1,0 +1,58 @@
+{
+  "module": "finance",
+  "doc_type": "buyers-guide",
+  "kb_source": "draftbase/KB/draft-kb-finance/draft-finance-month-end-reconciliation/drafts/draft-v2.md",
+  "facts_source": "samples/knowledge-base/product-access.md",
+  "status": "NEEDS_HUMAN_EDIT",
+  "named_gaps": [
+    "Last updated: [MISSING INFO - NEED HUMAN]",
+    "Buyer trial, contact, and purchase path: [MISSING INFO - NEED HUMAN]"
+  ],
+  "before": {
+    "score": 86,
+    "readiness": "Needs Minor Fix"
+  },
+  "after": {
+    "score": 86,
+    "readiness": "Needs Minor Fix"
+  },
+  "checks": [
+    {
+      "check": "title_present",
+      "pass": true
+    },
+    {
+      "check": "version_or_date_present",
+      "pass": true
+    },
+    {
+      "check": "required_sections",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "terminology_clean",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "check": "no_placeholders",
+      "pass": true,
+      "found": []
+    },
+    {
+      "check": "claims_traceable",
+      "pass": true,
+      "cited_chunks": [
+        "KB-05"
+      ],
+      "invalid_chunk_ids": [],
+      "unverified_facts": []
+    },
+    {
+      "check": "no_open_gaps",
+      "pass": false,
+      "gap_count": 2
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+HOW WE ACHIEVE THE GOAL
+Document Intelligence Capstone (Northwind App)
+=====================================================================
+
+1. THE GOAL
+-----------
+Turn messy source material (demo transcripts, wiki dumps, marketing
+blurbs, release notes) into:
+
+  a. Reviewed, rebranded Markdown topics and DITA-XML topics
+     (KB output in draftbase/KB/<input>/), and
+  b. Sales, positioning, and launch documents (PMM output in
+     draftbase/PMM/), and
+  c. Approved PDF and HTML deliverables (initialdeliverables/).
+
+Every step must be grounded in the local knowledge base, scored by
+deterministic rules, and held for human approval. Nothing publishes
+automatically.
+
+Success means:
+  - Every step cites a chunk ([KB-NN] or [C:product-access#N]).
+  - Unsupported details appear as [MISSING INFO - NEED HUMAN], never as
+    invented content.
+  - Zero banned, retired, or AcmeCloud terms in final output.
+  - DITA output is well-formed XML with a topic root and a title.
+  - The validator score improves from draft-v1 to the final file.
+  - Status is PENDING_HUMAN_APPROVAL only when no gaps remain;
+    otherwise NEEDS_HUMAN_EDIT with the gaps named.
+
+
+2. INPUTS (WHAT WE START WITH)
+------------------------------
+Stored under samples/. Team folders hold the raw sources:
+
+  samples/engineering-transcripts/*.txt   Demo transcripts (KB topics)
+  samples/sample-N-*.txt, samples/wiki/*  Wiki dumps and marketing copy
+  samples/pmm-scripts/*, pmm-transcripts  PMM scripts
+  samples/release-notes/*.html            Release notes. Status comes from
+                                          the file name: consolidcomplete
+                                          is released; consolidreview,
+                                          consoliddraft, and
+                                          consolismefeedback are not.
+  samples/knowledge-base/                 Ground truth:
+                                          product-facts.md, product-access.md,
+                                          style-guide.md, terms.csv,
+                                          terminology.csv
+
+Rule: only released items are verified product facts. Unreleased items
+appear only under "Not yet released" in the launch brief, marked not for
+publication.
+
+
+3. STAGES FOR EVERY INPUT
+-------------------------
+Stage 1 - Rapid first draft
+  - Keep the raw source as drafts/draft-v1.md.
+  - Retrieve the top chunks (BM25, rag/retriever.py).
+  - Write a grounded draft that cites [KB-NN] facts (drafter agent,
+    .claude/agents/, skill: doc-drafting-style).
+  - Output: drafts/draft-v1.md, then drafts/draft-v2.md (latest grounded).
+
+Stage 2 - Automated pre-review
+  - Deterministic score (mcp-server/validator.py via validate_server.py):
+    structure, terminology, placeholders, claim traceability, open gaps.
+  - Pre-reviewer agent judges what rules cannot: each step supported by
+    its cited chunk, logical order, and whether a user could follow it.
+    It never rewrites and never sets the score.
+  - Output: drafts/review-report.json.
+
+Stage 3 - Convert, rebrand, and clean up
+  - Apply rebranding (terms.csv / terminology.csv) and deduplication
+    (src/transforms.py, src/pmm_transform.py).
+  - Produce draft-final.md.
+  - For KB topics, convert to DITA-XML (src/dita.py, converter agent,
+    skill: dita-converter). Output: draft-final.dita.
+  - Run a cross-document terminology check over every final file.
+
+Stage 4 - Human approval
+  - A named reviewer reads the open gaps and edits the draft.
+  - To approve, add <!-- approved=true --> at the end of draft-final.md
+    AND draft-final.dita (KB), or of draft-final.md (PMM).
+  - Record reviewer name and timestamp in the pull request.
+
+Stage 5 - Export deliverables
+  - python src/export_initial_deliverables.py
+  - Only approved files are exported to initialdeliverables/KB/<module>/
+    and initialdeliverables/PMM/<module>/ as PDF and HTML.
+  - Unapproved files are skipped. Existing deliverables are left alone.
+
+
+4. MODULES AND PMM SUITE
+------------------------
+Six modules: General, Customer Support, Supply Chain, Retail, Finance,
+Admin.
+
+  draftbase/KB/<sample>/              One KB topic per input
+  draftbase/PMM/01..05-*.md           Aggregate PMM suite from release notes:
+                                      positioning, buyer's guide, datasheet,
+                                      battlecard, launch brief
+  draftbase/PMM/modules/<module>/<type>/
+                                      Five module-specific PMM drafts per
+                                      module, generated from each module's
+                                      KB draft and facts source
+
+Module PMM drafts are unapproved by default. The aggregate suite supplements
+the module set; it does not replace it.
+
+
+5. HOW WE RUN IT
+----------------
+Offline (no API key), from the repo root:
+
+  python -m venv .venv && source .venv/bin/activate
+  pip install -r requirements.txt
+  python src/refresh_outputs.py            # rebuild draftbase from samples
+  python src/refresh_outputs.py --force    # full rebuild
+  python src/export_initial_deliverables.py
+  python -m pytest tests -q
+
+Live (needs ANTHROPIC_API_KEY):
+
+  python src/run_live.py                   # Confluence inputs -> draftbase/KB/
+  python src/run_pipeline.py --source <file> --query "<query>" --out <folder>
+
+Confluence (needs ATLASSIAN_EMAIL and ATLASSIAN_API_TOKEN):
+
+  python src/confluence_fetch.py --url "<ProductInp folder URL>" --refresh
+
+Grammar and spelling:
+  Run the grammar-and-spelling agent. It writes JSON findings.
+  Then python src/refresh_outputs.py carries sample findings to draftbase/,
+  and python src/export_initial_deliverables.py carries them to
+  initialdeliverables/.
+
+Caution: the offline rebuild replaces live-pipeline drafts for the same
+input names. Old versions move to drafts/previous/<timestamp>/. Run the
+live pipeline again if you want its drafts current.
+
+Refresh behavior: refreshes add new entries and keep existing Markdown.
+To keep an old entry out of active content, wrap it in <!-- ... -->.
+
+
+6. CHECKS THAT PROVE THE GOAL IS MET
+------------------------------------
+For each KB and PMM file, confirm:
+  [ ] draft-final.md has no banned or retired terms
+  [ ] every step carries a [KB-NN] or [C:...] citation
+  [ ] every gap is shown as [MISSING INFO - NEED HUMAN]
+  [ ] status in review-report.json matches the gaps present
+  [ ] draft-final.dita parses as XML with a topic root and a title
+  [ ] before/after scores are recorded (draft-v1 vs final)
+
+Reproducibility: any reviewer can clone the repo, run the commands in
+section 5, and get the same outputs. Offline tests cover the export,
+grammar, PMM, release-notes, outputs, and validator logic.
+
+
+7. CURRENT STATE (FROM THE FILES, AS OF 2026-12-09)
+---------------------------------------------------
+From draftbase/run-summary.json and draftbase/PMM/review-report.json:
+  - general-kb-inputs KB: score 15 -> 100, PENDING_HUMAN_APPROVAL.
+  - general-kb-inputs PMM sales one-pager: score 29 -> 86, NEEDS_HUMAN_EDIT.
+    Gap: call to action and destination.
+  - PMM positioning-messaging-house: score 100, PENDING_HUMAN_APPROVAL.
+  - PMM buyer's guide, datasheet, battlecard: score 86, NEEDS_HUMAN_EDIT.
+    Gaps: trial, contact, and purchase path; pricing and ordering.
+  - supply-chain-low-stock-reorder KB: still has open gaps (the bulk CSV
+    upload control label and location, sample SKU rows, version and
+    last-updated dates, and the threshold field name).
+  - Some KB drafts were approved in the past; approval markers are present
+    in several draft-final files.
+
+Items to check before the next export: confirm the approval markers
+match the current state of each file, because re-generation clears them.
+
+
+8. OPEN WORK
+------------
+  a. Fill the [MISSING INFO - NEED HUMAN] gaps listed in section 7 with
+     facts from a verified source, or leave them marked.
+  b. Re-run the validator on every final file and record before/after
+     scores.
+  c. Approve only files with zero gaps. Re-approve any file that was
+     edited after approval.
+  d. Re-run src/export_initial_deliverables.py and verify the PDF and
+     HTML output.
+  e. Keep samples synthetic. Do not add real customer or internal content.

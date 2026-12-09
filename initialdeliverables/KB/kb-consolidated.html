@@ -1,0 +1,678 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Northwind App Knowledge Base - Initial deliverables</title><style>
+/* Theme matched to the release-notes HTML (outputs/html/rnitems.html) */
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 40px 20px; min-height: 100vh;
+  font-family: Segoe UI, Arial, sans-serif; background: #f3f5f9; color: #1d2433;
+}
+main, .page { max-width: 880px; margin: 0 auto; }
+h1 { margin: 0 0 8px; font-size: 1.9em; color: #1d2433; }
+p.sub { margin: 0 0 32px; color: #5b6478; }
+h2 { margin: 36px 0 16px; font-size: 1.4em; color: #1565c0; }
+h3 { margin: 0 0 12px; font-size: 1.2em; color: #1d2433; }
+.card, article {
+  position: relative; background: #fff; border-radius: 18px; padding: 28px; margin: 0 0 24px;
+  border-top: 8px solid #1565c0;
+  box-shadow: 0 2px 6px rgba(20,30,50,.08), 0 10px 28px rgba(20,30,50,.08);
+}
+p, li { line-height: 1.5; color: #4a5268; }
+a { color: #1565c0; font-weight: 600; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #d9dee8; padding: 8px; text-align: left; }
+th { background: #f3f5f9; color: #1d2433; }
+code { background: #eef1f6; padding: 1px 4px; border-radius: 4px; }
+hr { border: 0; border-top: 1px solid #d9dee8; margin: 32px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin: 0 0 16px; }
+.tile {
+  position: relative; aspect-ratio: 1 / 1; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 20px; border-radius: 18px; background: #fff; text-decoration: none; color: inherit; overflow: hidden;
+  border-top: 8px solid var(--accent, #1565c0);
+  box-shadow: 0 2px 6px rgba(20,30,50,.08), 0 10px 28px rgba(20,30,50,.08);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.tile:hover, .tile:focus-visible { transform: translateY(-4px); box-shadow: 0 4px 10px rgba(20,30,50,.12), 0 18px 36px rgba(20,30,50,.14); }
+.tile .label { font-size: 1.1em; font-weight: 700; color: var(--accent, #1565c0); word-break: break-word; }
+.tile .desc { font-size: .9em; color: #4a5268; }
+.tile .open { font-weight: 600; color: var(--accent, #1565c0); }
+@media (max-width: 560px) { body { padding: 20px 12px; } article { padding: 20px; } }
+@page { size: A4; margin: 18mm; }
+</style></head><body><main class="page"><h1>Northwind App Knowledge Base: initial deliverables</h1><p class="sub">Approved documents in this area, grouped by module.</p><div class="grid"><a class="tile" href="01-initial-general-northwind-app/initial-consolidcomplete.html" style="--accent: #2e7d32"><span class="label">consolidcomplete</span><span class="desc">01-initial-general-northwind-app</span><span class="open">Open &rarr;</span></a><a class="tile" href="01-initial-general-northwind-app/initial-general-kb-inputs.html" style="--accent: #2e7d32"><span class="label">general-kb-inputs</span><span class="desc">01-initial-general-northwind-app</span><span class="open">Open &rarr;</span></a><a class="tile" href="01-initial-general-northwind-app/initial-kbprepared-2-wiki.html" style="--accent: #2e7d32"><span class="label">kbprepared-2-wiki</span><span class="desc">01-initial-general-northwind-app</span><span class="open">Open &rarr;</span></a><a class="tile" href="01-initial-general-northwind-app/initial-pmm-transcripts.html" style="--accent: #2e7d32"><span class="label">pmm-transcripts</span><span class="desc">01-initial-general-northwind-app</span><span class="open">Open &rarr;</span></a><a class="tile" href="03-initial-supply-chain/initial-kbprepared-2-supply-chain-transcript.html" style="--accent: #ef6c00"><span class="label">kbprepared-2-supply-chain-transcript</span><span class="desc">03-initial-supply-chain</span><span class="open">Open &rarr;</span></a><a class="tile" href="03-initial-supply-chain/initial-supply-chain-low-stock-reorder.html" style="--accent: #ef6c00"><span class="label">supply-chain-low-stock-reorder</span><span class="desc">03-initial-supply-chain</span><span class="open">Open &rarr;</span></a><a class="tile" href="04-initial-retail-pos-sync/initial-kbprepared-3-retail-marketing.html" style="--accent: #1565c0"><span class="label">kbprepared-3-retail-marketing</span><span class="desc">04-initial-retail-pos-sync</span><span class="open">Open &rarr;</span></a><a class="tile" href="04-initial-retail-pos-sync/initial-retail-pos-sync-marketing.html" style="--accent: #1565c0"><span class="label">retail-pos-sync-marketing</span><span class="desc">04-initial-retail-pos-sync</span><span class="open">Open &rarr;</span></a><a class="tile" href="05-initial-finance/initial-finance-month-end-reconciliation.html" style="--accent: #6a1b9a"><span class="label">finance-month-end-reconciliation</span><span class="desc">05-initial-finance</span><span class="open">Open &rarr;</span></a><a class="tile" href="05-initial-finance/initial-kbprepared-4-finance-wiki.html" style="--accent: #6a1b9a"><span class="label">kbprepared-4-finance-wiki</span><span class="desc">05-initial-finance</span><span class="open">Open &rarr;</span></a><a class="tile" href="05-initial-finance/initial-sample-4-finance-wiki.html" style="--accent: #6a1b9a"><span class="label">sample-4-finance-wiki</span><span class="desc">05-initial-finance</span><span class="open">Open &rarr;</span></a><a class="tile" href="06-initial-admin-center/initial-admin-sso-configuration.html" style="--accent: #00838f"><span class="label">admin-sso-configuration</span><span class="desc">06-initial-admin-center</span><span class="open">Open &rarr;</span></a><a class="tile" href="06-initial-admin-center/initial-kbprepared-5-admin-transcript.html" style="--accent: #00838f"><span class="label">kbprepared-5-admin-transcript</span><span class="desc">06-initial-admin-center</span><span class="open">Open &rarr;</span></a></div><h2>01-initial-general-northwind-app</h2><article><h3>consolidcomplete</h3><h1>Northwind App 26.12 release notes</h1>
+<p>Version: 26.12
+Last updated: 2026-12-09</p>
+<h2>Overview</h2>
+<p>This topic lists the released changes in Northwind App 26.12 for the five modules: Admin Staff, Retail, Finance, Customer Support, and Supply Chain.</p>
+<h2>Admin Staff Module</h2>
+<h3>What's New</h3>
+<ul>
+<li>Added dark mode option in admin system settings (All users). Action: None.</li>
+<li>Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes (IT administrators). Action: Connect HRIS directory sync in Identity Settings.</li>
+<li>Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy (Office administrators). Action: None.</li>
+</ul>
+<h3>Improvements</h3>
+<ul>
+<li>Faster sign in on slow networks (Mobile users). Action: None.</li>
+<li>Dashboard loads 40% faster for large teams (Team admins). Action: None.</li>
+<li>Improved search relevance (All users). Action: None.</li>
+<li>Centralized audit log viewer supports filtering user sign in events, permission escalations, and configuration edits by IP address and date range (Security administrators). Action: None.</li>
+<li>Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles (HR administrators). Action: None.</li>
+<li>Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed (System administrators). Action: Set inactivity threshold in License Management.</li>
+<li>Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking (Facilities coordinators). Action: None.</li>
+</ul>
+<h3>Fixed Issues</h3>
+<ul>
+<li>Fixed dashboard not saving preferences (All users). Action: None.</li>
+<li>Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs (IT administrators). Action: None.</li>
+<li>Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes (HR administrators). Action: None.</li>
+<li>Fixed custom email notification templates reverting to default branding after system maintenance updates (System administrators). Action: None.</li>
+</ul>
+<h3>Known Issues</h3>
+<ul>
+<li>Notifications may arrive up to 5 minutes late on Android (Android users). Action: Check notification settings after update.</li>
+</ul>
+<h2>Retail Module</h2>
+<h3>What's New</h3>
+<ul>
+<li>Added scheduled exports (Team admins). Action: None.</li>
+</ul>
+<h3>Improvements</h3>
+<ul>
+<li>Sign in now remembers device for 30 days (All users). Action: None.</li>
+</ul>
+<h3>Fixed Issues</h3>
+<ul>
+<li>Fixed incorrect time zone on weekly reports (Analysts). Action: None.</li>
+<li>Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment (Store associates). Action: Enable Ship-to-Home Routing in Store Fulfillment Settings.</li>
+</ul>
+<h3>Breaking Changes</h3>
+<ul>
+<li>Removed legacy v1 export API; use the v2 export endpoint instead (Integration developers). Action: Migrate to v2 export endpoint before upgrading.</li>
+</ul>
+<h2>Finance Module</h2>
+<h3>What's New</h3>
+<ul>
+<li>ASC 606 and IFRS 15 revenue recognition engine automates deferred revenue amortization schedules for multi-year subscription contracts (Revenue accountants). Action: None.</li>
+<li>Real-time cash flow forecasting dashboard models 13-week liquidity projections using open receivables, scheduled payables, and payroll commitments (Financial planners). Action: None.</li>
+</ul>
+<h3>Improvements</h3>
+<ul>
+<li>Accounts receivable dunning workflows allow customizable escalation cadences and automated payment link generation based on customer risk scores (Accounts receivable specialists). Action: None.</li>
+<li>General ledger journal entry bulk uploader validates balanced debit and credit totals and active account codes prior to posting (Staff accountants). Action: None.</li>
+</ul>
+<h3>Fixed Issues</h3>
+<ul>
+<li>Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts (Finance controllers). Action: None.</li>
+<li>Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses (Treasury analysts). Action: None.</li>
+</ul>
+<h3>Known Issues</h3>
+<ul>
+<li>Audit trail export may truncate user approval timestamps for journal entries exceeding 200 line items (Finance administrators). Action: None.</li>
+</ul>
+<h2>Customer Support Module</h2>
+<h3>What's New</h3>
+<ul>
+<li>AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue (Support agents). Action: None.</li>
+<li>Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline (Support agents). Action: None.</li>
+<li>New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket (Support administrators). Action: Enable the Knowledge Base widget in Portal Settings.</li>
+<li>Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation (Support agents). Action: None.</li>
+</ul>
+<h3>Improvements</h3>
+<ul>
+<li>SLA countdown timer now pauses automatically when a ticket status is set to Awaiting Customer Response and resumes upon reply (Support agents). Action: None.</li>
+<li>Canned response templates support dynamic customer variables such as account tier, open order ID, and regional support hours (Support agents). Action: None.</li>
+<li>CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure (Support administrators). Action: Configure the CSAT delay timer in Notification Settings.</li>
+<li>Agent collision detection displays a live banner when two agents open or type in the same customer ticket simultaneously (Support agents). Action: None.</li>
+<li>Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages (Support agents). Action: None.</li>
+</ul>
+<h3>Fixed Issues</h3>
+<ul>
+<li>Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients (Support agents). Action: None.</li>
+<li>Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues (Support administrators). Action: None.</li>
+<li>Fixed filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records (Support agents). Action: None.</li>
+</ul>
+<h2>Supply Chain Module</h2>
+<h3>What's New</h3>
+<ul>
+<li>Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan (Logistics coordinators). Action: None.</li>
+<li>Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers (Procurement specialists). Action: None.</li>
+<li>Purchase order discrepancy resolver highlights quantity and unit-price mismatches between ASN manifests and warehouse receiving logs (Warehouse operators). Action: None.</li>
+<li>Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch (Trade compliance specialists). Action: Enable HS Code Pre-Check in Compliance Settings.</li>
+<li>Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs (Inventory planners). Action: None.</li>
+</ul>
+<h3>Improvements</h3>
+<ul>
+<li>Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim (Warehouse operators). Action: Configure default carrier return accounts in Warehouse Settings.</li>
+<li>Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes (Inventory planners). Action: Review and update lead-time buffers in Inventory Rules.</li>
+<li>Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates (Logistics coordinators). Action: None.</li>
+<li>Lot traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds (Quality assurance teams). Action: None.</li>
+<li>Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration (Logistics coordinators). Action: Configure carrier free-time thresholds in Freight Rules.</li>
+<li>Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD (Procurement specialists). Action: None.</li>
+<li>Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map (Logistics coordinators). Action: None.</li>
+<li>Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers (Logistics coordinators). Action: None.</li>
+</ul>
+<h3>Fixed Issues</h3>
+<ul>
+<li>Fixed an issue where split shipments across multiple containers showed partial fulfillment as closed in the vendor portal (Logistics coordinators). Action: None.</li>
+<li>Resolved EDI 856 parsing failures when supplier tracking numbers contained alphanumeric prefixes (Supply chain administrators). Action: None.</li>
+<li>Fixed inventory allocation locks that remained active after a backordered transfer request was canceled (Inventory planners). Action: None.</li>
+<li>Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches (Warehouse operators). Action: None.</li>
+</ul>
+<h3>Known Issues</h3>
+<ul>
+<li>Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations (Inventory planners). Action: None.</li>
+</ul>
+<!-- approved=true --></article><hr><article><h3>general-kb-inputs</h3><h1>Sign in and export a project in the Northwind App</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Overview</h2>
+<p>Sign in to the Northwind App, then export a project to a CSV or PDF file.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>
+<p>A work email address and password.</p>
+</li>
+<li>
+<p>An authenticator app, if two-step verification is turned on.</p>
+</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>
+<p>Open the Northwind App sign-in page in your browser.</p>
+</li>
+<li>
+<p>Enter your work email address and password.</p>
+</li>
+<li>
+<p>Select Sign in.</p>
+</li>
+<li>
+<p>Open the project.</p>
+</li>
+<li>
+<p>Select Export.</p>
+</li>
+<li>
+<p>Choose CSV or PDF.</p>
+</li>
+</ol>
+<h2>Example</h2>
+<p>Sign in with your work email address and password, open a project, select Export, and choose CSV. A CSV export supports up to 10,000 rows.</p>
+<h2>Troubleshooting</h2>
+<p>If five failed sign-in attempts lock your account, wait 15 minutes before you try again.</p>
+<p>If an export has more than 10,000 rows, split it into smaller exports by date range.</p>
+<!-- approved=true --></article><hr><article><h3>kbprepared-2-wiki</h3><h1>Reset a forgotten password in the Northwind App</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Overview</h2>
+<p>Reset your password from the sign-in page if you forget it.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>Access to your work email address.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>
+<p>Open the Northwind App sign-in page in your browser.</p>
+</li>
+<li>
+<p>Select Forgot password.</p>
+</li>
+<li>
+<p>Enter your work email address.</p>
+</li>
+<li>
+<p>Open the reset link within 30 minutes.</p>
+</li>
+</ol>
+<h2>Example</h2>
+<p>Select Forgot password, enter your work email address, and open the reset link within 30 minutes.</p>
+<h2>Troubleshooting</h2>
+<p>If five failed sign-in attempts lock your account, wait 15 minutes before you try again.</p>
+<!-- approved=true --></article><hr><article><h3>pmm-transcripts</h3><h1>Export a project from the Northwind App</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Overview</h2>
+<p>Export a project from the Northwind App to a CSV or PDF file.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>Sign in with your work email address and password.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>
+<p>Open the project.</p>
+</li>
+<li>
+<p>Select Export.</p>
+</li>
+<li>
+<p>Choose CSV or PDF.</p>
+</li>
+</ol>
+<h2>Example</h2>
+<p>Open a project, select Export, and choose CSV. A CSV export supports up to 10,000 rows.</p>
+<h2>Troubleshooting</h2>
+<p>If an export has more than 10,000 rows, split it into smaller exports by date range.</p>
+<p>The source says sign-in takes seconds. No verified sign-in time is in the facts. [MISSING INFO - NEED HUMAN]</p>
+<!-- approved=true --></article><hr><h2>03-initial-supply-chain</h2><article><h3>kbprepared-2-supply-chain-transcript</h3><h1>Review Northwind Supply Chain low-stock reordering</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Overview</h2>
+<p>Northwind Supply Chain supports per-SKU reorder thresholds and bulk CSV imports.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>For a bulk import, prepare a CSV with sku_id, min_qty, and supplier_code columns.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>
+<p>Open Inventory &gt; Warehouse Rules and set a minimum reorder threshold for each SKU.</p>
+</li>
+<li>
+<p>For bulk imports, upload a CSV file no larger than 5 MB with the required columns.</p>
+</li>
+<li>
+<p>Route purchase orders above $10,000 to a Finance Manager for approval.</p>
+</li>
+<li>
+<p>Send approved purchase orders to the configured vendor EDI endpoint.</p>
+</li>
+</ol>
+<h2>Example</h2>
+<p>A purchase order at or below $10,000 releases automatically.</p>
+<h2>Troubleshooting</h2>
+<p>A bulk upload larger than 5 MB returns 413 Payload Too Large.</p>
+<!-- approved=true --></article><hr><article><h3>supply-chain-low-stock-reorder</h3><h1>Set up low-stock reordering in Northwind Supply Chain</h1>
+<p>Version: [MISSING INFO - NEED HUMAN]
+Last updated: [MISSING INFO - NEED HUMAN]</p>
+<h2>Overview</h2>
+<p>You set a minimum reorder threshold for SKUs in Northwind Supply Chain, either one SKU at a time or in bulk. This supports automated low-stock reordering.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>You are a warehouse manager. [C:product-access#4]</li>
+<li>For bulk setup, a CSV file that is 5 MB or smaller, with the columns <code>sku_id</code>, <code>min_qty</code>, and <code>supplier_code</code>. [C:product-access#4]</li>
+<li>A Finance Manager available to approve automated purchase orders (POs) over $10,000. [C:product-access#4]</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Go to <code>Inventory &gt; Warehouse Rules</code>. [C:product-access#4]</li>
+</ol>
+<p><strong>Path A: Set a threshold for one SKU</strong></p>
+<ol>
+<li>Set a minimum reorder threshold for the SKU directly in Warehouse Rules. [C:product-access#4]</li>
+<li>Threshold field name and location: [MISSING INFO - NEED HUMAN]</li>
+</ol>
+<p><strong>Path B: Set thresholds in bulk</strong></p>
+<ol>
+<li>For bulk setup, prepare one CSV file that meets the CSV prerequisite. [C:product-access#4]</li>
+<li>[MISSING INFO - NEED HUMAN] (The UI label and location of the CSV upload control are not in the retrieved chunks.)</li>
+</ol>
+<p><strong>Both paths: Approve high-value POs</strong></p>
+<ol>
+<li>If an automated PO total exceeds $10,000, ask a Finance Manager to approve it. [C:product-access#4]</li>
+</ol>
+<p><strong>Note:</strong> An automated PO with a total at or below $10,000 releases automatically. Approved POs transmit to the configured vendor EDI endpoint. [C:product-access#4]</p>
+<h2>Example</h2>
+<p>You are a warehouse manager who needs thresholds for many SKUs. You go to <code>Inventory &gt; Warehouse Rules</code> and prepare one CSV file with the header row <code>sku_id,min_qty,supplier_code</code>. [C:product-access#4]</p>
+<p>[MISSING INFO - NEED HUMAN] (Sample SKU rows and the CSV submission procedure are not in the retrieved chunks. See Step 4.)</p>
+<p>A resulting automated PO totals more than $10,000, so a Finance Manager approves it before release. [C:product-access#4]</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>Your CSV file returns HTTP <code>413 Payload Too Large</code>:</strong> The file is larger than 5 MB. Reduce the file to 5 MB or smaller and submit it again. [C:product-access#4]</li>
+<li><strong>An automated PO totals more than $10,000:</strong> It requires Finance Manager approval before release. Ask a Finance Manager to approve it. [C:product-access#4]</li>
+</ul>
+<h1>Review Northwind Supply Chain low-stock reordering</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Overview</h2>
+<p>Northwind Supply Chain supports per-SKU reorder thresholds and bulk CSV imports.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>For a bulk import, prepare a CSV with sku_id, min_qty, and supplier_code columns.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>
+<p>Open Inventory &gt; Warehouse Rules and set a minimum reorder threshold for each SKU.</p>
+</li>
+<li>
+<p>For bulk imports, upload a CSV file no larger than 5 MB with the required columns.</p>
+</li>
+<li>
+<p>Route purchase orders above $10,000 to a Finance Manager for approval.</p>
+</li>
+<li>
+<p>Send approved purchase orders to the configured vendor EDI endpoint.</p>
+</li>
+</ol>
+<h2>Example</h2>
+<p>A purchase order at or below $10,000 releases automatically.</p>
+<h2>Troubleshooting</h2>
+<p>A bulk upload larger than 5 MB returns 413 Payload Too Large.</p>
+<!-- approved=true --></article><hr><h2>04-initial-retail-pos-sync</h2><article><h3>kbprepared-3-retail-marketing</h3><h1>Review Northwind Retail POS Sync capabilities</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Overview</h2>
+<p>Northwind Retail POS Sync updates online inventory after barcode scans and routes curbside orders to stores with available stock.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>Use an iPad running iOS 16 or later or an Android tablet running Android 13 or later.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>
+<p>Scan a barcode at a brick-and-mortar register. The online storefront inventory count updates within 2 seconds.</p>
+</li>
+<li>
+<p>Use curbside pickup routing to send online orders to the nearest store with available stock.</p>
+</li>
+<li>
+<p>Use a supported associate device: an iPad running iOS 16 or later or an Android tablet running Android 13 or later.</p>
+</li>
+<li>
+<p>When store Wi-Fi disconnects, the POS app queues sales transactions locally and syncs them when connectivity returns.</p>
+</li>
+</ol>
+<h2>Example</h2>
+<p>A barcode scan updates online storefront inventory within 2 seconds.</p>
+<h2>Troubleshooting</h2>
+<p>When store Wi-Fi disconnects, the POS app queues sales locally and syncs them after connectivity returns.</p>
+<!-- approved=true --></article><hr><article><h3>retail-pos-sync-marketing</h3><h1>Use Retail POS Sync in the Northwind App</h1>
+<p>Version: 8.4</p>
+<h2>Overview</h2>
+<p>Retail POS Sync connects your store registers with your online storefront. You scan an item barcode at a register, and the online storefront inventory count updates.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>An iPad running iOS 16 or later, or an Android tablet running Android 13 or later. [C:product-access#5]</li>
+<li>A Northwind App account with access to the Retail POS Sync module. [MISSING INFO - NEED HUMAN]</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Sign in to the Northwind App on the tablet. [MISSING INFO - NEED HUMAN]</li>
+<li>[MISSING INFO - NEED HUMAN] (How to open the Retail POS Sync module and start scanning is not in the retrieved chunks.)</li>
+<li>Scan the item barcode at the register. [C:product-access#5]</li>
+<li>Confirm that the online storefront inventory count for the item updates within 2 seconds. [C:product-access#5]</li>
+</ol>
+<h2>Example</h2>
+<p>An associate uses an iPad running iOS 16 to scan an item barcode at the register. The online storefront count for that item updates within 2 seconds. [C:product-access#5]</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>Store Wi-Fi disconnects:</strong> Retail POS Sync queues sales transactions locally. It syncs them automatically once network connectivity returns. [C:product-access#5]</li>
+</ul>
+<h1>Review Northwind Retail POS Sync capabilities</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Overview</h2>
+<p>Northwind Retail POS Sync updates online inventory after barcode scans and routes curbside orders to stores with available stock.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>Use an iPad running iOS 16 or later or an Android tablet running Android 13 or later.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>
+<p>Scan a barcode at a brick-and-mortar register. The online storefront inventory count updates within 2 seconds.</p>
+</li>
+<li>
+<p>Use curbside pickup routing to send online orders to the nearest store with available stock.</p>
+</li>
+<li>
+<p>Use a supported associate device: an iPad running iOS 16 or later or an Android tablet running Android 13 or later.</p>
+</li>
+<li>
+<p>When store Wi-Fi disconnects, the POS app queues sales transactions locally and syncs them when connectivity returns.</p>
+</li>
+</ol>
+<h2>Example</h2>
+<p>A barcode scan updates online storefront inventory within 2 seconds.</p>
+<h2>Troubleshooting</h2>
+<p>When store Wi-Fi disconnects, the POS app queues sales locally and syncs them after connectivity returns.</p>
+<!-- approved=true --></article><hr><h2>05-initial-finance</h2><article><h3>finance-month-end-reconciliation</h3><h1>Reconcile vendor invoices at month-end</h1>
+<p>Version: [MISSING INFO - NEED HUMAN]
+Last updated: [MISSING INFO - NEED HUMAN]</p>
+<h2>Overview</h2>
+<p>You reconcile vendor invoices against approved purchase orders (POs) in Northwind Finance before you close the monthly ledger. You run a 3-way match, handle variances, and export the audit log.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>Access to <strong>Finance &gt; Accounts Payable &gt; Reconciliation Queue</strong>. [C:product-access#6]</li>
+<li>An approved PO, a Goods Receipt Note (GRN), and a vendor invoice for the billing period you select. [C:product-access#6]</li>
+<li>A user with the <code>Finance_Controller</code> role to review and approve variances that exceed $50. [C:product-access#6]</li>
+<li>[MISSING INFO - NEED HUMAN] The role or permission you need to run the 3-way match and export the audit log.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Navigate to <strong>Finance &gt; Accounts Payable &gt; Reconciliation Queue</strong>. [C:product-access#6]</li>
+<li>Filter the queue by status <strong>Unmatched</strong>. [C:product-access#6]</li>
+<li>Select the billing period. [C:product-access#6]</li>
+<li>Run the 3-way match to compare the approved PO, the GRN, and the vendor invoice. [C:product-access#6]
+   [MISSING INFO - NEED HUMAN] The UI label of the control that starts the match.</li>
+<li>Review the results. The system auto-approves variances up to 2% or $50, whichever is lower. [C:product-access#6]
+   [MISSING INFO - NEED HUMAN] The outcome for a variance that is above the auto-approval limit but does not exceed $50.</li>
+<li>Ask a user with the <code>Finance_Controller</code> role to review and approve each variance that exceeds $50. [C:product-access#6] [C:product-access#7]</li>
+<li>Export the final reconciliation audit sign in CSV or PDF format. [C:product-access#6]
+   [MISSING INFO - NEED HUMAN] The UI path and control for exporting the audit log.</li>
+</ol>
+<h2>Example</h2>
+<p>[MISSING INFO - NEED HUMAN] A concrete walkthrough with real values (for example, a sample PO, GRN, invoice, and variance amount). The retrieved chunks do not include one.</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li>The audit log exports only in CSV or PDF format. [C:product-access#6]</li>
+<li>Variances that exceed $50 stay unapproved until a user with the <code>Finance_Controller</code> role reviews and approves them. [C:product-access#6]</li>
+<li>If a role mapping change does not apply, the user must sign in again. Role mapping changes take effect at the user's next sign-in. [C:product-access#7]</li>
+<li>Known issue: an audit trail export may truncate user approval timestamps for journal entries that exceed 200 line items. [C:product-facts#10]</li>
+</ul>
+<h1>Review Northwind Finance invoice reconciliation</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Overview</h2>
+<p>Use the reconciliation queue to compare approved purchase orders, goods receipt notes, and vendor invoices for a billing period.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>Select a billing period and filter the reconciliation queue for Unmatched records.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>
+<p>Open Finance &gt; Accounts Payable &gt; Reconciliation Queue.</p>
+</li>
+<li>
+<p>Filter by Unmatched and select the billing period.</p>
+</li>
+<li>
+<p>Compare the approved purchase order, Goods Receipt Note, and Vendor Invoice for the selected period.</p>
+</li>
+<li>
+<p>Apply the variance rule: up to 2% or $50 (whichever is lower) is auto-approved; variances above $50 require Finance_Controller approval.</p>
+</li>
+<li>
+<p>Export the final reconciliation audit log as CSV or PDF.</p>
+</li>
+</ol>
+<h2>Example</h2>
+<p>Export the final audit log as CSV or PDF after reviewing the reconciliation results.</p>
+<h2>Troubleshooting</h2>
+<p>A variance above $50 requires manual review and approval by a user with the Finance_Controller role.</p>
+<!-- approved=true --></article><hr><article><h3>kbprepared-4-finance-wiki</h3><h1>Review Northwind Finance invoice reconciliation</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Overview</h2>
+<p>Use the reconciliation queue to compare approved purchase orders, goods receipt notes, and vendor invoices for a billing period.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>Select a billing period and filter the reconciliation queue for Unmatched records.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>
+<p>Open Finance &gt; Accounts Payable &gt; Reconciliation Queue.</p>
+</li>
+<li>
+<p>Filter by Unmatched and select the billing period.</p>
+</li>
+<li>
+<p>Compare the approved purchase order, Goods Receipt Note, and Vendor Invoice for the selected period.</p>
+</li>
+<li>
+<p>Apply the variance rule: up to 2% or $50 (whichever is lower) is auto-approved; variances above $50 require Finance_Controller approval.</p>
+</li>
+<li>
+<p>Export the final reconciliation audit log as CSV or PDF.</p>
+</li>
+</ol>
+<h2>Example</h2>
+<p>Export the final audit log as CSV or PDF after reviewing the reconciliation results.</p>
+<h2>Troubleshooting</h2>
+<p>A variance above $50 requires manual review and approval by a user with the Finance_Controller role.</p>
+<!-- approved=true --></article><hr><article><h3>sample-4-finance-wiki</h3><h1>Review Northwind Finance invoice reconciliation</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Overview</h2>
+<p>Use the reconciliation queue to compare approved purchase orders, goods receipt notes, and vendor invoices for a billing period.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>Select a billing period and filter the reconciliation queue for Unmatched records.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>
+<p>Open Finance &gt; Accounts Payable &gt; Reconciliation Queue.</p>
+</li>
+<li>
+<p>Filter by Unmatched and select the billing period.</p>
+</li>
+<li>
+<p>Compare the approved purchase order, Goods Receipt Note, and Vendor Invoice for the selected period.</p>
+</li>
+<li>
+<p>Apply the variance rule: up to 2% or $50 (whichever is lower) is auto-approved; variances above $50 require Finance_Controller approval.</p>
+</li>
+<li>
+<p>Export the final reconciliation audit log as CSV or PDF.</p>
+</li>
+</ol>
+<h2>Example</h2>
+<p>Export the final audit log as CSV or PDF after reviewing the reconciliation results.</p>
+<h2>Troubleshooting</h2>
+<p>A variance above $50 requires manual review and approval by a user with the Finance_Controller role.</p>
+<!-- approved=true --></article><hr><h2>06-initial-admin-center</h2><article><h3>admin-sso-configuration</h3><h1>Configure SAML 2.0 Single Sign-On and role mapping in Northwind Admin Center</h1>
+<p>Version: 8.4 [C:product-access#2]
+Last updated: [MISSING INFO - NEED HUMAN]</p>
+<h2>Overview</h2>
+<p>You set up SAML 2.0 Single Sign-On (SSO) in Northwind Admin Center. You then map your identity provider (IdP) groups to Northwind roles.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>Organization Owner permissions [C:product-access#7]</li>
+<li>An account with a supported IdP: Okta, Microsoft Entra ID, or Google Workspace [C:product-access#7]</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Go to Settings &gt; Security &gt; Single Sign-On. [C:product-access#7]</li>
+<li>Paste the IdP SAML 2.0 Metadata URL into Northwind Admin Center. [C:product-access#7]
+   [MISSING INFO - NEED HUMAN] Name of the Metadata URL field.</li>
+<li>Download the Northwind Service Provider (SP) certificate. [C:product-access#7]
+   [MISSING INFO - NEED HUMAN] Name of the download control.</li>
+<li>Upload the certificate to your IdP. [C:product-access#7]</li>
+<li>Save the SSO configuration.
+   [MISSING INFO - NEED HUMAN] The chunks do not confirm this step or the label of the save control.</li>
+<li>Test authentication with a non-admin test account before you enforce SSO organization-wide. [C:product-access#7]
+   [MISSING INFO - NEED HUMAN] The sequence of testing and role mapping (step 7) is unconfirmed.</li>
+<li>Map your IdP groups to the Northwind roles <code>Support_Agent</code>, <code>Supply_Planner</code>, <code>Store_Manager</code>, or <code>Finance_Controller</code>. [C:product-access#7]
+   [MISSING INFO - NEED HUMAN] Location in Admin Center for mapping groups to roles.</li>
+<li>Enforce SSO for the organization. [C:product-access#7]
+   [MISSING INFO - NEED HUMAN] Location or control for enforcing SSO.</li>
+</ol>
+<h2>Example</h2>
+<p>You are an Organization Owner who uses Okta. The group name in step 7 is an illustration. Use your own group name.</p>
+<ol>
+<li>Open Settings &gt; Security &gt; Single Sign-On. [C:product-access#7]</li>
+<li>
+<p>Paste the Okta SAML 2.0 Metadata URL: <code>&lt;your Okta SAML 2.0 Metadata URL&gt;</code>. [C:product-access#7]</p>
+</li>
+<li>
+<p>Download the Northwind SP certificate and upload it to Okta. [C:product-access#7]</p>
+</li>
+<li>
+<p>Save the SSO configuration.</p>
+</li>
+<li>
+<p>Sign in with a non-admin test account to confirm authentication works. [C:product-access#7]
+   [MISSING INFO - NEED HUMAN] The sequence of testing and role mapping (step 6) is unconfirmed.</p>
+</li>
+<li>
+<p>Map <code>&lt;your IdP finance group&gt;</code> to the <code>Finance_Controller</code> role. [C:product-access#7]</p>
+</li>
+<li>
+<p>Enforce SSO for the organization after the test succeeds. [C:product-access#7]</p>
+</li>
+</ol>
+<p>The role mapping change takes effect on the user's next sign-in. [C:product-access#7]</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>Administrator lockout:</strong> Enforcing SSO before you test can lock out administrators. Always test with a non-admin test account first. [C:product-access#7]</li>
+<li><strong>Role changes not visible:</strong> Role mapping changes take effect on the user's next sign-in. [C:product-access#7]</li>
+<li><strong>IdP not supported:</strong> Only Okta, Microsoft Entra ID, and Google Workspace are supported. [C:product-access#7]</li>
+<li><strong>Required permissions:</strong> Setting up SSO requires Organization Owner permissions. [C:product-access#7]</li>
+</ul>
+<h1>Configure Northwind Admin Center single sign-on</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Overview</h2>
+<p>Configure SAML single sign-on and map identity-provider groups to Northwind roles.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>You need Organization Owner permissions.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>
+<p>Open Settings &gt; Security &gt; Single Sign-On in Northwind Admin Center.</p>
+</li>
+<li>
+<p>Paste the identity provider's SAML 2.0 Metadata URL.</p>
+</li>
+<li>
+<p>Download the Northwind Service Provider certificate and upload it to the identity provider.</p>
+</li>
+<li>
+<p>Test authentication with a non-admin test account before enforcing SSO organization-wide.</p>
+</li>
+<li>
+<p>Map identity-provider groups to Support_Agent, Supply_Planner, Store_Manager, or Finance_Controller.</p>
+</li>
+</ol>
+<h2>Example</h2>
+<p>Test SSO with a non-admin account before enabling it for the organization.</p>
+<h2>Troubleshooting</h2>
+<p>Role mapping changes take effect on the user's next sign-in.</p>
+<!-- approved=true --></article><hr><article><h3>kbprepared-5-admin-transcript</h3><h1>Configure Northwind Admin Center single sign-on</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Overview</h2>
+<p>Configure SAML single sign-on and map identity-provider groups to Northwind roles.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>You need Organization Owner permissions.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>
+<p>Open Settings &gt; Security &gt; Single Sign-On in Northwind Admin Center.</p>
+</li>
+<li>
+<p>Paste the identity provider's SAML 2.0 Metadata URL.</p>
+</li>
+<li>
+<p>Download the Northwind Service Provider certificate and upload it to the identity provider.</p>
+</li>
+<li>
+<p>Test authentication with a non-admin test account before enforcing SSO organization-wide.</p>
+</li>
+<li>
+<p>Map identity-provider groups to Support_Agent, Supply_Planner, Store_Manager, or Finance_Controller.</p>
+</li>
+</ol>
+<h2>Example</h2>
+<p>Test SSO with a non-admin account before enabling it for the organization.</p>
+<h2>Troubleshooting</h2>
+<p>Role mapping changes take effect on the user's next sign-in.</p>
+<!-- approved=true --></article><hr></main></body></html>

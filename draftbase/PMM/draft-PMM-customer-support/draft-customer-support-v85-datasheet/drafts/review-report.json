@@ -1,0 +1,10 @@
+{
+  "module": "customer-support",
+  "doc_type": "datasheet",
+  "source": "v8.5 Pivot PMM strategy sync (pasted input)",
+  "status": "NEEDS_HUMAN_EDIT",
+  "named_gaps": [
+    "Runbook coverage limits",
+    "Pricing, packaging, and ordering"
+  ]
+}

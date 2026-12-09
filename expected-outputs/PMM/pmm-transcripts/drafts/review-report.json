@@ -1,7 +1,7 @@
 {
   "sample": "pmm-transcripts",
   "doc_type": "datasheet",
-  "kb_source": "draftbase/KB/pmm-transcripts/drafts/draft-v2.md",
+  "kb_source": "draftbase/KB/draft-kb-general/draft-pmm-transcripts/drafts/draft-v2.md",
   "facts_source": "samples/knowledge-base/product-facts.md",
   "status": "NEEDS_HUMAN_EDIT",
   "named_gaps": [

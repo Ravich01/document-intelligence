@@ -22,3 +22,5 @@ Configure SAML single sign-on and map identity-provider groups to Northwind role
 ## Next step
 
 Call to action and destination: [MISSING INFO - NEED HUMAN]
+
+<!-- approved=true -->

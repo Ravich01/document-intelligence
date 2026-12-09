@@ -31,19 +31,26 @@ class TextParser(HTMLParser):
 
 
 def route(title: str) -> tuple[Path, str]:
+    """Pick the samples/feed-* folder and file name for a Confluence page title."""
     title_lower = title.lower()
+    samples = REPO / "samples"
+    if "pmm" in title_lower or "script" in title_lower:
+        # PMM meeting scripts live in feed-pmm-scripts, whatever product module they cover.
+        safe = re.sub(r"[^a-z0-9]+", "-", title_lower).strip("-")
+        return samples / "feed-pmm-scripts", f"{safe}.md"
     if "customer" in title_lower:
-        return REPO / "samples" / "wiki", "customer-support-ticket-escalation.md"
+        return samples / "feed-customer-support", "customer-support-ticket-escalation.md"
     if "finance" in title_lower:
-        return REPO / "samples" / "wiki", "finance-month-end-reconciliation.md"
+        return samples / "feed-finance", "finance-month-end-reconciliation.md"
     if "supply" in title_lower:
-        return REPO / "samples" / "engineering-transcripts", "supply-chain-low-stock-reorder.txt"
+        return samples / "feed-supply-chain", "supply-chain-low-stock-reorder.txt"
     if "admin" in title_lower:
-        return REPO / "samples" / "engineering-transcripts", "admin-sso-configuration.txt"
+        return samples / "feed-admin", "admin-sso-configuration.txt"
     if "retail" in title_lower:
-        return REPO / "samples" / "pmm-scripts", "retail-pos-sync-marketing.txt"
+        # The retail PMM script already lives in feed-pmm-scripts; keep it there.
+        return samples / "feed-pmm-scripts", "retail-pos-sync-marketing.txt"
     safe = re.sub(r"[^a-z0-9]+", "-", title_lower).strip("-")
-    return REPO / "samples" / "wiki", f"{safe}.md"
+    return samples / "feed-general", f"{safe}.md"
 
 
 def fetch_pages(site: str, folder_id: str) -> list[dict]:

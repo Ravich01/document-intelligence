@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "scope": "draftbase",
+  "status": "reviewed",
+  "files_reviewed": [
+    "draftbase/KB/draft-kb-admin/draft-admin-sso-configuration/draft-final.md",
+    "draftbase/KB/draft-kb-admin/draft-admin-sso-configuration/draft-final.dita",
+    "draftbase/KB/draft-kb-admin/draft-admin-sso-configuration/drafts/draft-v1.md",
+    "draftbase/KB/draft-kb-admin/draft-admin-sso-configuration/drafts/draft-v2.md"
+  ],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [],
+  "inherited_entries": [],
+  "upstream_reports": [],
+  "needs_human_review": [
+    {
+      "file": "draftbase/KB/draft-kb-admin/draft-admin-sso-configuration/drafts/draft-v1.md",
+      "line": 5,
+      "incorrect": "next sign in",
+      "suggested": "next sign-in",
+      "context": "[00:00:42] Admin Lead: Finally, map your IdP groups to Northwind roles: `Support_Agent`, `Supply_Planner`, `Store_Manager`, or `Finance_Controller`. Changes take effect on the user's next sign in.",
+      "type": "needs_human_review",
+      "reason": "Hyphenation, verb-form, or stray-text judgment that depends on context and house style; not a clear error."
+    }
+  ]
+}

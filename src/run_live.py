@@ -2,8 +2,8 @@
 """Run the live Claude pipeline (src/run_pipeline.py) on the Confluence inputs and arrange the output
 into the draftbase/ layout:
 
-  draftbase/KB/<name>/draft-final.md, draft-final.dita
-  draftbase/KB/<name>/drafts/draft-v*.md, review-report.json
+  draftbase/KB/draft-kb-<module>/draft-<name>/draft-final.md, draft-final.dita
+  draftbase/KB/draft-kb-<module>/draft-<name>/drafts/draft-v*.md, review-report.json
 
 Needs ANTHROPIC_API_KEY in the environment. Each input takes a few minutes and costs API tokens.
 """
@@ -16,21 +16,22 @@ sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "mcp-server"))
 
 import run_pipeline  # noqa: E402
+from feed_layout import find_input, kb_draft_dir  # noqa: E402
 from outputs import archive_previous  # noqa: E402
 
 KB_OUT = REPO / "draftbase" / "KB"
 STAGING = REPO / ".live-staging"
 
-INPUTS = (
-    ("customer-support-ticket-escalation", "samples/wiki/customer-support-ticket-escalation.md",
+INPUTS = (  # (name, input file stem, query)
+    ("customer-support-ticket-escalation", "customer-support-ticket-escalation",
      "escalate a Northwind Support Hub ticket to Tier 2 Engineering with an Enterprise SLA and send ESC-99"),
-    ("finance-month-end-reconciliation", "samples/wiki/finance-month-end-reconciliation.md",
+    ("finance-month-end-reconciliation", "finance-month-end-reconciliation",
      "month-end invoice reconciliation Finance Accounts Payable variance 2% $50 Finance_Controller audit log CSV PDF"),
-    ("supply-chain-low-stock-reorder", "samples/engineering-transcripts/supply-chain-low-stock-reorder.txt",
+    ("supply-chain-low-stock-reorder", "supply-chain-low-stock-reorder",
      "Supply Chain low stock reorder threshold Warehouse Rules bulk CSV 5 MB $10,000 Finance Manager EDI"),
-    ("admin-sso-configuration", "samples/engineering-transcripts/admin-sso-configuration.txt",
+    ("admin-sso-configuration", "admin-sso-configuration",
      "Admin Center SAML 2.0 single sign-on Organization Owner metadata URL role mapping Support_Agent Finance_Controller"),
-    ("retail-pos-sync-marketing", "samples/pmm-scripts/retail-pos-sync-marketing.txt",
+    ("retail-pos-sync-marketing", "retail-pos-sync-marketing",
      "Retail POS Sync barcode scan inventory 2 seconds iOS 16 Android 13 curbside offline sync"),
 )
 
@@ -49,13 +50,17 @@ def arrange(stage: Path, out: Path) -> None:
 
 
 def main() -> None:
-    for name, source, query in INPUTS:
+    for name, stem, query in INPUTS:
+        source = find_input(stem)
+        if source is None:
+            print(f"SKIP {name}: no samples/feed-*/{stem}.* found", flush=True)
+            continue
         stage = STAGING / name
         if stage.exists():
             shutil.rmtree(stage)
         print(f"=== {name}", flush=True)
-        report = run_pipeline.run(REPO / source, query, stage)
-        arrange(stage, KB_OUT / name)
+        report = run_pipeline.run(source, query, stage)
+        arrange(stage, kb_draft_dir(KB_OUT, name))
         print(f"=== {name}: status {report['status']}", flush=True)
     shutil.rmtree(STAGING, ignore_errors=True)
 

@@ -27,6 +27,7 @@ from transforms import dedupe_sentences, rebrand  # noqa: E402
 from outputs import additive_update, archive_previous, snapshot  # noqa: E402
 from dita import md_to_dita  # noqa: E402
 from grammar_reports import propagate_to_draftbase, sync_sample_inventory  # noqa: E402
+from feed_layout import find_input, kb_draft_dir, pmm_draft_dir  # noqa: E402
 
 UPDATED = "2026-12-09"
 
@@ -392,9 +393,10 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
 
     try:
         for sample in SAMPLES:
-            source_path = REPO / sample.source
-            if not source_path.is_file():
-                print(f"SKIP {sample.name}: input {sample.source} is not in samples/ (renamed or moved?)")
+            # Look the input up by file stem under samples/feed-*/ (the sample's declared path may be stale).
+            source_path = find_input(Path(sample.source).stem)
+            if source_path is None:
+                print(f"SKIP {sample.name}: no samples/feed-*/{Path(sample.source).stem}.* (renamed or moved?)")
                 skipped.append(sample.name)
                 continue
             source_text = source_path.read_text(encoding="utf-8")
@@ -435,7 +437,7 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
             kb_status = "NEEDS_HUMAN_EDIT" if gaps else "PENDING_HUMAN_APPROVAL"
             kb_final_md = _render_markdown(sample, include_citations=False)
 
-            kb_dir = output_dir / sample.name
+            kb_dir = kb_draft_dir(output_dir, sample.name)
             kb_final_md = additive_update(
                 (kb_dir / "draft-final.md").read_text(encoding="utf-8")
                 if (kb_dir / "draft-final.md").exists()
@@ -486,7 +488,7 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
             pmm_final = dedupe_sentences(rebrand(pmm_draft, terms))
             pmm_before = pmm_review(source_text, pmm_sections, REPO / facts)
 
-            pmm_dir_sample = pmm_dir / sample.name
+            pmm_dir_sample = pmm_draft_dir(pmm_dir, sample.name)
             pmm_final_path = pmm_dir_sample / "draft-final.md"
             pmm_final = additive_update(
                 pmm_final_path.read_text(encoding="utf-8") if pmm_final_path.exists() else "",
@@ -511,7 +513,7 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
             pmm_report = {
                 "sample": sample.name,
                 "doc_type": pmm_type,
-                "kb_source": f"draftbase/KB/{sample.name}/drafts/draft-v2.md",
+                "kb_source": (kb_dir / "drafts" / "draft-v2.md").relative_to(REPO).as_posix(),
                 "facts_source": facts,
                 "status": pmm_after["status"],
                 "named_gaps": pmm_after["named_gaps"],
@@ -544,10 +546,12 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     for sample in SAMPLES:
-        if (output_dir / sample.name).exists():
-            snapshot(output_dir / sample.name, expected_dir / "KB" / sample.name)
-        if (pmm_dir / sample.name).exists():
-            snapshot(pmm_dir / sample.name, expected_dir / "PMM" / sample.name)
+        kb_sample = kb_draft_dir(output_dir, sample.name)
+        if kb_sample.exists():
+            snapshot(kb_sample, expected_dir / "KB" / sample.name)
+        pmm_sample = pmm_draft_dir(pmm_dir, sample.name)
+        if pmm_sample.exists():
+            snapshot(pmm_sample, expected_dir / "PMM" / sample.name)
     shutil.copy2(summary_path, expected_dir / "run-summary.json")
     sync_sample_inventory()
     propagate_to_draftbase()

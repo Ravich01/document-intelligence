@@ -1,7 +1,7 @@
 {
   "sample": "general-kb-inputs",
   "doc_type": "sales-one-pager",
-  "kb_source": "draftbase/KB/general-kb-inputs/drafts/draft-v2.md",
+  "kb_source": "draftbase/KB/draft-kb-general/draft-general-kb-inputs/drafts/draft-v2.md",
   "facts_source": "samples/knowledge-base/product-facts.md",
   "status": "NEEDS_HUMAN_EDIT",
   "named_gaps": [

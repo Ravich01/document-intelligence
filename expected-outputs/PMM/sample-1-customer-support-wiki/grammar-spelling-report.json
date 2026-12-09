@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "scope": "draftbase",
+  "status": "reviewed",
+  "files_reviewed": [
+    "draftbase/PMM/draft-PMM-customer-support/draft-sample-1-customer-support-wiki/draft-final.md",
+    "draftbase/PMM/draft-PMM-customer-support/draft-sample-1-customer-support-wiki/drafts/draft-v1.md",
+    "draftbase/PMM/draft-PMM-customer-support/draft-sample-1-customer-support-wiki/drafts/draft-v2.md"
+  ],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [
+    {
+      "file": "draftbase/PMM/draft-PMM-customer-support/draft-sample-1-customer-support-wiki/drafts/draft-v1.md",
+      "line": 8,
+      "type": "grammar",
+      "incorrect": "login",
+      "suggested": "log in",
+      "context": "- First login to the AcmeCloud Agent Console."
+    }
+  ],
+  "inherited_entries": [],
+  "upstream_reports": [],
+  "needs_human_review": []
+}

@@ -41,14 +41,21 @@ def main() -> None:
     current = fingerprint()
     previous = json.loads(STATE.read_text(encoding="utf-8")).get("fingerprint") if STATE.exists() else None
     if previous == current and "--force" not in sys.argv:
+        import module_pmm
+
+        count = module_pmm.generate_module_pmm()
+        print(f"Generated or updated {count} module-level PMM drafts.")
         print("draftbase/ is up to date with samples/.")
         return
 
     import release_notes
     import run_demo
+    import module_pmm
 
     release_notes.build()
     run_demo.run(REPO / "draftbase" / "KB", REPO / "expected-outputs", REPO / "draftbase" / "PMM")
+    count = module_pmm.generate_module_pmm()
+    print(f"Generated or updated {count} module-level PMM drafts.")
     propagate_to_draftbase()
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps({"fingerprint": current}, indent=2), encoding="utf-8")

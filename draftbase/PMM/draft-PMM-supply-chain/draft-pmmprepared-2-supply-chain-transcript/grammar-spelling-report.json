@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "scope": "draftbase",
+  "status": "reviewed",
+  "files_reviewed": [
+    "draftbase/PMM/draft-PMM-supply-chain/draft-pmmprepared-2-supply-chain-transcript/draft-final.md",
+    "draftbase/PMM/draft-PMM-supply-chain/draft-pmmprepared-2-supply-chain-transcript/drafts/draft-v1.md",
+    "draftbase/PMM/draft-PMM-supply-chain/draft-pmmprepared-2-supply-chain-transcript/drafts/draft-v2.md"
+  ],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [],
+  "inherited_entries": [],
+  "upstream_reports": [],
+  "needs_human_review": []
+}

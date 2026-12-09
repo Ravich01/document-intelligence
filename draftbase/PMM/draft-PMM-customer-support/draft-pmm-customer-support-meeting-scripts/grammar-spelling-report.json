@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "scope": "draftbase",
+  "status": "reviewed",
+  "files_reviewed": [
+    "draftbase/PMM/draft-PMM-customer-support/draft-pmm-customer-support-meeting-scripts/draft-final.md"
+  ],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [
+    {
+      "file": "draftbase/PMM/draft-PMM-customer-support/draft-pmm-customer-support-meeting-scripts/draft-final.md",
+      "line": 10,
+      "type": "grammar",
+      "incorrect": "login",
+      "suggested": "log in",
+      "context": "[00:00:24] Raj (Solutions Engineer): Exactly. When a Tier 1 agent needs to escalate a high-priority ticket, they login to the AcmeCloud Agent Console and open the Ticket Queue."
+    }
+  ],
+  "inherited_entries": [],
+  "upstream_reports": [],
+  "needs_human_review": []
+}

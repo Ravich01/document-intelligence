@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "scope": "draftbase",
+  "status": "reviewed",
+  "files_reviewed": [
+    "draftbase/KB/draft-kb-finance/draft-finance-month-end-reconciliation/draft-final.md",
+    "draftbase/KB/draft-kb-finance/draft-finance-month-end-reconciliation/draft-final.dita",
+    "draftbase/KB/draft-kb-finance/draft-finance-month-end-reconciliation/drafts/draft-v1.md",
+    "draftbase/KB/draft-kb-finance/draft-finance-month-end-reconciliation/drafts/draft-v2.md"
+  ],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [],
+  "inherited_entries": [],
+  "upstream_reports": [],
+  "needs_human_review": [
+    {
+      "file": "draftbase/KB/draft-kb-finance/draft-finance-month-end-reconciliation/drafts/draft-v1.md",
+      "line": 55,
+      "type": "needs_human_review",
+      "incorrect": "Marketinh input",
+      "suggested": "Remove the stray text, or correct it if it is intended",
+      "context": "6. Export the final audit log in CSV or PDF format for tax compliance. Do not utilize legacy `.xls` exports as they are deprecated in v8.4.Marketinh input",
+      "reason": "Stray fragment appended to the sentence, probably a leftover label. Whether to delete it or keep it is an authoring decision."
+    },
+    {
+      "file": "draftbase/KB/draft-kb-finance/draft-finance-month-end-reconciliation/drafts/draft-v1.md",
+      "line": 68,
+      "type": "needs_human_review",
+      "incorrect": "Marketinh input",
+      "suggested": "Remove the stray text, or correct it if it is intended",
+      "context": "6. Export the final audit log in CSV or PDF format for tax compliance. Do not utilize legacy `.xls` exports as they are deprecated in v8.4.Marketinh input",
+      "reason": "Stray fragment appended to the sentence, probably a leftover label. Whether to delete it or keep it is an authoring decision."
+    },
+    {
+      "file": "draftbase/KB/draft-kb-finance/draft-finance-month-end-reconciliation/drafts/draft-v1.md",
+      "line": 81,
+      "type": "needs_human_review",
+      "incorrect": "Marketinh input",
+      "suggested": "Remove the stray text, or correct it if it is intended",
+      "context": "6. Export the final audit log in CSV or PDF format for tax compliance. Do not utilize legacy `.xls` exports as they are deprecated in v8.4.Marketinh input",
+      "reason": "Stray fragment appended to the sentence, probably a leftover label. Whether to delete it or keep it is an authoring decision."
+    },
+    {
+      "file": "draftbase/KB/draft-kb-finance/draft-finance-month-end-reconciliation/drafts/draft-v1.md",
+      "line": 94,
+      "type": "needs_human_review",
+      "incorrect": "Marketinh input",
+      "suggested": "Remove the stray text, or correct it if it is intended",
+      "context": "6. Export the final audit log in CSV or PDF format for tax compliance. Do not utilize legacy `.xls` exports as they are deprecated in v8.4.Marketinh input",
+      "reason": "Stray fragment appended to the sentence, probably a leftover label. Whether to delete it or keep it is an authoring decision."
+    },
+    {
+      "file": "draftbase/KB/draft-kb-finance/draft-finance-month-end-reconciliation/drafts/draft-v1.md",
+      "line": 107,
+      "type": "needs_human_review",
+      "incorrect": "Marketinh input",
+      "suggested": "Remove the stray text, or correct it if it is intended",
+      "context": "6. Export the final audit log in CSV or PDF format for tax compliance. Do not utilize legacy `.xls` exports as they are deprecated in v8.4.Marketinh input",
+      "reason": "Stray fragment appended to the sentence, probably a leftover label. Whether to delete it or keep it is an authoring decision."
+    },
+    {
+      "file": "draftbase/KB/draft-kb-finance/draft-finance-month-end-reconciliation/draft-final.md",
+      "line": 27,
+      "incorrect": "audit sign in",
+      "suggested": "audit log in",
+      "context": "7. Export the final reconciliation audit sign in CSV or PDF format. [C:product-access#6]",
+      "type": "needs_human_review",
+      "reason": "Hyphenation, verb-form, or stray-text judgment that depends on context and house style; not a clear error."
+    },
+    {
+      "file": "draftbase/KB/draft-kb-finance/draft-finance-month-end-reconciliation/draft-final.dita",
+      "line": 34,
+      "incorrect": "audit sign in",
+      "suggested": "audit log in",
+      "context": "<li><p>Export the final reconciliation audit sign in CSV or PDF format.</p></li>",
+      "type": "needs_human_review",
+      "reason": "Hyphenation, verb-form, or stray-text judgment that depends on context and house style; not a clear error."
+    }
+  ]
+}

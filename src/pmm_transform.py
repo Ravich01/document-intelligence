@@ -9,6 +9,22 @@ import re
 GAP = "[MISSING INFO - NEED HUMAN]"
 
 PMM_TYPES = {
+    "positioning-messaging-house": {
+        "label": "Positioning and messaging house",
+        "sections": ("Positioning statement", "Message pillars", "Proof points", "Prohibited claims"),
+    },
+    "buyers-guide": {
+        "label": "Buyer's guide",
+        "sections": ("Audience and use cases", "Evaluation checklist", "Known issues to review", "Next step"),
+    },
+    "sales-datasheet": {
+        "label": "Sales one-pager / datasheet",
+        "sections": ("Overview", "Features", "Requirements", "Limits", "Pricing and ordering"),
+    },
+    "competitive-battlecard": {
+        "label": "Competitive battlecard",
+        "sections": ("Positioning summary", "Our proof points", "Competitor comparison", "Objection handling", "Competitor facts"),
+    },
     "launch-brief": {
         "label": "Launch brief",
         "sections": ("Summary", "Capabilities", "Limits and guardrails", "Enablement and readiness"),
@@ -49,13 +65,39 @@ def to_pmm(kb_md, doc_type, updated):
     """Build a PMM deliverable of doc_type from a KB topic's Markdown."""
     if doc_type not in PMM_TYPES:
         raise ValueError(f"Unknown PMM type: {doc_type}")
+    kb_md = re.sub(r"<!--.*?-->", "", kb_md, flags=re.DOTALL)
     title, s = _kb_sections(kb_md)
     overview = " ".join(_items(s["Overview"]))
     prereqs = _items(s["Prerequisites"])
     steps = _items(s["Steps"])
     limits = _items(s["Troubleshooting"])
 
-    if doc_type == "launch-brief":
+    if doc_type == "positioning-messaging-house":
+        heading = f"Positioning and messaging house: {title}"
+        body = [
+            ("Positioning statement", overview or GAP),
+            ("Message pillars", _bullets(steps) or GAP),
+            ("Proof points", _bullets(steps) or GAP),
+            ("Prohibited claims", f"Pricing, competitor, and performance claims not supported by these facts: {GAP}"),
+        ]
+    elif doc_type == "buyers-guide":
+        heading = f"Buyer's guide: {title}"
+        body = [
+            ("Audience and use cases", overview or GAP),
+            ("Evaluation checklist", _bullets(steps) or GAP),
+            ("Known issues to review", _bullets(limits) or GAP),
+            ("Next step", f"Buyer trial, contact, and purchase path: {GAP}"),
+        ]
+    elif doc_type == "competitive-battlecard":
+        heading = f"Competitive battlecard: {title}"
+        body = [
+            ("Positioning summary", overview or GAP),
+            ("Our proof points", _bullets(steps) or GAP),
+            ("Competitor comparison", f"Competitor names, capabilities, and pricing: {GAP}"),
+            ("Objection handling", _bullets(limits) or GAP),
+            ("Competitor facts", f"Competitor sources and verified facts: {GAP}"),
+        ]
+    elif doc_type == "launch-brief":
         heading = f"Launch brief: {title}"
         body = [
             ("Summary", overview),
@@ -71,7 +113,7 @@ def to_pmm(kb_md, doc_type, updated):
             ("Limits", _bullets(limits)),
             ("Next step", f"Call to action and destination: {GAP}"),
         ]
-    else:
+    elif doc_type in {"datasheet", "sales-datasheet"}:
         heading = f"Datasheet: {title}"
         body = [
             ("Overview", overview),
@@ -80,6 +122,8 @@ def to_pmm(kb_md, doc_type, updated):
             ("Limits", _bullets(limits)),
             ("Pricing and ordering", f"Pricing, packaging, and ordering: {GAP}"),
         ]
+    else:
+        raise ValueError(f"Unknown PMM type: {doc_type}")
 
     lines = [f"# {heading}", "", "Version: 1.0", f"Last updated: {updated}"]
     for name, content in body:

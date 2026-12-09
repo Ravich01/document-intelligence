@@ -1,7 +1,7 @@
 {
   "sample": "admin-sso-configuration",
   "doc_type": "sales-one-pager",
-  "kb_source": "draftbase/KB/admin-sso-configuration/drafts/draft-v2.md",
+  "kb_source": "draftbase/KB/draft-kb-admin/draft-admin-sso-configuration/drafts/draft-v2.md",
   "facts_source": "samples/knowledge-base/product-access.md",
   "status": "NEEDS_HUMAN_EDIT",
   "named_gaps": [

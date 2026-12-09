@@ -1,0 +1,9 @@
+{
+  "module": "customer-support",
+  "doc_type": "positioning-messaging-house",
+  "source": "v8.5 Pivot PMM strategy sync (pasted input)",
+  "status": "NEEDS_HUMAN_EDIT",
+  "named_gaps": [
+    "Routine configuration and API errors resolved without Tier 1 intervention: 65% figure not verified"
+  ]
+}

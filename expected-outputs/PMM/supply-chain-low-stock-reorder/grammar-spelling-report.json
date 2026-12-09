@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "scope": "draftbase",
+  "status": "reviewed",
+  "files_reviewed": [
+    "draftbase/PMM/draft-PMM-supply-chain/draft-supply-chain-low-stock-reorder/draft-final.md",
+    "draftbase/PMM/draft-PMM-supply-chain/draft-supply-chain-low-stock-reorder/drafts/draft-v1.md",
+    "draftbase/PMM/draft-PMM-supply-chain/draft-supply-chain-low-stock-reorder/drafts/draft-v2.md"
+  ],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [],
+  "inherited_entries": [],
+  "upstream_reports": [],
+  "needs_human_review": [
+    {
+      "file": "draftbase/PMM/draft-PMM-supply-chain/draft-supply-chain-low-stock-reorder/drafts/draft-v1.md",
+      "line": 6,
+      "type": "needs_human_review",
+      "incorrect": "demo",
+      "suggested": "Remove the stray word, or add a space if it is intended text",
+      "context": "[00:00:51] Speaker 2 (Eng): Yep, and once approved, the PO is sent straight to the vendor EDI endpoint. That's pretty much it!demo",
+      "reason": "Stray word attached to the end of the line with no space, likely a leftover artifact. Whether to delete it or keep it cannot be decided from the text alone."
+    }
+  ]
+}

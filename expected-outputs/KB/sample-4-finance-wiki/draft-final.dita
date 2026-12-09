@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<topic id="review-northwind-finance-invoice-reconciliation">
+  <title>Review Northwind Finance invoice reconciliation</title>
+  <body>
+    <p>Version: 1.0 Last updated: 2026-12-09</p>
+    <section>
+      <title>Overview</title>
+    <p>Use the reconciliation queue to compare approved purchase orders, goods receipt notes, and vendor invoices for a billing period.</p>
+    </section>
+    <section>
+      <title>Prerequisites</title>
+    <ul>
+      <li><p>Select a billing period and filter the reconciliation queue for Unmatched records.</p></li>
+    </ul>
+    </section>
+    <section>
+      <title>Steps</title>
+    <ol>
+      <li><p>Open Finance &gt; Accounts Payable &gt; Reconciliation Queue.</p></li>
+    </ol>
+    <ol>
+      <li><p>Filter by Unmatched and select the billing period.</p></li>
+    </ol>
+    <ol>
+      <li><p>Compare the approved purchase order, Goods Receipt Note, and Vendor Invoice for the selected period.</p></li>
+    </ol>
+    <ol>
+      <li><p>Apply the variance rule: up to 2% or $50 (whichever is lower) is auto-approved; variances above $50 require Finance_Controller approval.</p></li>
+    </ol>
+    <ol>
+      <li><p>Export the final reconciliation audit log as CSV or PDF.</p></li>
+    </ol>
+    </section>
+    <section>
+      <title>Example</title>
+    <p>Export the final audit log as CSV or PDF after reviewing the reconciliation results.</p>
+    </section>
+    <section>
+      <title>Troubleshooting</title>
+    <p>A variance above $50 requires manual review and approval by a user with the Finance_Controller role.</p>
+    </section>
+  </body>
+</topic>
+<!-- approved=true -->

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "scope": "draftbase",
+  "status": "reviewed",
+  "files_reviewed": [
+    "draftbase/PMM/01-positioning-messaging-house.md",
+    "draftbase/PMM/02-buyers-guide.md",
+    "draftbase/PMM/03-sales-datasheet.md",
+    "draftbase/PMM/04-competitive-battlecard.md",
+    "draftbase/PMM/05-launch-brief.md",
+    "draftbase/PMM/gtm-plan.md",
+    "draftbase/PMM/markstyleguide.md",
+    "draftbase/PMM/sample-6-pmm-case-study.md"
+  ],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [],
+  "inherited_entries": [],
+  "upstream_reports": [],
+  "needs_human_review": []
+}

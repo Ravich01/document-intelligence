@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "scope": "draftbase",
+  "status": "reviewed",
+  "files_reviewed": [
+    "draftbase/KB/draft-kb-general/draft-consolidcomplete/draft-final.md",
+    "draftbase/KB/draft-kb-general/draft-consolidcomplete/draft-final.dita",
+    "draftbase/KB/draft-kb-general/draft-consolidcomplete/drafts/draft-v1.md",
+    "draftbase/KB/draft-kb-general/draft-consolidcomplete/drafts/draft-v2.md"
+  ],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [],
+  "inherited_entries": [],
+  "upstream_reports": [],
+  "needs_human_review": [
+    {
+      "file": "draftbase/KB/draft-kb-general/draft-consolidcomplete/draft-final.md",
+      "line": 23,
+      "incorrect": "user sign in events",
+      "suggested": "user sign-in events",
+      "context": "- Centralized audit log viewer supports filtering user sign in events, permission escalations, and configuration edits by IP address and date range (Security administrators). Action: None.",
+      "type": "needs_human_review",
+      "reason": "Hyphenation, verb-form, or stray-text judgment that depends on context and house style; not a clear error."
+    },
+    {
+      "file": "draftbase/KB/draft-kb-general/draft-consolidcomplete/draft-final.md",
+      "line": 132,
+      "incorrect": "Dead-stock ageing reports excluding",
+      "suggested": "Dead-stock ageing reports exclude",
+      "context": "- Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations (Inventory planners). Action: None.",
+      "type": "needs_human_review",
+      "reason": "Hyphenation, verb-form, or stray-text judgment that depends on context and house style; not a clear error."
+    },
+    {
+      "file": "draftbase/KB/draft-kb-general/draft-consolidcomplete/draft-final.dita",
+      "line": 26,
+      "incorrect": "user sign in events",
+      "suggested": "user sign-in events",
+      "context": "Centralized audit log viewer supports filtering user sign in events, permission escalations, and configuration edits by IP address and date range (Security administrators). Action: None.",
+      "type": "needs_human_review",
+      "reason": "Hyphenation, verb-form, or stray-text judgment that depends on context and house style; not a clear error."
+    },
+    {
+      "file": "draftbase/KB/draft-kb-general/draft-consolidcomplete/draft-final.dita",
+      "line": 173,
+      "incorrect": "Dead-stock ageing reports excluding",
+      "suggested": "Dead-stock ageing reports exclude",
+      "context": "Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations (Inventory planners). Action: None.",
+      "type": "needs_human_review",
+      "reason": "Hyphenation, verb-form, or stray-text judgment that depends on context and house style; not a clear error."
+    },
+    {
+      "file": "draftbase/KB/draft-kb-general/draft-consolidcomplete/drafts/draft-v1.md",
+      "line": 7,
+      "incorrect": "user sign in events",
+      "suggested": "user sign-in events",
+      "context": "Admin Staff | Improvements | Centralized audit log viewer supports filtering user sign in events, permission escalations, and configuration edits by IP address and date range | None",
+      "type": "needs_human_review",
+      "reason": "Hyphenation, verb-form, or stray-text judgment that depends on context and house style; not a clear error."
+    },
+    {
+      "file": "draftbase/KB/draft-kb-general/draft-consolidcomplete/drafts/draft-v1.md",
+      "line": 57,
+      "incorrect": "Dead-stock ageing reports excluding",
+      "suggested": "Dead-stock ageing reports exclude",
+      "context": "Supply Chain | Known Issues | Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations | None",
+      "type": "needs_human_review",
+      "reason": "Hyphenation, verb-form, or stray-text judgment that depends on context and house style; not a clear error."
+    },
+    {
+      "file": "draftbase/KB/draft-kb-general/draft-consolidcomplete/drafts/draft-v2.md",
+      "line": 23,
+      "incorrect": "user sign in events",
+      "suggested": "user sign-in events",
+      "context": "- Centralized audit log viewer supports filtering user sign in events, permission escalations, and configuration edits by IP address and date range (Security administrators). Action: None. [KB-07]",
+      "type": "needs_human_review",
+      "reason": "Hyphenation, verb-form, or stray-text judgment that depends on context and house style; not a clear error."
+    },
+    {
+      "file": "draftbase/KB/draft-kb-general/draft-consolidcomplete/drafts/draft-v2.md",
+      "line": 132,
+      "incorrect": "Dead-stock ageing reports excluding",
+      "suggested": "Dead-stock ageing reports exclude",
+      "context": "- Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations (Inventory planners). Action: None. [KB-11]",
+      "type": "needs_human_review",
+      "reason": "Hyphenation, verb-form, or stray-text judgment that depends on context and house style; not a clear error."
+    }
+  ]
+}

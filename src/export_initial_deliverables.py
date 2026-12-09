@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Export draftbase Markdown deliverables to initialdeliverables HTML and PDF."""
 
+import html as html_lib
 import json
 import re
-import subprocess
 import sys
+import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -19,14 +20,11 @@ OUT = REPO / "initialdeliverables"
 sys.path.insert(0, str(REPO / "src"))
 
 from grammar_reports import propagate_to_initialdeliverables  # noqa: E402
+from feed_layout import input_name, module_of_draft_dir  # noqa: E402
+from pmm_transform import PMM_TYPES  # noqa: E402
 
 APPROVAL_MARKER = re.compile(
     r"(?im)^\s*(?:<!--\s*)?approved\s*=\s*true(?:\s*-->)?\s*$"
-)
-
-EDGE_CANDIDATES = (
-    Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
-    Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
 )
 
 MODULE_BY_NAME = (
@@ -39,21 +37,54 @@ MODULE_BY_NAME = (
     ("admin", "06-initial-admin-center"),
 )
 
+MODULE_FOLDER_BY_SLUG = {
+    "general": "01-initial-general-northwind-app",
+    "customer-support": "02-initial-customer-support",
+    "supply-chain": "03-initial-supply-chain",
+    "retail": "04-initial-retail-pos-sync",
+    "finance": "05-initial-finance",
+    "admin": "06-initial-admin-center",
+}
+
 CSS = """
+/* Theme matched to the release-notes HTML (outputs/html/rnitems.html) */
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 40px 20px; min-height: 100vh;
+  font-family: Segoe UI, Arial, sans-serif; background: #f3f5f9; color: #1d2433;
+}
+main, .page { max-width: 880px; margin: 0 auto; }
+h1 { margin: 0 0 8px; font-size: 1.9em; color: #1d2433; }
+p.sub { margin: 0 0 32px; color: #5b6478; }
+h2 { margin: 36px 0 16px; font-size: 1.4em; color: #1565c0; }
+h3 { margin: 0 0 12px; font-size: 1.2em; color: #1d2433; }
+.card, article {
+  position: relative; background: #fff; border-radius: 18px; padding: 28px; margin: 0 0 24px;
+  border-top: 8px solid #1565c0;
+  box-shadow: 0 2px 6px rgba(20,30,50,.08), 0 10px 28px rgba(20,30,50,.08);
+}
+p, li { line-height: 1.5; color: #4a5268; }
+a { color: #1565c0; font-weight: 600; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #d9dee8; padding: 8px; text-align: left; }
+th { background: #f3f5f9; color: #1d2433; }
+code { background: #eef1f6; padding: 1px 4px; border-radius: 4px; }
+hr { border: 0; border-top: 1px solid #d9dee8; margin: 32px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin: 0 0 16px; }
+.tile {
+  position: relative; aspect-ratio: 1 / 1; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 20px; border-radius: 18px; background: #fff; text-decoration: none; color: inherit; overflow: hidden;
+  border-top: 8px solid var(--accent, #1565c0);
+  box-shadow: 0 2px 6px rgba(20,30,50,.08), 0 10px 28px rgba(20,30,50,.08);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.tile:hover, .tile:focus-visible { transform: translateY(-4px); box-shadow: 0 4px 10px rgba(20,30,50,.12), 0 18px 36px rgba(20,30,50,.14); }
+.tile .label { font-size: 1.1em; font-weight: 700; color: var(--accent, #1565c0); word-break: break-word; }
+.tile .desc { font-size: .9em; color: #4a5268; }
+.tile .open { font-weight: 600; color: var(--accent, #1565c0); }
+@media (max-width: 560px) { body { padding: 20px 12px; } article { padding: 20px; } }
 @page { size: A4; margin: 18mm; }
-body { font-family: Arial, sans-serif; color: #202124; line-height: 1.45; }
-h1, h2, h3 { color: #17365d; }
-table { border-collapse: collapse; width: 100%; }
-th, td { border: 1px solid #b8b8b8; padding: 6px; text-align: left; }
-code { background: #f2f2f2; padding: 1px 3px; }
 """
-
-
-def browser() -> Path:
-    for candidate in EDGE_CANDIDATES:
-        if candidate.exists():
-            return candidate
-    raise RuntimeError("Chrome or Microsoft Edge is required for PDF export")
 
 
 def safe_name(name: str) -> str:
@@ -81,35 +112,64 @@ def module_folder(area: str, name: str) -> str:
     return "01-initial-general-northwind-app"
 
 
-def write_formats(source: Path, destination: Path, title: str) -> tuple[Path, Path]:
+def render_body(text: str) -> str:
+    return markdown.markdown(text, extensions=["tables", "fenced_code"])
+
+
+def write_formats(source: Path, destination: Path, title: str) -> Path:
+    """Write the per-document HTML. Deliverables are HTML only."""
     destination.mkdir(parents=True, exist_ok=True)
     stem = safe_name(title)
-    body = markdown.markdown(
-        source.read_text(encoding="utf-8"),
-        extensions=["tables", "fenced_code"],
-    )
     html_text = (
         "<!doctype html><html><head><meta charset=\"utf-8\">"
         f"<title>{title}</title><style>{CSS}</style></head><body>"
-        f"{body}</body></html>"
+        f"<main class=\"page\">{render_body(source.read_text(encoding='utf-8'))}</main></body></html>"
     )
     html_path = destination / f"initial-{stem}.html"
-    pdf_path = destination / f"initial-{stem}.pdf"
     html_path.write_text(html_text, encoding="utf-8")
-    subprocess.run(
-        [
-            str(browser()),
-            "--headless",
-            "--disable-gpu",
-            "--no-pdf-header-footer",
-            f"--print-to-pdf={pdf_path}",
-            html_path.resolve().as_uri(),
-        ],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+    return html_path
+
+
+ACCENTS = ("#2e7d32", "#ef6c00", "#1565c0", "#6a1b9a", "#00838f", "#ad1457")
+
+
+def write_consolidated(area: str, documents: list[tuple[str, str, str, Path]]) -> Path:
+    """One HTML file per area (KB or PMM) holding every approved document, grouped by module folder.
+
+    documents: (module folder, title, Markdown text, per-document HTML path) for each exported document.
+    """
+    out_dir = OUT / area
+    out_dir.mkdir(parents=True, exist_ok=True)
+    label = "Knowledge Base" if area == "KB" else "Product Marketing"
+    ordered = sorted(documents, key=lambda d: (d[0], d[1]))
+    tiles = []
+    for index, (folder, title, _text, html_path) in enumerate(ordered):
+        href = urllib.parse.quote(html_path.relative_to(out_dir).as_posix())
+        accent = ACCENTS[sorted({d[0] for d in ordered}).index(folder) % len(ACCENTS)]
+        tiles.append(
+            f'<a class="tile" href="{href}" style="--accent: {accent}">'
+            f'<span class="label">{html_lib.escape(title)}</span>'
+            f'<span class="desc">{html_lib.escape(folder)}</span>'
+            f'<span class="open">Open &rarr;</span></a>'
+        )
+    parts = [f'<div class="grid">{"".join(tiles)}</div>']
+    current_folder = None
+    for folder, title, text, html_path in ordered:
+        if folder != current_folder:
+            parts.append(f"<h2>{html_lib.escape(folder)}</h2>")
+            current_folder = folder
+        parts.append(f"<article><h3>{html_lib.escape(title)}</h3>{render_body(text)}</article><hr>")
+    html_text = (
+        "<!doctype html><html><head><meta charset=\"utf-8\">"
+        f"<title>Northwind App {label} - Initial deliverables</title><style>{CSS}</style></head><body>"
+        f"<main class=\"page\"><h1>Northwind App {label}: initial deliverables</h1>"
+        f"<p class=\"sub\">Approved documents in this area, grouped by module.</p>"
+        + "".join(parts)
+        + "</main></body></html>"
     )
-    return html_path, pdf_path
+    path = out_dir / f"{area.lower()}-consolidated.html"
+    path.write_text(html_text, encoding="utf-8")
+    return path
 
 
 def is_approved(source: Path) -> bool:
@@ -145,6 +205,7 @@ def main() -> None:
     draftbase_registry_data = draftbase_registry()
     OUT.mkdir(parents=True, exist_ok=True)
     exported = 0
+    consolidated: dict[str, list[tuple[str, str, str, Path]]] = {"KB": [], "PMM": []}
     for area in ("KB", "PMM"):
         area_dir = DRAFTBASE / area
         if not area_dir.exists():
@@ -163,16 +224,27 @@ def main() -> None:
             else:
                 report_path = source.parent / "drafts" / "review-report.json"
                 report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else {}
-                if report.get("doc_type") not in {"launch-brief", "sales-one-pager", "datasheet"}:
+                if report.get("doc_type") not in PMM_TYPES:
                     print(f"SKIP {source.relative_to(REPO).as_posix()}: unsupported PMM deliverable type")
                     continue
                 if not is_approved(source):
                     print(f"SKIP {source.relative_to(REPO).as_posix()}: approval marker missing")
                     continue
-            name = relative.parts[0]
-            title = name if area == "KB" else f"{report['doc_type']}-{name}"
-            folder = module_folder(area, name)
-            html_path, pdf_path = write_formats(source, OUT / area / folder, title)
+            # Draft folders are draft-kb-<module>/draft-<name>/ (or draft-PMM-<module>/...);
+            # the input name is the folder name without its "draft-" prefix.
+            name = input_name(source.parent.name)
+            group = MODULE_FOLDER_BY_SLUG.get(module_of_draft_dir(source.parent))
+            if area == "PMM":
+                module = report.get("module")
+                title = f"{report['doc_type']}-{module or name}"
+                folder = MODULE_FOLDER_BY_SLUG.get(module) or group
+                if folder is None:
+                    folder = module_folder(area, name)
+            else:
+                title = name
+                folder = group or module_folder(area, name)
+            html_path = write_formats(source, OUT / area / folder, title)
+            consolidated[area].append((folder, title, source.read_text(encoding="utf-8"), html_path))
             entry = {
                 "timestamp": timestamp,
                 "area": area,
@@ -180,7 +252,6 @@ def main() -> None:
                 "title": f"initial-{title}",
                 "module": folder,
                 "html": html_path.relative_to(REPO).as_posix(),
-                "pdf": pdf_path.relative_to(REPO).as_posix(),
                 "approved": True,
             }
             register(samples_registry, entry)
@@ -201,7 +272,8 @@ def main() -> None:
             print(f"SKIP {source.relative_to(REPO).as_posix()}: approval marker missing")
             continue
         folder = "01-initial-general-northwind-app"
-        html_path, pdf_path = write_formats(source, OUT / "PMM" / folder, title)
+        html_path = write_formats(source, OUT / "PMM" / folder, title)
+        consolidated["PMM"].append((folder, title, source.read_text(encoding="utf-8"), html_path))
         entry = {
             "timestamp": timestamp,
             "area": "PMM",
@@ -209,7 +281,6 @@ def main() -> None:
             "title": f"initial-{title}",
             "module": folder,
             "html": html_path.relative_to(REPO).as_posix(),
-            "pdf": pdf_path.relative_to(REPO).as_posix(),
             "approved": True,
         }
         register(samples_registry, entry)
@@ -225,6 +296,9 @@ def main() -> None:
         json.dumps(draftbase_registry_data, indent=2) + "\n",
         encoding="utf-8",
     )
+    for area in ("KB", "PMM"):
+        if consolidated[area]:
+            write_consolidated(area, consolidated[area])
     propagate_to_initialdeliverables()
     print(f"Exported {exported} approved deliverables to {(OUT).relative_to(REPO)}")
 
