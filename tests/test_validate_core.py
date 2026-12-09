@@ -133,7 +133,9 @@ def test_step_numbers_dates_and_rag_citations_are_not_claims():
     assert verify_claims_text(line + "\n", kb_text=KB)["pass"]
 
 
-def test_real_knowledge_base_has_six_chunks():
+def test_real_knowledge_base_has_baseline_and_release_chunks():
     chunks = split_kb_chunks(KB_PATH.read_text(encoding="utf-8"))
-    assert sorted(chunks) == [1, 2, 3, 4, 5, 6]
+    assert sorted(chunks) == list(range(1, 12))
     assert "15 minutes" in chunks[1]
+    assert "40% faster" in chunks[7]
+    assert "under 3 seconds" in chunks[11]

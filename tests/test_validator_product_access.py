@@ -42,3 +42,15 @@ def test_product_access_claim_verification_checks_selected_chunk():
 
     assert result["pass"]
     assert result["cited_chunks"] == ["KB-04"]
+
+
+def test_canonical_kb_search_retrieves_release_note_facts():
+    result = json.loads(validator.search_product_facts(
+        "lot traceability batch genealogy under 3 seconds",
+        top_k=3,
+    ))
+
+    assert any(
+        match["id"] == "KB-11" and "under 3 seconds" in match["content"]
+        for match in result["matches"]
+    )
