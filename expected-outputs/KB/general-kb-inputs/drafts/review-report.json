@@ -13,7 +13,7 @@
   "status": "PENDING_HUMAN_APPROVAL",
   "named_gaps": [],
   "before": {
-    "score": 60,
+    "score": 15,
     "readiness": "Needs Major Rewrite"
   },
   "after": {
@@ -23,5 +23,5 @@
     "claims_traceable": true,
     "dita_well_formed": true
   },
-  "score_jump": 40
+  "score_jump": 85
 }

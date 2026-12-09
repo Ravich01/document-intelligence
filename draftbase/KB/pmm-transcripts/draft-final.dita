@@ -1,2 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<task id="pmm-transcripts"><title>Export a project from the Northwind App</title><taskbody><prereq><p>Sign in with your work email address and password.</p></prereq><steps><step><cmd>Open the project.</cmd></step><step><cmd>Select Export.</cmd></step><step><cmd>Choose CSV or PDF.</cmd></step></steps><context outputclass="example"><p>Open a project, select Export, and choose CSV. A CSV export supports up to 10,000 rows.</p></context><postreq outputclass="troubleshooting"><p>If an export has more than 10,000 rows, split it into smaller exports by date range.</p><p>The source says sign-in takes seconds. No verified sign-in time is in the facts. [MISSING INFO - NEED HUMAN]</p></postreq></taskbody><shortdesc>Export a project from the Northwind App to a CSV or PDF file.</shortdesc></task>
+<topic id="export-a-project-from-the-northwind-app">
+  <title>Export a project from the Northwind App</title>
+  <body>
+    <p>Version: 1.0 Last updated: 2026-12-09</p>
+    <section>
+      <title>Overview</title>
+    <p>Export a project from the Northwind App to a CSV or PDF file.</p>
+    </section>
+    <section>
+      <title>Prerequisites</title>
+    <ul>
+      <li><p>Sign in with your work email address and password.</p></li>
+    </ul>
+    </section>
+    <section>
+      <title>Steps</title>
+    <ol>
+      <li><p>Open the project.</p></li>
+    </ol>
+    <ol>
+      <li><p>Select Export.</p></li>
+    </ol>
+    <ol>
+      <li><p>Choose CSV or PDF.</p></li>
+    </ol>
+    </section>
+    <section>
+      <title>Example</title>
+    <p>Open a project, select Export, and choose CSV. A CSV export supports up to 10,000 rows.</p>
+    </section>
+    <section>
+      <title>Troubleshooting</title>
+    <p>If an export has more than 10,000 rows, split it into smaller exports by date range.</p>
+    <p>The source says sign-in takes seconds. No verified sign-in time is in the facts. [MISSING INFO - NEED HUMAN]</p>
+    </section>
+  </body>
+</topic>

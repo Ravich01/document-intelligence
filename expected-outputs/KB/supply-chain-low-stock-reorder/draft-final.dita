@@ -1,2 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<task id="supply-chain-low-stock-reorder"><title>Review Northwind Supply Chain low-stock reordering</title><taskbody><prereq><p>For a bulk import, prepare a CSV with sku_id, min_qty, and supplier_code columns.</p></prereq><steps><step><cmd>Open Inventory &gt; Warehouse Rules and set a minimum reorder threshold for each SKU.</cmd></step><step><cmd>For bulk imports, upload a CSV file no larger than 5 MB with the required columns.</cmd></step><step><cmd>Route purchase orders above $10,000 to a Finance Manager for approval.</cmd></step><step><cmd>Send approved purchase orders to the configured vendor EDI endpoint.</cmd></step></steps><context outputclass="example"><p>A purchase order at or below $10,000 releases automatically.</p></context><postreq outputclass="troubleshooting"><p>A bulk upload larger than 5 MB returns 413 Payload Too Large.</p></postreq></taskbody><shortdesc>Northwind Supply Chain supports per-SKU reorder thresholds and bulk CSV imports.</shortdesc></task>
+<topic id="set-up-low-stock-reordering-in-northwind-supply-chain">
+  <title>Set up low-stock reordering in Northwind Supply Chain</title>
+  <body>
+    <p>Version: [MISSING INFO - NEED HUMAN] Last updated: [MISSING INFO - NEED HUMAN]</p>
+    <section>
+      <title>Overview</title>
+    <p>You set a minimum reorder threshold for SKUs in Northwind Supply Chain, either one SKU at a time or in bulk. This supports automated low-stock reordering.</p>
+    </section>
+    <section>
+      <title>Prerequisites</title>
+    <ul>
+      <li><p>You are a warehouse manager.</p></li>
+      <li><p>For bulk setup, a CSV file that is 5 MB or smaller, with the columns <codeph>sku_id</codeph>, <codeph>min_qty</codeph>, and <codeph>supplier_code</codeph>.</p></li>
+      <li><p>A Finance Manager available to approve automated purchase orders (POs) over $10,000.</p></li>
+    </ul>
+    </section>
+    <section>
+      <title>Steps</title>
+    <ol>
+      <li><p>Go to <codeph>Inventory &gt; Warehouse Rules</codeph>.</p></li>
+    </ol>
+    <p><b>Path A: Set a threshold for one SKU</b></p>
+    <ol>
+      <li><p>Set a minimum reorder threshold for the SKU directly in Warehouse Rules.</p></li>
+    </ol>
+    <p>- Threshold field name and location: [MISSING INFO - NEED HUMAN]</p>
+    <p><b>Path B: Set thresholds in bulk</b></p>
+    <ol>
+      <li><p>For bulk setup, prepare one CSV file that meets the CSV prerequisite.</p></li>
+      <li><p>[MISSING INFO - NEED HUMAN] (The UI label and location of the CSV upload control are not in the retrieved chunks.)</p></li>
+    </ol>
+    <p><b>Both paths: Approve high-value POs</b></p>
+    <ol>
+      <li><p>If an automated PO total exceeds $10,000, ask a Finance Manager to approve it.</p></li>
+    </ol>
+    <p><b>Note:</b> An automated PO with a total at or below $10,000 releases automatically. Approved POs transmit to the configured vendor EDI endpoint.</p>
+    </section>
+    <section>
+      <title>Example</title>
+    <p>You are a warehouse manager who needs thresholds for many SKUs. You go to <codeph>Inventory &gt; Warehouse Rules</codeph> and prepare one CSV file with the header row <codeph>sku_id,min_qty,supplier_code</codeph>.</p>
+    <p>[MISSING INFO - NEED HUMAN] (Sample SKU rows and the CSV submission procedure are not in the retrieved chunks. See Step 4.)</p>
+    <p>A resulting automated PO totals more than $10,000, so a Finance Manager approves it before release.</p>
+    </section>
+    <section>
+      <title>Troubleshooting</title>
+    <ul>
+      <li><p><b>Your CSV file returns HTTP <codeph>413 Payload Too Large</codeph>:</b> The file is larger than 5 MB. Reduce the file to 5 MB or smaller and submit it again.</p></li>
+      <li><p><b>An automated PO totals more than $10,000:</b> It requires Finance Manager approval before release. Ask a Finance Manager to approve it.</p></li>
+    </ul>
+    <p>Version: 1.0 Last updated: 2026-12-09</p>
+    </section>
+    <section>
+      <title>Overview</title>
+    <p>Northwind Supply Chain supports per-SKU reorder thresholds and bulk CSV imports.</p>
+    </section>
+    <section>
+      <title>Prerequisites</title>
+    <ul>
+      <li><p>For a bulk import, prepare a CSV with sku_id, min_qty, and supplier_code columns.</p></li>
+    </ul>
+    </section>
+    <section>
+      <title>Steps</title>
+    <ol>
+      <li><p>Open Inventory &gt; Warehouse Rules and set a minimum reorder threshold for each SKU.</p></li>
+    </ol>
+    <ol>
+      <li><p>For bulk imports, upload a CSV file no larger than 5 MB with the required columns.</p></li>
+    </ol>
+    <ol>
+      <li><p>Route purchase orders above $10,000 to a Finance Manager for approval.</p></li>
+    </ol>
+    <ol>
+      <li><p>Send approved purchase orders to the configured vendor EDI endpoint.</p></li>
+    </ol>
+    </section>
+    <section>
+      <title>Example</title>
+    <p>A purchase order at or below $10,000 releases automatically.</p>
+    </section>
+    <section>
+      <title>Troubleshooting</title>
+    <p>A bulk upload larger than 5 MB returns 413 Payload Too Large.</p>
+    </section>
+  </body>
+</topic>

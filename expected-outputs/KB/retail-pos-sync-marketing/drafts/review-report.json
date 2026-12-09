@@ -11,7 +11,11 @@
     "KB-06"
   ],
   "status": "PENDING_HUMAN_APPROVAL",
-  "named_gaps": [],
+  "named_gaps": [
+    "- A Northwind App account with access to the Retail POS Sync module. [MISSING INFO - NEED HUMAN]",
+    "1. Sign in to the Northwind App on the tablet. [MISSING INFO - NEED HUMAN]",
+    "2. [MISSING INFO - NEED HUMAN] (How to open the Retail POS Sync module and start scanning is not in the retrieved chunks.)"
+  ],
   "before": {
     "score": 15,
     "readiness": "Needs Major Rewrite"

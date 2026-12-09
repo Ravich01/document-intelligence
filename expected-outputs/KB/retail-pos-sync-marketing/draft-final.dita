@@ -1,2 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<task id="retail-pos-sync-marketing"><title>Review Northwind Retail POS Sync capabilities</title><taskbody><prereq><p>Use an iPad running iOS 16 or later or an Android tablet running Android 13 or later.</p></prereq><steps><step><cmd>Scan a barcode at a brick-and-mortar register. The online storefront inventory count updates within 2 seconds.</cmd></step><step><cmd>Use curbside pickup routing to send online orders to the nearest store with available stock.</cmd></step><step><cmd>Use a supported associate device: an iPad running iOS 16 or later or an Android tablet running Android 13 or later.</cmd></step><step><cmd>When store Wi-Fi disconnects, the POS app queues sales transactions locally and syncs them when connectivity returns.</cmd></step></steps><context outputclass="example"><p>A barcode scan updates online storefront inventory within 2 seconds.</p></context><postreq outputclass="troubleshooting"><p>When store Wi-Fi disconnects, the POS app queues sales locally and syncs them after connectivity returns.</p></postreq></taskbody><shortdesc>Northwind Retail POS Sync updates online inventory after barcode scans and routes curbside orders to stores with available stock.</shortdesc></task>
+<topic id="use-retail-pos-sync-in-the-northwind-app">
+  <title>Use Retail POS Sync in the Northwind App</title>
+  <body>
+    <p>Version: 8.4</p>
+    <section>
+      <title>Overview</title>
+    <p>Retail POS Sync connects your store registers with your online storefront. You scan an item barcode at a register, and the online storefront inventory count updates.</p>
+    </section>
+    <section>
+      <title>Prerequisites</title>
+    <ul>
+      <li><p>An iPad running iOS 16 or later, or an Android tablet running Android 13 or later.</p></li>
+      <li><p>A Northwind App account with access to the Retail POS Sync module. [MISSING INFO - NEED HUMAN]</p></li>
+    </ul>
+    </section>
+    <section>
+      <title>Steps</title>
+    <ol>
+      <li><p>Sign in to the Northwind App on the tablet. [MISSING INFO - NEED HUMAN]</p></li>
+      <li><p>[MISSING INFO - NEED HUMAN] (How to open the Retail POS Sync module and start scanning is not in the retrieved chunks.)</p></li>
+      <li><p>Scan the item barcode at the register.</p></li>
+      <li><p>Confirm that the online storefront inventory count for the item updates within 2 seconds.</p></li>
+    </ol>
+    </section>
+    <section>
+      <title>Example</title>
+    <p>An associate uses an iPad running iOS 16 to scan an item barcode at the register. The online storefront count for that item updates within 2 seconds.</p>
+    </section>
+    <section>
+      <title>Troubleshooting</title>
+    <ul>
+      <li><p><b>Store Wi-Fi disconnects:</b> Retail POS Sync queues sales transactions locally. It syncs them automatically once network connectivity returns.</p></li>
+    </ul>
+    <p>Version: 1.0 Last updated: 2026-12-09</p>
+    </section>
+    <section>
+      <title>Overview</title>
+    <p>Northwind Retail POS Sync updates online inventory after barcode scans and routes curbside orders to stores with available stock.</p>
+    </section>
+    <section>
+      <title>Prerequisites</title>
+    <ul>
+      <li><p>Use an iPad running iOS 16 or later or an Android tablet running Android 13 or later.</p></li>
+    </ul>
+    </section>
+    <section>
+      <title>Steps</title>
+    <ol>
+      <li><p>Scan a barcode at a brick-and-mortar register. The online storefront inventory count updates within 2 seconds.</p></li>
+    </ol>
+    <ol>
+      <li><p>Use curbside pickup routing to send online orders to the nearest store with available stock.</p></li>
+    </ol>
+    <ol>
+      <li><p>Use a supported associate device: an iPad running iOS 16 or later or an Android tablet running Android 13 or later.</p></li>
+    </ol>
+    <ol>
+      <li><p>When store Wi-Fi disconnects, the POS app queues sales transactions locally and syncs them when connectivity returns.</p></li>
+    </ol>
+    </section>
+    <section>
+      <title>Example</title>
+    <p>A barcode scan updates online storefront inventory within 2 seconds.</p>
+    </section>
+    <section>
+      <title>Troubleshooting</title>
+    <p>When store Wi-Fi disconnects, the POS app queues sales locally and syncs them after connectivity returns.</p>
+    </section>
+  </body>
+</topic>

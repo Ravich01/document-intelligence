@@ -30,7 +30,9 @@ Open the project. Select Export and choose CSV or PDF. CSV exports support up to
 Supported browsers are the latest two versions of Chrome, Firefox, Edge, and Safari. The session times out after 8 hours of inactivity.
 
 <!-- KB-07 -->
+
 ## Admin Staff Module 26.12
+
 Source: `consolidcomplete.html`, Northwind Admin Staff Module 26.12 Release Notes.
 - Added dark mode option in admin system settings (All users). Action: None.
 - Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes (IT administrators). Action: Connect HRIS directory sync in Identity Settings.
@@ -49,7 +51,9 @@ Source: `consolidcomplete.html`, Northwind Admin Staff Module 26.12 Release Note
 - Known issue: Notifications may arrive up to 5 minutes late on Android (Android users). Action: Check notification settings after update.
 
 <!-- KB-08 -->
+
 ## Retail Module 26.12
+
 Source: `consolidcomplete.html`, Northwind Retail Module 26.12 Release Notes.
 - Added scheduled exports (Team admins). Action: None.
 - Sign in now remembers device for 30 days (All users). Action: None.
@@ -58,7 +62,9 @@ Source: `consolidcomplete.html`, Northwind Retail Module 26.12 Release Notes.
 - Breaking change: Removed legacy v1 export API; use the v2 export endpoint instead (Integration developers). Action: Migrate to v2 export endpoint before upgrading.
 
 <!-- KB-09 -->
+
 ## Finance Module 26.12
+
 Source: `consolidcomplete.html`, Northwind Finance Module 26.12 Release Notes.
 - ASC 606 and IFRS 15 revenue recognition engine automates deferred revenue amortization schedules for multi-year subscription contracts (Revenue accountants). Action: None.
 - Real-time cash flow forecasting dashboard models 13-week liquidity projections using open receivables, scheduled payables, and payroll commitments (Financial planners). Action: None.
@@ -69,7 +75,9 @@ Source: `consolidcomplete.html`, Northwind Finance Module 26.12 Release Notes.
 - Known issue: Audit trail export may truncate user approval timestamps for journal entries exceeding 200 line items (Finance administrators). Action: None.
 
 <!-- KB-10 -->
+
 ## Customer Support Module 26.12
+
 Source: `consolidcomplete.html`, Northwind Customer Support Module 26.12 Release Notes.
 - AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue (Support agents). Action: None.
 - Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline (Support agents). Action: None.
@@ -85,7 +93,9 @@ Source: `consolidcomplete.html`, Northwind Customer Support Module 26.12 Release
 - Fixed filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records (Support agents). Action: None.
 
 <!-- KB-11 -->
+
 ## Supply Chain Module 26.12
+
 Source: `consolidcomplete.html`, Northwind Supply Chain Module 26.12 Release Notes.
 - Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan (Logistics coordinators). Action: None.
 - Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers (Procurement specialists). Action: None.

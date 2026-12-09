@@ -1,6 +1,6 @@
 {
   "offline": true,
-  "elapsed_seconds": 0.432,
+  "elapsed_seconds": 3.36,
   "samples": [
     {
       "kb": {
@@ -18,7 +18,7 @@
         "status": "PENDING_HUMAN_APPROVAL",
         "named_gaps": [],
         "before": {
-          "score": 60,
+          "score": 15,
           "readiness": "Needs Major Rewrite"
         },
         "after": {
@@ -28,7 +28,7 @@
           "claims_traceable": true,
           "dita_well_formed": true
         },
-        "score_jump": 40
+        "score_jump": 85
       },
       "pmm": {
         "sample": "general-kb-inputs",
@@ -40,7 +40,7 @@
           "Call to action and destination: [MISSING INFO - NEED HUMAN]"
         ],
         "before": {
-          "score": 43,
+          "score": 29,
           "readiness": "Needs Major Rewrite"
         },
         "after": {
@@ -107,7 +107,7 @@
           "The source says sign-in takes seconds. No verified sign-in time is in the facts. [MISSING INFO - NEED HUMAN]"
         ],
         "before": {
-          "score": 35,
+          "score": 15,
           "readiness": "Needs Major Rewrite"
         },
         "after": {
@@ -117,7 +117,7 @@
           "claims_traceable": true,
           "dita_well_formed": true
         },
-        "score_jump": 50
+        "score_jump": 70
       },
       "pmm": {
         "sample": "pmm-transcripts",
@@ -192,7 +192,11 @@
           "KB-06"
         ],
         "status": "PENDING_HUMAN_APPROVAL",
-        "named_gaps": [],
+        "named_gaps": [
+          "Last updated: [MISSING INFO - NEED HUMAN]",
+          "- Agent role or permission required to escalate: [MISSING INFO - NEED HUMAN]",
+          "- **Customer is on a Standard or Pro tier.** Resolution: [MISSING INFO - NEED HUMAN]"
+        ],
         "before": {
           "score": 35,
           "readiness": "Needs Major Rewrite"
@@ -278,7 +282,15 @@
           "KB-06"
         ],
         "status": "PENDING_HUMAN_APPROVAL",
-        "named_gaps": [],
+        "named_gaps": [
+          "Version: [MISSING INFO - NEED HUMAN]",
+          "Last updated: [MISSING INFO - NEED HUMAN]",
+          "- [MISSING INFO - NEED HUMAN] The role or permission you need to run the 3-way match and export the audit log.",
+          "[MISSING INFO - NEED HUMAN] The UI label of the control that starts the match.",
+          "[MISSING INFO - NEED HUMAN] The outcome for a variance that is above the auto-approval limit but does not exceed $50.",
+          "[MISSING INFO - NEED HUMAN] The UI path and control for exporting the audit log.",
+          "[MISSING INFO - NEED HUMAN] A concrete walkthrough with real values (for example, a sample PO, GRN, invoice, and variance amount). The retrieved chunks do not include one."
+        ],
         "before": {
           "score": 25,
           "readiness": "Needs Major Rewrite"
@@ -302,7 +314,7 @@
           "- Launch date, approvers, and channels: [MISSING INFO - NEED HUMAN]"
         ],
         "before": {
-          "score": 14,
+          "score": 29,
           "readiness": "Needs Major Rewrite"
         },
         "after": {
@@ -362,7 +374,13 @@
           "KB-05"
         ],
         "status": "PENDING_HUMAN_APPROVAL",
-        "named_gaps": [],
+        "named_gaps": [
+          "Version: [MISSING INFO - NEED HUMAN]",
+          "Last updated: [MISSING INFO - NEED HUMAN]",
+          "- Threshold field name and location: [MISSING INFO - NEED HUMAN]",
+          "4. [MISSING INFO - NEED HUMAN] (The UI label and location of the CSV upload control are not in the retrieved chunks.)",
+          "[MISSING INFO - NEED HUMAN] (Sample SKU rows and the CSV submission procedure are not in the retrieved chunks. See Step 4.)"
+        ],
         "before": {
           "score": 25,
           "readiness": "Needs Major Rewrite"
@@ -448,7 +466,16 @@
           "KB-06"
         ],
         "status": "PENDING_HUMAN_APPROVAL",
-        "named_gaps": [],
+        "named_gaps": [
+          "Last updated: [MISSING INFO - NEED HUMAN]",
+          "[MISSING INFO - NEED HUMAN] Name of the Metadata URL field.",
+          "[MISSING INFO - NEED HUMAN] Name of the download control.",
+          "[MISSING INFO - NEED HUMAN] The chunks do not confirm this step or the label of the save control.",
+          "[MISSING INFO - NEED HUMAN] The sequence of testing and role mapping (step 7) is unconfirmed.",
+          "[MISSING INFO - NEED HUMAN] Location in Admin Center for mapping groups to roles.",
+          "[MISSING INFO - NEED HUMAN] Location or control for enforcing SSO.",
+          "[MISSING INFO - NEED HUMAN] The sequence of testing and role mapping (step 6) is unconfirmed."
+        ],
         "before": {
           "score": 40,
           "readiness": "Needs Major Rewrite"
@@ -534,7 +561,11 @@
           "KB-06"
         ],
         "status": "PENDING_HUMAN_APPROVAL",
-        "named_gaps": [],
+        "named_gaps": [
+          "- A Northwind App account with access to the Retail POS Sync module. [MISSING INFO - NEED HUMAN]",
+          "1. Sign in to the Northwind App on the tablet. [MISSING INFO - NEED HUMAN]",
+          "2. [MISSING INFO - NEED HUMAN] (How to open the Retail POS Sync module and start scanning is not in the retrieved chunks.)"
+        ],
         "before": {
           "score": 15,
           "readiness": "Needs Major Rewrite"

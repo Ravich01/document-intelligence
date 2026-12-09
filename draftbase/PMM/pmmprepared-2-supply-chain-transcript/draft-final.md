@@ -21,3 +21,5 @@ Northwind Supply Chain supports per-SKU reorder thresholds and bulk CSV imports.
 ## Next step
 
 Call to action and destination: [MISSING INFO - NEED HUMAN]
+
+<!-- approved=true -->

@@ -7,13 +7,11 @@ Last updated: 2026-12-09
 
 Sign in to the Northwind App, then export a project to a CSV or PDF file.
 
-
 ## Prerequisites
 
 - A work email address and password. [KB-01]
 
 - An authenticator app, if two-step verification is turned on. [KB-03]
-
 
 ## Steps
 
@@ -29,11 +27,9 @@ Sign in to the Northwind App, then export a project to a CSV or PDF file.
 
 6. Choose CSV or PDF. [KB-05]
 
-
 ## Example
 
 Sign in with your work email address and password, open a project, select Export, and choose CSV. A CSV export supports up to 10,000 rows. [KB-05]
-
 
 ## Troubleshooting
 

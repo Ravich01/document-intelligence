@@ -11,7 +11,16 @@
     "KB-06"
   ],
   "status": "PENDING_HUMAN_APPROVAL",
-  "named_gaps": [],
+  "named_gaps": [
+    "Last updated: [MISSING INFO - NEED HUMAN]",
+    "[MISSING INFO - NEED HUMAN] Name of the Metadata URL field.",
+    "[MISSING INFO - NEED HUMAN] Name of the download control.",
+    "[MISSING INFO - NEED HUMAN] The chunks do not confirm this step or the label of the save control.",
+    "[MISSING INFO - NEED HUMAN] The sequence of testing and role mapping (step 7) is unconfirmed.",
+    "[MISSING INFO - NEED HUMAN] Location in Admin Center for mapping groups to roles.",
+    "[MISSING INFO - NEED HUMAN] Location or control for enforcing SSO.",
+    "[MISSING INFO - NEED HUMAN] The sequence of testing and role mapping (step 6) is unconfirmed."
+  ],
   "before": {
     "score": 40,
     "readiness": "Needs Major Rewrite"

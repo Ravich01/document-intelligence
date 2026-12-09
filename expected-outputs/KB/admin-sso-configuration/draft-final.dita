@@ -1,2 +1,118 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<task id="admin-sso-configuration"><title>Configure Northwind Admin Center single sign-on</title><taskbody><prereq><p>You need Organization Owner permissions.</p></prereq><steps><step><cmd>Open Settings &gt; Security &gt; Single Sign-On in Northwind Admin Center.</cmd></step><step><cmd>Paste the identity provider's SAML 2.0 Metadata URL.</cmd></step><step><cmd>Download the Northwind Service Provider certificate and upload it to the identity provider.</cmd></step><step><cmd>Test authentication with a non-admin test account before enforcing SSO organization-wide.</cmd></step><step><cmd>Map identity-provider groups to Support_Agent, Supply_Planner, Store_Manager, or Finance_Controller.</cmd></step></steps><context outputclass="example"><p>Test SSO with a non-admin account before enabling it for the organization.</p></context><postreq outputclass="troubleshooting"><p>Role mapping changes take effect on the user's next sign-in.</p></postreq></taskbody><shortdesc>Configure SAML single sign-on and map identity-provider groups to Northwind roles.</shortdesc></task>
+<topic id="configure-saml-2-0-single-sign-on-and-role-mapping-in-northwind-admin-center">
+  <title>Configure SAML 2.0 Single Sign-On and role mapping in Northwind Admin Center</title>
+  <body>
+    <p>Version: 8.4 Last updated: [MISSING INFO - NEED HUMAN]</p>
+    <section>
+      <title>Overview</title>
+    <p>You set up SAML 2.0 Single Sign-On (SSO) in Northwind Admin Center. You then map your identity provider (IdP) groups to Northwind roles.</p>
+    </section>
+    <section>
+      <title>Prerequisites</title>
+    <ul>
+      <li><p>Organization Owner permissions</p></li>
+      <li><p>An account with a supported IdP: Okta, Microsoft Entra ID, or Google Workspace</p></li>
+    </ul>
+    </section>
+    <section>
+      <title>Steps</title>
+    <ol>
+      <li><p>Go to Settings &gt; Security &gt; Single Sign-On.</p></li>
+      <li><p>Paste the IdP SAML 2.0 Metadata URL into Northwind Admin Center.</p></li>
+    </ol>
+    <p>[MISSING INFO - NEED HUMAN] Name of the Metadata URL field.</p>
+    <ol>
+      <li><p>Download the Northwind Service Provider (SP) certificate.</p></li>
+    </ol>
+    <p>[MISSING INFO - NEED HUMAN] Name of the download control.</p>
+    <ol>
+      <li><p>Upload the certificate to your IdP.</p></li>
+      <li><p>Save the SSO configuration.</p></li>
+    </ol>
+    <p>[MISSING INFO - NEED HUMAN] The chunks do not confirm this step or the label of the save control.</p>
+    <ol>
+      <li><p>Test authentication with a non-admin test account before you enforce SSO organization-wide.</p></li>
+    </ol>
+    <p>[MISSING INFO - NEED HUMAN] The sequence of testing and role mapping (step 7) is unconfirmed.</p>
+    <ol>
+      <li><p>Map your IdP groups to the Northwind roles <codeph>Support_Agent</codeph>, <codeph>Supply_Planner</codeph>, <codeph>Store_Manager</codeph>, or <codeph>Finance_Controller</codeph>.</p></li>
+    </ol>
+    <p>[MISSING INFO - NEED HUMAN] Location in Admin Center for mapping groups to roles.</p>
+    <ol>
+      <li><p>Enforce SSO for the organization.</p></li>
+    </ol>
+    <p>[MISSING INFO - NEED HUMAN] Location or control for enforcing SSO.</p>
+    </section>
+    <section>
+      <title>Example</title>
+    <p>You are an Organization Owner who uses Okta. The group name in step 7 is an illustration. Use your own group name.</p>
+    <ol>
+      <li><p>Open Settings &gt; Security &gt; Single Sign-On.</p></li>
+      <li><p>Paste the Okta SAML 2.0 Metadata URL: <codeph>&lt;your Okta SAML 2.0 Metadata URL&gt;</codeph>.</p></li>
+    </ol>
+    <ol>
+      <li><p>Download the Northwind SP certificate and upload it to Okta.</p></li>
+    </ol>
+    <ol>
+      <li><p>Save the SSO configuration.</p></li>
+    </ol>
+    <ol>
+      <li><p>Sign in with a non-admin test account to confirm authentication works.</p></li>
+    </ol>
+    <p>[MISSING INFO - NEED HUMAN] The sequence of testing and role mapping (step 6) is unconfirmed.</p>
+    <ol>
+      <li><p>Map <codeph>&lt;your IdP finance group&gt;</codeph> to the <codeph>Finance_Controller</codeph> role.</p></li>
+    </ol>
+    <ol>
+      <li><p>Enforce SSO for the organization after the test succeeds.</p></li>
+    </ol>
+    <p>The role mapping change takes effect on the user's next sign-in.</p>
+    </section>
+    <section>
+      <title>Troubleshooting</title>
+    <ul>
+      <li><p><b>Administrator lockout:</b> Enforcing SSO before you test can lock out administrators. Always test with a non-admin test account first.</p></li>
+      <li><p><b>Role changes not visible:</b> Role mapping changes take effect on the user's next sign-in.</p></li>
+      <li><p><b>IdP not supported:</b> Only Okta, Microsoft Entra ID, and Google Workspace are supported.</p></li>
+      <li><p><b>Required permissions:</b> Setting up SSO requires Organization Owner permissions.</p></li>
+    </ul>
+    <p>Version: 1.0 Last updated: 2026-12-09</p>
+    </section>
+    <section>
+      <title>Overview</title>
+    <p>Configure SAML single sign-on and map identity-provider groups to Northwind roles.</p>
+    </section>
+    <section>
+      <title>Prerequisites</title>
+    <ul>
+      <li><p>You need Organization Owner permissions.</p></li>
+    </ul>
+    </section>
+    <section>
+      <title>Steps</title>
+    <ol>
+      <li><p>Open Settings &gt; Security &gt; Single Sign-On in Northwind Admin Center.</p></li>
+    </ol>
+    <ol>
+      <li><p>Paste the identity provider's SAML 2.0 Metadata URL.</p></li>
+    </ol>
+    <ol>
+      <li><p>Download the Northwind Service Provider certificate and upload it to the identity provider.</p></li>
+    </ol>
+    <ol>
+      <li><p>Test authentication with a non-admin test account before enforcing SSO organization-wide.</p></li>
+    </ol>
+    <ol>
+      <li><p>Map identity-provider groups to Support_Agent, Supply_Planner, Store_Manager, or Finance_Controller.</p></li>
+    </ol>
+    </section>
+    <section>
+      <title>Example</title>
+    <p>Test SSO with a non-admin account before enabling it for the organization.</p>
+    </section>
+    <section>
+      <title>Troubleshooting</title>
+    <p>Role mapping changes take effect on the user's next sign-in.</p>
+    </section>
+  </body>
+</topic>

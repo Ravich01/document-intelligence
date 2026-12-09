@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<topic id="use-retail-pos-sync-in-the-northwind-app">
+  <title>Use Retail POS Sync in the Northwind App</title>
+  <body>
+    <p>Version: 8.4</p>
+    <section>
+      <title>Overview</title>
+      <p>Retail POS Sync connects your store registers with your online storefront. You scan an item barcode at a register, and the online storefront inventory count updates.</p>
+    </section>
+    <section>
+      <title>Prerequisites</title>
+      <ul>
+        <li><p>An iPad running iOS 16 or later, or an Android tablet running Android 13 or later. <!-- C: product-access#5 --></p></li>
+        <li><p>A Northwind App account with access to the Retail POS Sync module. <!-- MISSING INFO - NEED HUMAN --></p></li>
+      </ul>
+    </section>
+    <section>
+      <title>Steps</title>
+      <ol>
+        <li><p>Sign in to the Northwind App on the tablet. <!-- MISSING INFO - NEED HUMAN --></p></li>
+        <li><p><!-- MISSING INFO - NEED HUMAN: How to open the Retail POS Sync module and start scanning is not in the retrieved chunks. --></p></li>
+        <li><p>Scan the item barcode at the register. <!-- C: product-access#5 --></p></li>
+        <li><p>Confirm that the online storefront inventory count for the item updates within 2 seconds. <!-- C: product-access#5 --></p></li>
+      </ol>
+    </section>
+    <section>
+      <title>Example</title>
+      <p>An associate uses an iPad running iOS 16 to scan an item barcode at the register. The online storefront count for that item updates within 2 seconds. <!-- C: product-access#5 --></p>
+    </section>
+    <section>
+      <title>Troubleshooting</title>
+      <ul>
+        <li><p><b>Store Wi-Fi disconnects:</b> Retail POS Sync queues sales transactions locally. It syncs them automatically once network connectivity returns. <!-- C: product-access#5 --></p></li>
+      </ul>
+    </section>
+  </body>
+</topic>

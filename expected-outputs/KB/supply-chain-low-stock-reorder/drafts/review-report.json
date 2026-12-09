@@ -9,7 +9,13 @@
     "KB-05"
   ],
   "status": "PENDING_HUMAN_APPROVAL",
-  "named_gaps": [],
+  "named_gaps": [
+    "Version: [MISSING INFO - NEED HUMAN]",
+    "Last updated: [MISSING INFO - NEED HUMAN]",
+    "- Threshold field name and location: [MISSING INFO - NEED HUMAN]",
+    "4. [MISSING INFO - NEED HUMAN] (The UI label and location of the CSV upload control are not in the retrieved chunks.)",
+    "[MISSING INFO - NEED HUMAN] (Sample SKU rows and the CSV submission procedure are not in the retrieved chunks. See Step 4.)"
+  ],
   "before": {
     "score": 25,
     "readiness": "Needs Major Rewrite"

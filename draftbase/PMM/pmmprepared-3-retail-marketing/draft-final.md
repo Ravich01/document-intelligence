@@ -25,3 +25,5 @@ Northwind Retail POS Sync updates online inventory after barcode scans and route
 ## Pricing and ordering
 
 Pricing, packaging, and ordering: [MISSING INFO - NEED HUMAN]
+
+<!-- approved=true -->

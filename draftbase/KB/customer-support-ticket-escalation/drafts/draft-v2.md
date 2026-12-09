@@ -38,3 +38,34 @@ You are a Support agent with a high-priority ticket from a customer on the Enter
 - **Escalation fails with no error message.** Escalation on Standard or Pro SLA tiers fails silently. It does not create a Tier 2 queue item. Confirm the customer has an Enterprise SLA tier before you start. [C:product-access#3]
 - **Ticket does not show `Escalated`.** The system changes the status automatically after a successful submission. Check the customer's SLA tier. [C:product-access#3]
 - **Steps to resolve a tier mismatch.** [MISSING INFO - NEED HUMAN]
+
+# Escalate a Northwind Support Hub ticket
+
+Version: 1.0
+Last updated: 2026-12-09
+
+## Overview
+
+An active Enterprise SLA tier is required to escalate a ticket to Tier 2 Engineering. [KB-02]
+
+## Prerequisites
+
+- Confirm that the customer has an active Enterprise SLA tier. [KB-02]
+
+## Steps
+
+1. Sign in to the Northwind Agent Console. [KB-02]
+
+2. Open the Ticket Queue and select the red flame icon next to the target ticket ID. [KB-02]
+
+3. Select Tier 2 Engineering from the escalation menu, then select Submit. [KB-02]
+
+4. Send canned response template ESC-99 after submission. [KB-02]
+
+## Example
+
+Escalate an Enterprise-tier ticket and send template ESC-99. [KB-02]
+
+## Troubleshooting
+
+Standard and Pro tiers do not create a Tier 2 queue item when escalation is attempted. [KB-02]

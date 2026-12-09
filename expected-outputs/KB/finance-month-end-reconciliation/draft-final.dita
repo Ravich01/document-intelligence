@@ -1,2 +1,89 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<task id="finance-month-end-reconciliation"><title>Review Northwind Finance invoice reconciliation</title><taskbody><prereq><p>Select a billing period and filter the reconciliation queue for Unmatched records.</p></prereq><steps><step><cmd>Open Finance &gt; Accounts Payable &gt; Reconciliation Queue.</cmd></step><step><cmd>Filter by Unmatched and select the billing period.</cmd></step><step><cmd>Compare the approved purchase order, Goods Receipt Note, and Vendor Invoice for the selected period.</cmd></step><step><cmd>Apply the variance rule: up to 2% or $50 (whichever is lower) is auto-approved; variances above $50 require Finance_Controller approval.</cmd></step><step><cmd>Export the final reconciliation audit log as CSV or PDF.</cmd></step></steps><context outputclass="example"><p>Export the final audit log as CSV or PDF after reviewing the reconciliation results.</p></context><postreq outputclass="troubleshooting"><p>A variance above $50 requires manual review and approval by a user with the Finance_Controller role.</p></postreq></taskbody><shortdesc>Use the reconciliation queue to compare approved purchase orders, goods receipt notes, and vendor invoices for a billing period.</shortdesc></task>
+<topic id="reconcile-vendor-invoices-at-month-end">
+  <title>Reconcile vendor invoices at month-end</title>
+  <body>
+    <p>Version: [MISSING INFO - NEED HUMAN] Last updated: [MISSING INFO - NEED HUMAN]</p>
+    <section>
+      <title>Overview</title>
+    <p>You reconcile vendor invoices against approved purchase orders (POs) in Northwind Finance before you close the monthly ledger. You run a 3-way match, handle variances, and export the audit log.</p>
+    </section>
+    <section>
+      <title>Prerequisites</title>
+    <ul>
+      <li><p>Access to <b>Finance &gt; Accounts Payable &gt; Reconciliation Queue</b>.</p></li>
+      <li><p>An approved PO, a Goods Receipt Note (GRN), and a vendor invoice for the billing period you select.</p></li>
+      <li><p>A user with the <codeph>Finance_Controller</codeph> role to review and approve variances that exceed $50.</p></li>
+      <li><p>[MISSING INFO - NEED HUMAN] The role or permission you need to run the 3-way match and export the audit log.</p></li>
+    </ul>
+    </section>
+    <section>
+      <title>Steps</title>
+    <ol>
+      <li><p>Navigate to <b>Finance &gt; Accounts Payable &gt; Reconciliation Queue</b>.</p></li>
+      <li><p>Filter the queue by status <b>Unmatched</b>.</p></li>
+      <li><p>Select the billing period.</p></li>
+      <li><p>Run the 3-way match to compare the approved PO, the GRN, and the vendor invoice.</p></li>
+    </ol>
+    <p>[MISSING INFO - NEED HUMAN] The UI label of the control that starts the match.</p>
+    <ol>
+      <li><p>Review the results. The system auto-approves variances up to 2% or $50, whichever is lower.</p></li>
+    </ol>
+    <p>[MISSING INFO - NEED HUMAN] The outcome for a variance that is above the auto-approval limit but does not exceed $50.</p>
+    <ol>
+      <li><p>Ask a user with the <codeph>Finance_Controller</codeph> role to review and approve each variance that exceeds $50.</p></li>
+      <li><p>Export the final reconciliation audit sign in CSV or PDF format.</p></li>
+    </ol>
+    <p>[MISSING INFO - NEED HUMAN] The UI path and control for exporting the audit log.</p>
+    </section>
+    <section>
+      <title>Example</title>
+    <p>[MISSING INFO - NEED HUMAN] A concrete walkthrough with real values (for example, a sample PO, GRN, invoice, and variance amount). The retrieved chunks do not include one.</p>
+    </section>
+    <section>
+      <title>Troubleshooting</title>
+    <ul>
+      <li><p>The audit log exports only in CSV or PDF format.</p></li>
+      <li><p>Variances that exceed $50 stay unapproved until a user with the <codeph>Finance_Controller</codeph> role reviews and approves them.</p></li>
+      <li><p>If a role mapping change does not apply, the user must sign in again. Role mapping changes take effect at the user's next sign-in.</p></li>
+      <li><p>Known issue: an audit trail export may truncate user approval timestamps for journal entries that exceed 200 line items.</p></li>
+    </ul>
+    <p>Version: 1.0 Last updated: 2026-12-09</p>
+    </section>
+    <section>
+      <title>Overview</title>
+    <p>Use the reconciliation queue to compare approved purchase orders, goods receipt notes, and vendor invoices for a billing period.</p>
+    </section>
+    <section>
+      <title>Prerequisites</title>
+    <ul>
+      <li><p>Select a billing period and filter the reconciliation queue for Unmatched records.</p></li>
+    </ul>
+    </section>
+    <section>
+      <title>Steps</title>
+    <ol>
+      <li><p>Open Finance &gt; Accounts Payable &gt; Reconciliation Queue.</p></li>
+    </ol>
+    <ol>
+      <li><p>Filter by Unmatched and select the billing period.</p></li>
+    </ol>
+    <ol>
+      <li><p>Compare the approved purchase order, Goods Receipt Note, and Vendor Invoice for the selected period.</p></li>
+    </ol>
+    <ol>
+      <li><p>Apply the variance rule: up to 2% or $50 (whichever is lower) is auto-approved; variances above $50 require Finance_Controller approval.</p></li>
+    </ol>
+    <ol>
+      <li><p>Export the final reconciliation audit log as CSV or PDF.</p></li>
+    </ol>
+    </section>
+    <section>
+      <title>Example</title>
+    <p>Export the final audit log as CSV or PDF after reviewing the reconciliation results.</p>
+    </section>
+    <section>
+      <title>Troubleshooting</title>
+    <p>A variance above $50 requires manual review and approval by a user with the Finance_Controller role.</p>
+    </section>
+  </body>
+</topic>

@@ -11,13 +11,14 @@
       "pdf": "initialdeliverables/KB/06-initial-admin-center/initial-admin-sso-configuration.pdf"
     },
     {
-      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "timestamp": "2026-12-09T11:57:47.389287+00:00",
       "area": "KB",
       "source": "draftbase/KB/customer-support-ticket-escalation/draft-final.md",
       "title": "initial-customer-support-ticket-escalation",
       "module": "02-initial-customer-support",
       "html": "initialdeliverables/KB/02-initial-customer-support/initial-customer-support-ticket-escalation.html",
-      "pdf": "initialdeliverables/KB/02-initial-customer-support/initial-customer-support-ticket-escalation.pdf"
+      "pdf": "initialdeliverables/KB/02-initial-customer-support/initial-customer-support-ticket-escalation.pdf",
+      "approved": true
     },
     {
       "timestamp": "2026-12-09T10:06:54.513132+00:00",
@@ -38,22 +39,24 @@
       "pdf": "initialdeliverables/KB/01-initial-general-northwind-app/initial-general-kb-inputs.pdf"
     },
     {
-      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "timestamp": "2026-12-09T11:57:47.389287+00:00",
       "area": "KB",
       "source": "draftbase/KB/kbprepared-1-customer-support-wiki/draft-final.md",
       "title": "initial-kbprepared-1-customer-support-wiki",
       "module": "02-initial-customer-support",
       "html": "initialdeliverables/KB/02-initial-customer-support/initial-kbprepared-1-customer-support-wiki.html",
-      "pdf": "initialdeliverables/KB/02-initial-customer-support/initial-kbprepared-1-customer-support-wiki.pdf"
+      "pdf": "initialdeliverables/KB/02-initial-customer-support/initial-kbprepared-1-customer-support-wiki.pdf",
+      "approved": true
     },
     {
-      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "timestamp": "2026-12-09T11:57:47.389287+00:00",
       "area": "KB",
       "source": "draftbase/KB/kbprepared-2-supply-chain-transcript/draft-final.md",
       "title": "initial-kbprepared-2-supply-chain-transcript",
       "module": "03-initial-supply-chain",
       "html": "initialdeliverables/KB/03-initial-supply-chain/initial-kbprepared-2-supply-chain-transcript.html",
-      "pdf": "initialdeliverables/KB/03-initial-supply-chain/initial-kbprepared-2-supply-chain-transcript.pdf"
+      "pdf": "initialdeliverables/KB/03-initial-supply-chain/initial-kbprepared-2-supply-chain-transcript.pdf",
+      "approved": true
     },
     {
       "timestamp": "2026-12-09T10:06:54.513132+00:00",
@@ -65,13 +68,14 @@
       "pdf": "initialdeliverables/KB/01-initial-general-northwind-app/initial-kbprepared-2-wiki.pdf"
     },
     {
-      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "timestamp": "2026-12-09T11:57:47.389287+00:00",
       "area": "KB",
       "source": "draftbase/KB/kbprepared-3-retail-marketing/draft-final.md",
       "title": "initial-kbprepared-3-retail-marketing",
       "module": "04-initial-retail-pos-sync",
       "html": "initialdeliverables/KB/04-initial-retail-pos-sync/initial-kbprepared-3-retail-marketing.html",
-      "pdf": "initialdeliverables/KB/04-initial-retail-pos-sync/initial-kbprepared-3-retail-marketing.pdf"
+      "pdf": "initialdeliverables/KB/04-initial-retail-pos-sync/initial-kbprepared-3-retail-marketing.pdf",
+      "approved": true
     },
     {
       "timestamp": "2026-12-09T10:06:54.513132+00:00",
@@ -101,16 +105,17 @@
       "pdf": "initialdeliverables/KB/01-initial-general-northwind-app/initial-pmm-transcripts.pdf"
     },
     {
-      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "timestamp": "2026-12-09T11:57:47.389287+00:00",
       "area": "KB",
       "source": "draftbase/KB/retail-pos-sync-marketing/draft-final.md",
       "title": "initial-retail-pos-sync-marketing",
       "module": "04-initial-retail-pos-sync",
       "html": "initialdeliverables/KB/04-initial-retail-pos-sync/initial-retail-pos-sync-marketing.html",
-      "pdf": "initialdeliverables/KB/04-initial-retail-pos-sync/initial-retail-pos-sync-marketing.pdf"
+      "pdf": "initialdeliverables/KB/04-initial-retail-pos-sync/initial-retail-pos-sync-marketing.pdf",
+      "approved": true
     },
     {
-      "timestamp": "2026-12-09T10:43:22.139200+00:00",
+      "timestamp": "2026-12-09T11:57:47.389287+00:00",
       "area": "KB",
       "source": "draftbase/KB/supply-chain-low-stock-reorder/draft-final.md",
       "title": "initial-supply-chain-low-stock-reorder",
@@ -363,13 +368,63 @@
       "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-launch-solutions-brief.pdf"
     },
     {
-      "timestamp": "2026-12-09T10:43:22.139200+00:00",
+      "timestamp": "2026-12-09T11:57:47.389287+00:00",
       "area": "PMM",
       "source": "draftbase/PMM/supply-chain-low-stock-reorder/draft-final.md",
       "title": "initial-sales-one-pager-supply-chain-low-stock-reorder",
       "module": "03-initial-supply-chain",
       "html": "initialdeliverables/PMM/03-initial-supply-chain/initial-sales-one-pager-supply-chain-low-stock-reorder.html",
       "pdf": "initialdeliverables/PMM/03-initial-supply-chain/initial-sales-one-pager-supply-chain-low-stock-reorder.pdf",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-09T11:57:47.389287+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/customer-support-ticket-escalation/draft-final.md",
+      "title": "initial-launch-brief-customer-support-ticket-escalation",
+      "module": "02-initial-customer-support",
+      "html": "initialdeliverables/PMM/02-initial-customer-support/initial-launch-brief-customer-support-ticket-escalation.html",
+      "pdf": "initialdeliverables/PMM/02-initial-customer-support/initial-launch-brief-customer-support-ticket-escalation.pdf",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-09T11:57:47.389287+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/pmmprepared-1-customer-support-wiki/draft-final.md",
+      "title": "initial-launch-brief-pmmprepared-1-customer-support-wiki",
+      "module": "02-initial-customer-support",
+      "html": "initialdeliverables/PMM/02-initial-customer-support/initial-launch-brief-pmmprepared-1-customer-support-wiki.html",
+      "pdf": "initialdeliverables/PMM/02-initial-customer-support/initial-launch-brief-pmmprepared-1-customer-support-wiki.pdf",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-09T11:57:47.389287+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/pmmprepared-2-supply-chain-transcript/draft-final.md",
+      "title": "initial-sales-one-pager-pmmprepared-2-supply-chain-transcript",
+      "module": "03-initial-supply-chain",
+      "html": "initialdeliverables/PMM/03-initial-supply-chain/initial-sales-one-pager-pmmprepared-2-supply-chain-transcript.html",
+      "pdf": "initialdeliverables/PMM/03-initial-supply-chain/initial-sales-one-pager-pmmprepared-2-supply-chain-transcript.pdf",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-09T11:57:47.389287+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/pmmprepared-3-retail-marketing/draft-final.md",
+      "title": "initial-datasheet-pmmprepared-3-retail-marketing",
+      "module": "04-initial-retail-pos-sync",
+      "html": "initialdeliverables/PMM/04-initial-retail-pos-sync/initial-datasheet-pmmprepared-3-retail-marketing.html",
+      "pdf": "initialdeliverables/PMM/04-initial-retail-pos-sync/initial-datasheet-pmmprepared-3-retail-marketing.pdf",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-09T11:57:47.389287+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/retail-pos-sync-marketing/draft-final.md",
+      "title": "initial-datasheet-retail-pos-sync-marketing",
+      "module": "04-initial-retail-pos-sync",
+      "html": "initialdeliverables/PMM/04-initial-retail-pos-sync/initial-datasheet-retail-pos-sync-marketing.html",
+      "pdf": "initialdeliverables/PMM/04-initial-retail-pos-sync/initial-datasheet-retail-pos-sync-marketing.pdf",
       "approved": true
     }
   ]

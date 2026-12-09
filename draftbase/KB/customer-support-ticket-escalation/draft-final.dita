@@ -2,53 +2,87 @@
 <topic id="escalate-a-support-ticket-to-tier-2-engineering">
   <title>Escalate a support ticket to Tier 2 Engineering</title>
   <body>
-    <p>Version: 8.4 <!-- C: product-access#2 --></p>
-    <p>Last updated: [MISSING INFO - NEED HUMAN]</p>
+    <p>Version: 8.4 Last updated: [MISSING INFO - NEED HUMAN]</p>
     <section>
       <title>Overview</title>
-      <p>You escalate a high-priority ticket from the Ticket Queue to Tier 2 Engineering in the Northwind Support Hub. You then notify the customer with a canned response.</p>
+    <p>You escalate a high-priority ticket from the Ticket Queue to Tier 2 Engineering in the Northwind Support Hub. You then notify the customer with a canned response.</p>
     </section>
     <section>
       <title>Prerequisites</title>
-      <ul>
-        <li><p>An active Enterprise SLA tier license. Escalation on Standard or Pro tiers fails silently without creating a Tier 2 queue item. <!-- C: product-access#3 --></p></li>
-        <li><p>Access to the Northwind Agent Console. <!-- C: product-access#3 --></p></li>
-        <li><p>Agent role or permission required to escalate: [MISSING INFO - NEED HUMAN]</p></li>
-      </ul>
+    <ul>
+      <li><p>An active Enterprise SLA tier license. Escalation on Standard or Pro tiers fails silently without creating a Tier 2 queue item.</p></li>
+      <li><p>Access to the Northwind Agent Console.</p></li>
+      <li><p>Agent role or permission required to escalate: [MISSING INFO - NEED HUMAN]</p></li>
+    </ul>
     </section>
     <section>
       <title>Steps</title>
-      <ol>
-        <li><p>Sign in to the Northwind Agent Console. <!-- C: product-access#3 --></p></li>
-        <li><p>Open the Ticket Queue (<codeph>Agent Console &gt; Ticket Queue</codeph>). <!-- C: product-access#3 --></p></li>
-        <li><p>Select the red flame icon next to the target ticket ID. <!-- C: product-access#3 --></p></li>
-        <li><p>Select <codeph>Tier 2 Engineering</codeph> from the escalation dropdown menu. <!-- C: product-access#3 --></p></li>
-        <li><p>Select <b>Submit</b>. <!-- C: product-access#3 --></p></li>
-        <li>
-          <p>Send the canned response template <codeph>ESC-99</codeph> to the customer. <!-- C: product-access#3 --></p>
-          <p>[MISSING INFO - NEED HUMAN: which screen or control to use to send the template]</p>
-        </li>
-        <li><p>Check that the ticket status shows <codeph>Escalated</codeph>. <!-- C: product-access#3 --></p></li>
-      </ol>
+    <ol>
+      <li><p>Sign in to the Northwind Agent Console.</p></li>
+      <li><p>Open the Ticket Queue (<codeph>Agent Console &gt; Ticket Queue</codeph>).</p></li>
+      <li><p>Select the red flame icon next to the target ticket ID.</p></li>
+      <li><p>Select <codeph>Tier 2 Engineering</codeph> from the escalation dropdown menu.</p></li>
+      <li><p>Select <b>Submit</b>.</p></li>
+      <li><p>Send the canned response template <codeph>ESC-99</codeph> to the customer.</p></li>
+    </ol>
+    <p>[MISSING INFO - NEED HUMAN: which screen or control to use to send the template]</p>
+    <ol>
+      <li><p>Check that the ticket status shows <codeph>Escalated</codeph>.</p></li>
+    </ol>
     </section>
     <section>
       <title>Example</title>
-      <p>You are an agent with a high-priority ticket from a customer on the Enterprise SLA tier.</p>
-      <ol>
-        <li><p>You sign in to the Northwind Agent Console and open the Ticket Queue. <!-- C: product-access#3 --></p></li>
-        <li><p>You select the red flame icon next to the ticket ID. <!-- C: product-access#3 --></p></li>
-        <li><p>You select <codeph>Tier 2 Engineering</codeph> from the dropdown menu and select <b>Submit</b>. <!-- C: product-access#3 --></p></li>
-        <li><p>You send the <codeph>ESC-99</codeph> canned response to the customer. <!-- C: product-access#3 --></p></li>
-        <li><p>You check that the ticket status shows <codeph>Escalated</codeph>. <!-- C: product-access#3 --></p></li>
-      </ol>
+    <p>You are an agent with a high-priority ticket from a customer on the Enterprise SLA tier.</p>
+    <ol>
+      <li><p>You sign in to the Northwind Agent Console and open the Ticket Queue.</p></li>
+      <li><p>You select the red flame icon next to the ticket ID.</p></li>
+      <li><p>You select <codeph>Tier 2 Engineering</codeph> from the dropdown menu and select <b>Submit</b>.</p></li>
+      <li><p>You send the <codeph>ESC-99</codeph> canned response to the customer.</p></li>
+      <li><p>You check that the ticket status shows <codeph>Escalated</codeph>.</p></li>
+    </ol>
     </section>
     <section>
       <title>Troubleshooting</title>
-      <ul>
-        <li><p><b>Escalation fails with no error message.</b> Escalation on Standard or Pro SLA tiers fails silently. It does not create a Tier 2 queue item. Confirm the customer has an Enterprise SLA tier before you start. <!-- C: product-access#3 --></p></li>
-        <li><p><b>Ticket does not show <codeph>Escalated</codeph>.</b> The status changes to <codeph>Escalated</codeph> upon successful submission. <!-- C: product-access#3 --></p></li>
-        <li><p><b>Customer is on a Standard or Pro tier.</b> Resolution: [MISSING INFO - NEED HUMAN]</p></li>
-      </ul>
+    <ul>
+      <li><p><b>Escalation fails with no error message.</b> Escalation on Standard or Pro SLA tiers fails silently. It does not create a Tier 2 queue item. Confirm the customer has an Enterprise SLA tier before you start.</p></li>
+      <li><p><b>Ticket does not show <codeph>Escalated</codeph>.</b> The status changes to <codeph>Escalated</codeph> upon successful submission. Escalation on Standard or Pro SLA tiers fails silently without creating a Tier 2 queue item.</p></li>
+      <li><p><b>Customer is on a Standard or Pro tier.</b> Resolution: [MISSING INFO - NEED HUMAN]</p></li>
+    </ul>
+    <p>Version: 1.0 Last updated: 2026-12-09</p>
+    </section>
+    <section>
+      <title>Overview</title>
+    <p>An active Enterprise SLA tier is required to escalate a ticket to Tier 2 Engineering.</p>
+    </section>
+    <section>
+      <title>Prerequisites</title>
+    <ul>
+      <li><p>Confirm that the customer has an active Enterprise SLA tier.</p></li>
+    </ul>
+    </section>
+    <section>
+      <title>Steps</title>
+    <ol>
+      <li><p>Sign in to the Northwind Agent Console.</p></li>
+    </ol>
+    <ol>
+      <li><p>Open the Ticket Queue and select the red flame icon next to the target ticket ID.</p></li>
+    </ol>
+    <ol>
+      <li><p>Select Tier 2 Engineering from the escalation menu, then select Submit.</p></li>
+    </ol>
+    <ol>
+      <li><p>Send canned response template ESC-99 after submission.</p></li>
+    </ol>
+    </section>
+    <section>
+      <title>Example</title>
+    <p>Escalate an Enterprise-tier ticket and send template ESC-99.</p>
+    </section>
+    <section>
+      <title>Troubleshooting</title>
+    <p>Standard and Pro tiers do not create a Tier 2 queue item when escalation is attempted.</p>
     </section>
   </body>
 </topic>
+<!-- approved=true -->

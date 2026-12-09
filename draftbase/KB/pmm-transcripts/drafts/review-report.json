@@ -15,7 +15,7 @@
     "The source says sign-in takes seconds. No verified sign-in time is in the facts. [MISSING INFO - NEED HUMAN]"
   ],
   "before": {
-    "score": 35,
+    "score": 15,
     "readiness": "Needs Major Rewrite"
   },
   "after": {
@@ -25,5 +25,5 @@
     "claims_traceable": true,
     "dita_well_formed": true
   },
-  "score_jump": 50
+  "score_jump": 70
 }

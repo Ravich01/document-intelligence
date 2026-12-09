@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<topic id="reconcile-vendor-invoices-at-month-end">
+  <title>Reconcile vendor invoices at month-end</title>
+  <body>
+    <p>Version: [MISSING INFO - NEED HUMAN]</p>
+    <p>Last updated: [MISSING INFO - NEED HUMAN]</p>
+    <section>
+      <title>Overview</title>
+      <p>You reconcile vendor invoices against approved purchase orders (POs) in Northwind Finance before you close the monthly ledger. You run a 3-way match, handle variances, and export the audit log.</p>
+    </section>
+    <section>
+      <title>Prerequisites</title>
+      <ul>
+        <li><p>Access to <b>Finance &gt; Accounts Payable &gt; Reconciliation Queue</b>.</p><!-- C: product-access#6--></li>
+        <li><p>An approved PO, a Goods Receipt Note (GRN), and a vendor invoice for the billing period you select.</p><!-- C: product-access#6--></li>
+        <li><p>A user with the <codeph>Finance_Controller</codeph> role to review and approve variances that exceed $50.</p><!-- C: product-access#6--></li>
+        <li><p>[MISSING INFO - NEED HUMAN] The role or permission you need to run the 3-way match and export the audit log.</p></li>
+      </ul>
+    </section>
+    <section>
+      <title>Steps</title>
+      <ol>
+        <li><p>Navigate to <b>Finance &gt; Accounts Payable &gt; Reconciliation Queue</b>.</p><!-- C: product-access#6--></li>
+        <li><p>Filter the queue by status <b>Unmatched</b>.</p><!-- C: product-access#6--></li>
+        <li><p>Select the billing period.</p><!-- C: product-access#6--></li>
+        <li>
+          <p>Run the 3-way match to compare the approved PO, the GRN, and the vendor invoice.</p><!-- C: product-access#6-->
+          <p>[MISSING INFO - NEED HUMAN] The UI label of the control that starts the match.</p>
+        </li>
+        <li>
+          <p>Review the results. The system auto-approves variances up to 2% or $50, whichever is lower.</p><!-- C: product-access#6 -->
+          <p>[MISSING INFO - NEED HUMAN] The outcome for a variance that is above the auto-approval limit but does not exceed $50.</p>
+        </li>
+        <li><p>Ask a user with the <codeph>Finance_Controller</codeph> role to review and approve each variance that exceeds $50.</p><!-- C: product-access#6 --><!-- C: product-access#7 --></li>
+        <li>
+          <p>Export the final reconciliation audit sign in CSV or PDF format.</p><!-- C: product-access#6 -->
+          <p>[MISSING INFO - NEED HUMAN] The UI path and control for exporting the audit log.</p>
+        </li>
+      </ol>
+    </section>
+    <section>
+      <title>Example</title>
+      <p>[MISSING INFO - NEED HUMAN] A concrete walkthrough with real values (for example, a sample PO, GRN, invoice, and variance amount). The retrieved chunks do not include one.</p>
+    </section>
+    <section>
+      <title>Troubleshooting</title>
+      <ul>
+        <li><p>The audit log exports only in CSV or PDF format.</p><!-- C: product-access#6 --></li>
+        <li><p>Variances that exceed $50 stay unapproved until a user with the <codeph>Finance_Controller</codeph> role reviews and approves them.</p><!-- C: product-access#6 --></li>
+        <li><p>If a role mapping change does not apply, the user must sign in again. Role mapping changes take effect at the user's next sign-in.</p><!-- C: product-access#7 --></li>
+        <li><p>Known issue: an audit trail export may truncate user approval timestamps for journal entries that exceed 200 line items.</p><!-- C: product-facts#10 --></li>
+      </ul>
+    </section>
+  </body>
+</topic>

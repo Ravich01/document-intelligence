@@ -46,4 +46,37 @@ A resulting automated PO totals more than $10,000, so a Finance Manager approves
 - **Your CSV file returns HTTP `413 Payload Too Large`:** The file is larger than 5 MB. Reduce the file to 5 MB or smaller and submit it again. [C:product-access#4]
 - **An automated PO totals more than $10,000:** It requires Finance Manager approval before release. Ask a Finance Manager to approve it. [C:product-access#4]
 
+
+
+# Review Northwind Supply Chain low-stock reordering
+
+Version: 1.0
+Last updated: 2026-12-09
+
+## Overview
+
+Northwind Supply Chain supports per-SKU reorder thresholds and bulk CSV imports.
+
+## Prerequisites
+
+- For a bulk import, prepare a CSV with sku_id, min_qty, and supplier_code columns.
+
+## Steps
+
+1. Open Inventory > Warehouse Rules and set a minimum reorder threshold for each SKU.
+
+2. For bulk imports, upload a CSV file no larger than 5 MB with the required columns.
+
+3. Route purchase orders above $10,000 to a Finance Manager for approval.
+
+4. Send approved purchase orders to the configured vendor EDI endpoint.
+
+## Example
+
+A purchase order at or below $10,000 releases automatically.
+
+## Troubleshooting
+
+A bulk upload larger than 5 MB returns 413 Payload Too Large.
+
 <!-- approved=true -->
