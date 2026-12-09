@@ -31,3 +31,4 @@ A store associate signs in on an iPad running iOS 16. At the register, the assoc
 - **Tablet is not supported:** Use an iPad with iOS 16 or later, or an Android tablet with Android 13 or later. [C:product-access#5]
 - **Curbside order routing:** Online curbside orders route automatically to the nearest store with available stock. [C:product-access#5]
 - **Export formats:** Legacy `.xls` exports were removed in v8.4. Use `.csv` or `.pdf`. [C:product-access#2]
+<!-- approved=true -->

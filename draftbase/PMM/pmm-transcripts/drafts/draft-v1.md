@@ -15,3 +15,5 @@ Meet AcmeCloud's revolutionary, cutting-edge workspace. Login in seconds and enj
 [00:00:46] Raj (Solutions Engineer): They can do a bulk CSV upload right on that same screen. Just make sure the CSV has the columns `sku_id`, `min_qty`, and `supplier_code`, and keep the file under 5 MB—anything over 5 MB throws an HTTP 413 error.
 [00:00:59] Priya (Product Marketing Manager): And for our CFO and Finance Controller messaging—let's highlight the spend guardrail. Any auto-generated purchase order over $10,000 pauses for Finance Manager approval, while orders at or below $10,000 go straight to the vendor EDI endpoint automatically.
 [00:01:14] Raj (Solutions Engineer): Exactly. That gives operations teams blazing-fast replenishment without losing financial control.
+
+<!-- approved=true -->

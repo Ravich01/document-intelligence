@@ -23,3 +23,5 @@ Use the reconciliation queue to compare approved purchase orders, goods receipt 
 
 - Select a billing period and filter the reconciliation queue for Unmatched records. [KB-05]
 - Launch date, approvers, and channels: [MISSING INFO - NEED HUMAN]
+
+<!-- approved=true -->

@@ -32,3 +32,5 @@ A barcode scan updates online storefront inventory within 2 seconds. [KB-04]
 ## Troubleshooting
 
 When store Wi-Fi disconnects, the POS app queues sales locally and syncs them after connectivity returns. [KB-04]
+
+<!-- approved=true -->

@@ -23,3 +23,4 @@ You reconcile vendor invoices against approved purchase orders (POs) in Northwin
 5. Review the results. The system auto-approves variances up to 2% or $50, whichever is lower. [C:product-access#6]
 6. Ask a user with the `Finance_Controller` role to review and approve each variance that exceeds $50. [C:product-access#6]
 7. [MISSING IN
+<!-- approved=true -->

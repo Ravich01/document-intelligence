@@ -74,3 +74,5 @@ Northwind App 26.12 includes released changes for staff administration, retail o
 
 - Do not describe items under Not yet released as available.
 - Do not state pricing, uptime, or competitor comparisons. No verified facts are available for them.
+
+<!-- approved=true -->

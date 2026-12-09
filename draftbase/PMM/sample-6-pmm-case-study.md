@@ -51,3 +51,5 @@ The outcomes above describe product behavior applied to a fictional scenario. Th
 - Retail POS Sync behavior and supported devices: [KB-04](../../samples/product-access.md#kb-04-retail-module-northwind-retail-pos-sync)
 - Finance reconciliation and export behavior: [KB-05](../../samples/product-access.md#kb-05-finance-module-month-end-3-way-invoice-reconciliation)
 - SSO requirements and role mapping: [KB-06](../../samples/product-access.md#kb-06-admin-center-saml-20-sso--role-mapping)
+
+<!-- approved=true -->

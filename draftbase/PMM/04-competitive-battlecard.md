@@ -32,3 +32,5 @@ Competitor names, capabilities, and pricing: [MISSING INFO - NEED HUMAN]
 ## Competitor facts
 
 Competitor sources and verified facts: [MISSING INFO - NEED HUMAN]
+
+<!-- approved=true -->

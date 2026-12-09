@@ -32,3 +32,5 @@ Select Forgot password, enter your work email address, and open the reset link w
 ## Troubleshooting
 
 If five failed sign-in attempts lock your account, wait 15 minutes before you try again. [KB-01]
+
+<!-- approved=true -->

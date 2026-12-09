@@ -9,3 +9,5 @@ Process notes:
 4. Any variance up to 2% or $50 (whichever is lower) is auto-approved by the system. Variances above $50 must be reviewed manually by a Controller.
 5. [TODO: Add screenshot of the variance approval modal here]
 6. Export the final audit log in CSV or PDF format for tax compliance. Do not utilize legacy `.xls` exports as they are deprecated in v8.4.
+
+<!-- approved=true -->

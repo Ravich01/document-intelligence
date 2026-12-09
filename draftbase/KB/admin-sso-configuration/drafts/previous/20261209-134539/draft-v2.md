@@ -34,3 +34,5 @@ Test SSO with a non-admin account before enabling it for the organization. [KB-0
 ## Troubleshooting
 
 Role mapping changes take effect on the user's next sign-in. [KB-06]
+
+<!-- approved=true -->

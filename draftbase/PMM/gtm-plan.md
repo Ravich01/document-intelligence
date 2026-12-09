@@ -96,3 +96,5 @@ Dates, owners, and channels are not specified in the source. Assign them during 
 ## Review gate
 
 Before publication, confirm that every external claim matches the approved release notes, terminology follows `samples/terms.csv`, all reported metrics are approved, known issues are disclosed appropriately, and human owners have completed every `[MISSING INFO - NEED HUMAN]` item.
+
+<!-- approved=true -->

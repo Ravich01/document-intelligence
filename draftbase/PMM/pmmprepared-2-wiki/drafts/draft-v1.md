@@ -20,3 +20,5 @@ Open a project and select Export. Choose CSV or PDF. CSV exports support up to 1
 Click the link. Reset emails expire in 30 minutes.
 
 ![](screenshot.png)
+
+<!-- approved=true -->

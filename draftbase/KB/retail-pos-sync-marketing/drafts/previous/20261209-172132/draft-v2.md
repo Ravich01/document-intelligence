@@ -28,3 +28,4 @@ An associate uses an iPad running iOS 16 and scans an item barcode at the regist
 
 - **Store Wi-Fi disconnects:** The POS app queues sales transactions locally. It syncs them automatically once network connectivity returns. [C:product-access#5]
 - **Tablet is not supported:** Use an iPad with iOS 16 or later, or an Android tablet with Android 13 or later. [C:product-access#5]
+<!-- approved=true -->

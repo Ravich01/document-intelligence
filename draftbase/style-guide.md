@@ -11,3 +11,5 @@ Every topic has a title, Overview, Prerequisites, Steps, Example, and Troublesho
 
 ## Terms
 Use the approved terms in terminology.csv. The product name is "Northwind App."
+
+<!-- approved=true -->

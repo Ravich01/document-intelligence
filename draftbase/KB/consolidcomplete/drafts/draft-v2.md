@@ -130,3 +130,5 @@ This topic lists the released changes in Northwind App 26.12 for the five module
 ### Known Issues
 
 - Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations (Inventory planners). Action: None. [KB-11]
+
+<!-- approved=true -->

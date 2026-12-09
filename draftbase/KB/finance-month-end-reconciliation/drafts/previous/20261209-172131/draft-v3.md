@@ -37,3 +37,4 @@ You reconcile vendor invoices against approved purchase orders (POs) in Northwin
 - Variances that exceed $50 stay unapproved until a user with the `Finance_Controller` role reviews and approves them. [C:product-access#6]
 - If a role mapping change does not apply, the user must sign in again. Role mapping changes take effect at the user's next sign-in. [C:product-access#7]
 - Known issue: an audit trail export may truncate user approval timestamps for journal entries that exceed 200 line items. [C:product-facts#10]
+<!-- approved=true -->

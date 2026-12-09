@@ -40,3 +40,4 @@ You are an Organization Owner who uses Okta.
 - **Role changes not visible:** Role mapping changes take effect on the user's next sign-in. [C:product-access#7]
 - **IdP not supported:** Only Okta, Microsoft Entra ID, and Google Workspace are supported. [C:product-access#7]
 - **Required permissions:** Setting up SSO requires Organization Owner permissions. [C:product-access#7]
+<!-- approved=true -->

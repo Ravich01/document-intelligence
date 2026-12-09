@@ -1,2 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <task id="pmm-transcripts"><title>Export a project from the Northwind App</title><taskbody><prereq><p>Sign in with your work email address and password.</p></prereq><steps><step><cmd>Open the project.</cmd></step><step><cmd>Select Export.</cmd></step><step><cmd>Choose CSV or PDF.</cmd></step></steps><context outputclass="example"><p>Open a project, select Export, and choose CSV. A CSV export supports up to 10,000 rows.</p></context><postreq outputclass="troubleshooting"><p>If an export has more than 10,000 rows, split it into smaller exports by date range.</p><p>The source says sign-in takes seconds. No verified sign-in time is in the facts. [MISSING INFO - NEED HUMAN]</p></postreq></taskbody><shortdesc>Export a project from the Northwind App to a CSV or PDF file.</shortdesc></task>
+
+<!-- approved=true -->

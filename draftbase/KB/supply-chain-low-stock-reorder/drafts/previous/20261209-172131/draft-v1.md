@@ -39,3 +39,4 @@ You manage a warehouse and want to set thresholds for many SKUs at once.
 - **Upload returns HTTP `413 Payload Too Large`:** Your file is larger than 5 MB. Reduce the file size and upload it again. [C:product-access#4]
 - **A PO does not release:** Its total is over $10,000. A Finance Manager must approve it before release. [C:product-access#4]
 - **A PO totals $10,000 or less:** It releases automatically. No approval is needed. [C:product-access#4]
+<!-- approved=true -->

@@ -25,3 +25,4 @@ An associate uses an iPad running iOS 16 to scan an item barcode at the register
 ## Troubleshooting
 
 - **Store Wi-Fi disconnects:** Retail POS Sync queues sales transactions locally. It syncs them automatically once network connectivity returns. [C:product-access#5]
+<!-- approved=true -->

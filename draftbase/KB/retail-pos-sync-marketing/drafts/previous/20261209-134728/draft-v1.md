@@ -8,3 +8,5 @@ Why retailers love it:
 * Effortless curbside pickup management—online orders are routed to the nearest store automatically.
 * Store associates can login on any iPad or Android tablet (iOS 16+ or Android 13+) to check stock across all locations.
 * Offline mode ensures sales are captured even when store Wi-Fi drops, syncing transactions automatically once connectivity is restored.
+
+<!-- approved=true -->

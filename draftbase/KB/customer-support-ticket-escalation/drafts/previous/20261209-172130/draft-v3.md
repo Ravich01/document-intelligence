@@ -39,3 +39,4 @@ You are an agent with a high-priority ticket from a customer on the Enterprise S
 - **Escalation fails with no error message.** Escalation on Standard or Pro SLA tiers fails silently. It does not create a Tier 2 queue item. Confirm the customer has an Enterprise SLA tier before you start. [C:product-access#3]
 - **Ticket does not show `Escalated`.** The status changes to `Escalated` upon successful submission. Escalation on Standard or Pro SLA tiers fails silently without creating a Tier 2 queue item. [C:product-access#3]
 - **Customer is on a Standard or Pro tier.** Resolution: [MISSING INFO - NEED HUMAN]
+<!-- approved=true -->

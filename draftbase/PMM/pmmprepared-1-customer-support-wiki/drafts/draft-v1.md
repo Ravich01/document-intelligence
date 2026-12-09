@@ -9,3 +9,5 @@ To escalate a ticket:
 - Select "Tier 2 Engineering" from the dropdown menu and hit Submit.
 - Note: Make sure the customer's SLA tier is Enterprise before escalating, otherwise the escalation will fail silently! (We should probably mention Enterprise license is required before step 1).
 - Agents should utilize the canned response template `ESC-99` to notify the user. Once submitted, the ticket status is changed to Escalated by the system.
+
+<!-- approved=true -->

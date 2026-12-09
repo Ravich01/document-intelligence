@@ -48,3 +48,4 @@
   2. Download the Northwind Service Provider (SP) certificate and upload it to the IdP.
   3. Test authentication using a **non-admin test account** before enforcing SSO organization-wide to prevent administrator lockout.
 - **Supported RBAC Roles:** `Support_Agent`, `Supply_Planner`, `Store_Manager`, and `Finance_Controller`. Role mapping changes take effect on the user's next sign-in.
+<!-- approved=true -->

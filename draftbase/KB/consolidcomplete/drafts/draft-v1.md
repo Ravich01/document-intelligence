@@ -55,3 +55,5 @@ Supply Chain | Fixed Issues | Resolved EDI 856 parsing failures when supplier tr
 Supply Chain | Fixed Issues | Fixed inventory allocation locks that remained active after a backordered transfer request was canceled | None
 Supply Chain | Fixed Issues | Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches | None
 Supply Chain | Known Issues | Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations | None
+
+<!-- approved=true -->

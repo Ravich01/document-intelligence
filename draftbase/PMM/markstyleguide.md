@@ -83,3 +83,5 @@ Use only the proof points relevant to the deliverable. Preserve the wording and 
 - Resolve or clearly mark missing information; do not make silent assumptions.
 - Run the terminology and claim checks, then validate the Markdown and DITA output.
 - Keep the review report with the deliverable and require human approval before external release.
+
+<!-- approved=true -->

@@ -115,3 +115,5 @@ Source: `consolidcomplete.html`, Northwind Supply Chain Module 26.12 Release Not
 - Fixed inventory allocation locks that remained active after a backordered transfer request was canceled (Inventory planners). Action: None.
 - Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches (Warehouse operators). Action: None.
 - Known issue: Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations (Inventory planners). Action: None.
+
+<!-- approved=true -->

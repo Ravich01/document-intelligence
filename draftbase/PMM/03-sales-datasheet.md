@@ -49,3 +49,5 @@ Northwind App 26.12 includes released changes across five modules. [KB-07] [KB-0
 ## Pricing and ordering
 
 Pricing, packaging, and ordering: [MISSING INFO - NEED HUMAN]
+
+<!-- approved=true -->

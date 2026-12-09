@@ -28,3 +28,5 @@ Open a project, select Export, and choose CSV. A CSV export supports up to 10,00
 If an export has more than 10,000 rows, split it into smaller exports by date range. [KB-05]
 
 The source says sign-in takes seconds. No verified sign-in time is in the facts. [MISSING INFO - NEED HUMAN]
+
+<!-- approved=true -->

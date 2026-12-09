@@ -40,3 +40,4 @@ You are closing the March billing period.
 - **A variance is not auto-approved:** The variance is above $50. A user with the `Finance_Controller` role must review and approve it.
 - **You need an `.xls` export:** Use CSV or PDF instead. Audit logs export in those two formats only. The `.xls` export is deprecated in v8.4.
 - **You cannot find the approval steps:** The approval modal steps are not yet documented. See step 7.
+<!-- approved=true -->

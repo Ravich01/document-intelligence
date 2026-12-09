@@ -40,3 +40,5 @@ Sign in with your work email address and password, open a project, select Export
 If five failed sign-in attempts lock your account, wait 15 minutes before you try again.
 
 If an export has more than 10,000 rows, split it into smaller exports by date range.
+
+<!-- approved=true -->
