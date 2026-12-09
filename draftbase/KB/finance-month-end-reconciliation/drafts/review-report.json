@@ -1,0 +1,431 @@
+{
+  "status": "NEEDS_HUMAN_EDIT",
+  "source": "D:\\doc-intelligence-capstone\\doc-intelligence-capstone\\samples\\wiki\\finance-month-end-reconciliation.md",
+  "query": "month-end invoice reconciliation Finance Accounts Payable variance 2% $50 Finance_Controller audit log CSV PDF",
+  "retrieved_chunks": [
+    "product-access#6",
+    "product-facts#10",
+    "product-access#7"
+  ],
+  "rounds": [
+    {
+      "draft": "draft-v1.md",
+      "validator": {
+        "draft": "draft-v1.md",
+        "score": 91,
+        "readiness": "Needs Minor Fix",
+        "traceability": "8/8 steps cited",
+        "checks": [
+          {
+            "check": "title_present",
+            "pass": true
+          },
+          {
+            "check": "required_sections",
+            "pass": true,
+            "missing": []
+          },
+          {
+            "check": "steps_numbered",
+            "pass": true,
+            "bullet_lines": 0
+          },
+          {
+            "check": "no_banned_terms",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_old_terms",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_placeholders",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_open_gaps",
+            "pass": false,
+            "gap_markers": 3
+          },
+          {
+            "check": "version_or_date_present",
+            "pass": true
+          },
+          {
+            "check": "images_have_alt_text",
+            "pass": true
+          },
+          {
+            "check": "every_step_cited",
+            "pass": true,
+            "uncited_steps": []
+          },
+          {
+            "check": "citations_resolve",
+            "pass": true,
+            "unresolved": []
+          }
+        ]
+      },
+      "reviewer": {
+        "issues": [
+          {
+            "check": "Support",
+            "step": "Steps 1\u20136 and 8",
+            "fix": "All seven cited steps point to the same chunk, [C:product-access#6]. Check each claim against that chunk's text: the navigation path, the Unmatched filter, billing period selection, the Run 3-Way Match button, the 2%/$50 auto-approve rule, the Finance_Controller review, and the CSV/PDF export. Cite the specific chunk that states each claim. If the chunk does not state a claim, delete it or replace it with [MISSING INFO - NEED HUMAN]."
+          },
+          {
+            "check": "Support",
+            "step": "Step 7",
+            "fix": "The step has no citation, yet the validator reports 8/8 steps cited. Leave the [MISSING INFO - NEED HUMAN] marker as is, and do not add a citation to it. Note that the validator's traceability count is unreliable for this step."
+          },
+          {
+            "check": "Support",
+            "step": "Step 5 vs Step 6, Prerequisites, Troubleshooting",
+            "fix": "Step 5 says variances are auto-approved up to the lower of 2% or $50. Step 6, the Prerequisites bullet, and the first Troubleshooting entry say that review is needed only for variances above $50. These conflict. A $30 variance on a $1,000 invoice is not auto-approved, because 2% is $20, but it is not above $50 either. Rewrite the Controller-review step, the Prerequisites bullet, and the Troubleshooting cause to use the exact wording of the cited chunk. If the chunk does not say who reviews variances between the auto-approve limit and $50, mark that as [MISSING INFO - NEED HUMAN]."
+          },
+          {
+            "check": "Support",
+            "step": "Prerequisites",
+            "fix": "Add a citation to the Finance module access bullet and the Finance_Controller role bullet, or remove any detail the chunk does not support. The bullet about approved POs, GRNs and vendor invoices also needs support from a chunk. The 'above $50' wording must match the corrected rule from step 5."
+          },
+          {
+            "check": "Support",
+            "step": "Troubleshooting: .xls export",
+            "fix": "Add a citation for 'Audit logs export in those two formats only' and for 'The .xls export is deprecated in v8.4'. If no chunk supports the v8.4 version number, remove that clause."
+          },
+          {
+            "check": "Support",
+            "step": "Example, step 6",
+            "fix": "Remove 'for tax compliance'. It is a stated purpose that no cited chunk supports. Keep the PDF export without a reason."
+          },
+          {
+            "check": "Support",
+            "step": "Example, steps 4\u20135",
+            "fix": "The $1,000, $15 and $60 figures are illustrative, not drawn from a chunk. Label the Example as illustrative. Make the $60 case state why it is not auto-approved, using the corrected rule from step 5."
+          },
+          {
+            "check": "Completeness",
+            "step": "Step 8",
+            "fix": "The step tells the user to export the audit log but not where to do it in the UI. Add the location only if the cited chunk gives it. Otherwise add a [MISSING INFO - NEED HUMAN] marker for the export location."
+          },
+          {
+            "check": "Completeness",
+            "step": "Prerequisites",
+            "fix": "The draft does not say which role or permission the reader needs to run the 3-way match and export the log. Add it only if a chunk supports it. Otherwise add a [MISSING INFO - NEED HUMAN] marker."
+          },
+          {
+            "check": "Order",
+            "step": "Steps 2\u20134",
+            "fix": "Confirm against the chunk whether the billing period is selected before or after the status filter, and reorder if the source gives a different sequence. If the chunk does not specify the order, leave it unchanged."
+          }
+        ],
+        "notes": "The validator score of 91 and the 'Needs Minor Fix' label are inconsistent with the checklist bands. The no_open_gaps check fails with 3 gap markers: Version, Last updated, and step 7. So the draft cannot be Ready until a human resolves them. Likewise, version_or_date_present passes only because the fields exist, although both values are placeholders. I could not verify the chunk text, because only the citation tags were visible. The single-chunk citation pattern looks like a copy-paste risk, so every claim should be checked against its source. Tone is otherwise acceptable: the draft uses second person, imperative steps and short paragraphs."
+      }
+    },
+    {
+      "draft": "draft-v2.md",
+      "validator": {
+        "draft": "draft-v2.md",
+        "score": 73,
+        "readiness": "Needs Minor Fix",
+        "traceability": "6/7 steps cited",
+        "checks": [
+          {
+            "check": "title_present",
+            "pass": true
+          },
+          {
+            "check": "required_sections",
+            "pass": false,
+            "missing": [
+              "Example",
+              "Troubleshooting"
+            ]
+          },
+          {
+            "check": "steps_numbered",
+            "pass": true,
+            "bullet_lines": 0
+          },
+          {
+            "check": "no_banned_terms",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_old_terms",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_placeholders",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_open_gaps",
+            "pass": false,
+            "gap_markers": 4
+          },
+          {
+            "check": "version_or_date_present",
+            "pass": true
+          },
+          {
+            "check": "images_have_alt_text",
+            "pass": true
+          },
+          {
+            "check": "every_step_cited",
+            "pass": false,
+            "uncited_steps": [
+              "7. [MISSING IN"
+            ]
+          },
+          {
+            "check": "citations_resolve",
+            "pass": true,
+            "unresolved": []
+          }
+        ]
+      },
+      "reviewer": {
+        "issues": [
+          {
+            "check": "Completeness / Gate 3 / every_step_cited",
+            "step": "7",
+            "fix": "The draft cuts off at '7. [MISSING IN', which is a malformed, uncited step. Replace it with a complete step. The Overview promises an audit log export, so step 7 should be the export step. If the chunk gives the export instructions, write them with a [KB-XX]/[C:...] citation. If not, write the full tag '[MISSING INFO - NEED HUMAN]' naming the missing item (for example, the UI path and control for exporting the audit log). Then add any later steps the retrieved chunks support, such as closing the period."
+          },
+          {
+            "check": "Support",
+            "step": "Prerequisites, 1-6",
+            "fix": "Every claim cites the same chunk, [C:product-access#6]. Check each claim against that chunk's text: the menu path, the Unmatched filter, billing period selection, the PO/GRN/invoice requirement, the 2% / $50 auto-approval rule, the $50 approval threshold, and the `Finance_Controller` role. Remove or mark [MISSING INFO - NEED HUMAN] any claim the chunk does not state. Where another retrieved chunk supports a claim, cite that chunk instead."
+          },
+          {
+            "check": "Support / Completeness",
+            "step": "5-6",
+            "fix": "Step 5 auto-approves variances up to 2% or $50, whichever is lower. Step 6 sends only variances over $50 to the `Finance_Controller`. A variance that exceeds 2% but is under $50 is covered by neither step. Reword steps 5 and 6 so the thresholds match the chunk's exact wording and every variance has a defined outcome. If the chunk does not say what happens to those variances, add a [MISSING INFO - NEED HUMAN] tag. Do not infer the rule."
+          },
+          {
+            "check": "required_sections",
+            "step": "Document structure",
+            "fix": "Add 'Example' and 'Troubleshooting' sections. Fill them only with content from the retrieved chunks, each item cited. If the chunks hold no example or error guidance, add each heading with a single [MISSING INFO - NEED HUMAN] line saying what is needed."
+          },
+          {
+            "check": "Gate 6 / no_open_gaps",
+            "step": "Header, Prerequisites, 4, 7",
+            "fix": "Four gap markers remain: Version, Last updated, the role needed to run the match and export, and the UI label for starting the match. Keep each one as a correctly formed '[MISSING INFO - NEED HUMAN]' tag until a source supplies the fact. Do not guess a value. If a retrieved chunk answers any of them, replace the tag with the cited fact."
+          },
+          {
+            "check": "Order / Tone",
+            "step": "4",
+            "fix": "Move the inline [MISSING INFO - NEED HUMAN] tag out of the end of step 4's sentence. Put it on its own line directly under the step so the imperative instruction reads cleanly. Keep the step wording as 'Run the 3-way match\u2026' and do not invent a button name."
+          }
+        ],
+        "notes": "Validator report and the draft's own gaps agree: the main blockers are the truncated step 7, the missing Example and Troubleshooting sections, and four open gap markers. The validator's no_placeholders check passes while no_open_gaps fails, and version_or_date_present passes even though both header fields are placeholders. Treat the header fields as still unresolved for Gate 6. The validator names draft-v2.md, while the checklist references draft-v1.md. The citation resolves, but I could not confirm that chunk #6 supports each specific claim, so the Support issue is a verification instruction. Terminology, numbering and title are fine. The Overview and prerequisites follow the style guide's second-person, imperative tone."
+      }
+    },
+    {
+      "draft": "draft-v3.md",
+      "validator": {
+        "draft": "draft-v3.md",
+        "score": 82,
+        "readiness": "Needs Minor Fix",
+        "traceability": "7/7 steps cited",
+        "checks": [
+          {
+            "check": "title_present",
+            "pass": true
+          },
+          {
+            "check": "required_sections",
+            "pass": true,
+            "missing": []
+          },
+          {
+            "check": "steps_numbered",
+            "pass": true,
+            "bullet_lines": 0
+          },
+          {
+            "check": "no_banned_terms",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_old_terms",
+            "pass": false,
+            "found": [
+              "log in"
+            ]
+          },
+          {
+            "check": "no_placeholders",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_open_gaps",
+            "pass": false,
+            "gap_markers": 7
+          },
+          {
+            "check": "version_or_date_present",
+            "pass": true
+          },
+          {
+            "check": "images_have_alt_text",
+            "pass": true
+          },
+          {
+            "check": "every_step_cited",
+            "pass": true,
+            "uncited_steps": []
+          },
+          {
+            "check": "citations_resolve",
+            "pass": true,
+            "unresolved": []
+          }
+        ]
+      },
+      "reviewer": {
+        "issues": [
+          {
+            "check": "Support / over-citation",
+            "step": "Steps 1, 2, 3, 4, 7 (all cite [C:product-access#6])",
+            "fix": "Check each step against the text of chunk product-access#6. Keep the citation only where that chunk states the specific action, menu path, or filter value. Where the chunk does not mention the Unmatched status filter (Step 2), billing period selection (Step 3), or the navigation path (Step 1), remove the unsupported detail or add a [MISSING INFO - NEED HUMAN] marker for it. Do not cite one chunk for claims it does not make."
+          },
+          {
+            "check": "Support / consistency",
+            "step": "Step 5 vs Step 6, Prerequisites, and Troubleshooting",
+            "fix": "Step 5 gives the auto-approval limit as 2% or $50, whichever is lower. Step 6, the Prerequisites, and the Troubleshooting bullet treat $50 alone as the threshold for Finance_Controller review. Reword these three places to match the exact wording of the cited chunk. Do not imply that every variance not auto-approved needs a Finance_Controller unless the chunk says so. Keep the existing gap marker for the case that falls between the two limits."
+          },
+          {
+            "check": "Order",
+            "step": "Steps 2 and 3",
+            "fix": "Step 2 filters the queue before Step 3 selects the billing period. The Prerequisites describe the invoice as belonging to the period you select. If product-access#6 gives the order period first, then status, reorder the steps to match. If the chunk gives no order, leave them as they are and keep the cited wording."
+          },
+          {
+            "check": "Support",
+            "step": "Overview",
+            "fix": "The Overview has no citation. Its claims are reconciling against approved POs, running a 3-way match, and exporting the audit log, plus the context of closing the monthly ledger. Cite the chunk that supports each claim, or remove 'before you close the monthly ledger' if no chunk supports it."
+          },
+          {
+            "check": "Tone / redundancy",
+            "step": "Troubleshooting bullets 1 and 2",
+            "fix": "Bullet 1 only repeats Step 7, and bullet 2 repeats Step 6. They do not describe a problem and a resolution. Remove them, or rewrite each as a symptom followed by an action using only the facts already cited. For the role mapping bullet, merge the two sentences into one, for example 'If a role mapping change does not apply, sign in again; changes take effect at the next sign-in.'"
+          },
+          {
+            "check": "Support / scope",
+            "step": "Troubleshooting bullet 4 (product-facts#10)",
+            "fix": "Confirm that product-facts#10 concerns the same audit trail export used in Step 7. If it does, tie it to Step 7 by naming the export and keep the 200-line-item and timestamp details exactly as in the chunk. If it covers a different export, remove the bullet."
+          },
+          {
+            "check": "Completeness / Gate 6",
+            "step": "Version, Last updated, Prerequisites role, Steps 4, 5, 7, Example",
+            "fix": "Seven [MISSING INFO - NEED HUMAN] markers remain. Leave them in place until an SME supplies the values. Do not fill in a version, date, UI label, export path, role name, or example values. The validator's no_open_gaps failure will clear only after a human resolves them."
+          },
+          {
+            "check": "Terminology / validator mismatch",
+            "step": "Whole draft",
+            "fix": "The validator flags the deprecated term 'log in', but this draft contains only 'sign in'. The report names draft-v3.md. Re-run validate_draft on the current draft file. If 'log in' is not found, ignore this finding. If it is found, replace it with the approved term from samples/terms.csv."
+          },
+          {
+            "check": "Validator / placeholders",
+            "step": "Version and Last updated lines",
+            "fix": "The validator reports version_or_date_present as passing, but both fields contain only a placeholder. Treat that check as not truly satisfied. Keep the markers and flag them to the human reviewer."
+          }
+        ],
+        "notes": "Structure matches the required sections, steps are numbered, and the validator shows all citations resolving. Resolving a citation ID does not show the chunk supports the claim, so the main risk is that product-access#6 is cited for every step. The validator reports a score of 82 (Needs Minor Fix), but unresolved markers mean the draft cannot reach Ready until a human fills them. I could not see chunk text here, so the support findings are checks to run, not confirmed errors."
+      }
+    }
+  ],
+  "final_markdown": {
+    "draft": "draft-final-branded.md",
+    "score": 91,
+    "readiness": "Needs Minor Fix",
+    "traceability": "7/7 steps cited",
+    "checks": [
+      {
+        "check": "title_present",
+        "pass": true
+      },
+      {
+        "check": "required_sections",
+        "pass": true,
+        "missing": []
+      },
+      {
+        "check": "steps_numbered",
+        "pass": true,
+        "bullet_lines": 0
+      },
+      {
+        "check": "no_banned_terms",
+        "pass": true,
+        "found": []
+      },
+      {
+        "check": "no_old_terms",
+        "pass": true,
+        "found": []
+      },
+      {
+        "check": "no_placeholders",
+        "pass": true,
+        "found": []
+      },
+      {
+        "check": "no_open_gaps",
+        "pass": false,
+        "gap_markers": 7
+      },
+      {
+        "check": "version_or_date_present",
+        "pass": true
+      },
+      {
+        "check": "images_have_alt_text",
+        "pass": true
+      },
+      {
+        "check": "every_step_cited",
+        "pass": true,
+        "uncited_steps": []
+      },
+      {
+        "check": "citations_resolve",
+        "pass": true,
+        "unresolved": []
+      }
+    ]
+  },
+  "dita": {
+    "score": 100,
+    "pass": true,
+    "checks": [
+      {
+        "check": "dita_well_formed",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "root_is_topic",
+        "pass": true
+      },
+      {
+        "check": "has_title",
+        "pass": true
+      },
+      {
+        "check": "no_markdown_leftovers",
+        "pass": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "sample": "supply-chain-low-stock-reorder",
+  "source": "samples/engineering-transcripts/supply-chain-low-stock-reorder.txt",
+  "facts_source": "samples/knowledge-base/product-access.md",
+  "retrieved_chunks": [
+    "KB-01",
+    "KB-03",
+    "KB-04",
+    "KB-05"
+  ],
+  "status": "PENDING_HUMAN_APPROVAL",
+  "named_gaps": [],
+  "before": {
+    "score": 25,
+    "readiness": "Needs Major Rewrite"
+  },
+  "after": {
+    "score": 100,
+    "readiness": "Ready",
+    "terminology_violations": 0,
+    "claims_traceable": true,
+    "dita_well_formed": true
+  },
+  "score_jump": 75
+}

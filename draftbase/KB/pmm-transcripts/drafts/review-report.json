@@ -8,14 +8,14 @@
     "KB-05",
     "KB-07",
     "KB-08",
-    "KB-10"
+    "KB-09"
   ],
   "status": "NEEDS_HUMAN_EDIT",
   "named_gaps": [
     "The source says sign-in takes seconds. No verified sign-in time is in the facts. [MISSING INFO - NEED HUMAN]"
   ],
   "before": {
-    "score": 40,
+    "score": 35,
     "readiness": "Needs Major Rewrite"
   },
   "after": {
@@ -25,5 +25,5 @@
     "claims_traceable": true,
     "dita_well_formed": true
   },
-  "score_jump": 45
+  "score_jump": 50
 }

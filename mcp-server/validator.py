@@ -17,7 +17,8 @@ from mcp.server.fastmcp import FastMCP  # noqa: E402
 from validate_core import (  # noqa: E402
     KB_PATH,
     REPO,
-    TERMS_PATH,
+    KB_DIR,
+    TERM_SOURCES,
     load_term_rows,
     split_kb_chunks,
 )
@@ -71,9 +72,9 @@ def _word_pattern(term: str) -> str:
 
 def _run_terminology_scan(text: str) -> list[dict]:
     """Flag retired terms (kind=term) and banned words (kind=banned) per line."""
-    if not TERMS_PATH.exists():
-        return [{"error": f"Terms file not found at {TERMS_PATH}"}]
-    rules = load_term_rows(TERMS_PATH)
+    if not any(p.exists() for p in TERM_SOURCES):
+        return [{"error": f"No terms file found in {KB_DIR}"}]
+    rules = load_term_rows()
 
     violations = []
     for line_num, line in enumerate(text.splitlines(), start=1):

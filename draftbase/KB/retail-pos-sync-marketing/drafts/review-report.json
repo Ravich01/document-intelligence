@@ -1,0 +1,424 @@
+{
+  "status": "NEEDS_HUMAN_EDIT",
+  "source": "D:\\doc-intelligence-capstone\\doc-intelligence-capstone\\samples\\pmm-scripts\\retail-pos-sync-marketing.txt",
+  "query": "Retail POS Sync barcode scan inventory 2 seconds iOS 16 Android 13 curbside offline sync",
+  "retrieved_chunks": [
+    "product-access#5",
+    "product-access#2",
+    "product-access#4"
+  ],
+  "rounds": [
+    {
+      "draft": "draft-v1.md",
+      "validator": {
+        "draft": "draft-v1.md",
+        "score": 91,
+        "readiness": "Needs Minor Fix",
+        "traceability": "5/5 steps cited",
+        "checks": [
+          {
+            "check": "title_present",
+            "pass": true
+          },
+          {
+            "check": "required_sections",
+            "pass": true,
+            "missing": []
+          },
+          {
+            "check": "steps_numbered",
+            "pass": true,
+            "bullet_lines": 0
+          },
+          {
+            "check": "no_banned_terms",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_old_terms",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_placeholders",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_open_gaps",
+            "pass": false,
+            "gap_markers": 4
+          },
+          {
+            "check": "version_or_date_present",
+            "pass": true
+          },
+          {
+            "check": "images_have_alt_text",
+            "pass": true
+          },
+          {
+            "check": "every_step_cited",
+            "pass": true,
+            "uncited_steps": []
+          },
+          {
+            "check": "citations_resolve",
+            "pass": true,
+            "unresolved": []
+          }
+        ]
+      },
+      "reviewer": {
+        "issues": [
+          {
+            "check": "Order / Support",
+            "step": "Step 1",
+            "fix": "Delete Step 1. It repeats the first Prerequisites bullet and is a requirement, not an action. Renumber the remaining steps so the procedure begins with signing in."
+          },
+          {
+            "check": "Completeness",
+            "step": "Step 2",
+            "fix": "Leave the [MISSING INFO - NEED HUMAN] tag in place and do not invent sign-in details. The sign-in action is unsupported, so the gap must be resolved by a human or a new retrieved chunk before the draft can be Ready."
+          },
+          {
+            "check": "Support / Order",
+            "step": "Step 3",
+            "fix": "Leave the tag. Do not add content for 'Check stock across all store locations'; no chunk supports it. Once a source is found, decide whether it belongs before scanning or is a separate task. If none is found, remove the step."
+          },
+          {
+            "check": "Support",
+            "step": "Step 4, Step 5, Prerequisites, Troubleshooting",
+            "fix": "Every claim cites the same chunk [C:product-access#5]: device versions, offline mode, barcode scanning, the 2-second update, local queuing and curbside routing. Re-check each claim against that chunk's text. Keep only claims the chunk states, and re-cite any that belong to a different chunk. If the 2-second figure or 'short outages' is not in the chunk, remove it or flag it as MISSING INFO."
+          },
+          {
+            "check": "Support / Scope",
+            "step": "Troubleshooting: Curbside order routing",
+            "fix": "Remove this bullet, or move it to a separate section. It is not a failure case for the POS Sync procedure, and no step involves curbside orders. If it stays, confirm the chunk says 'nearest store with available stock' verbatim."
+          },
+          {
+            "check": "Support / Scope",
+            "step": "Troubleshooting: Export formats",
+            "fix": "Remove this bullet. No step involves exporting, so the .xls/.csv/.pdf guidance is irrelevant to this task. If it stays, confirm that [C:product-access#2] states the removal in v8.4 and the .csv/.pdf alternatives."
+          },
+          {
+            "check": "Traceability",
+            "step": "Example",
+            "fix": "Add a citation to the Example for the iOS 16 and 2-second figures, for instance [C:product-access#5], or remove the numbers. The example must match the corrected Step 5 wording."
+          },
+          {
+            "check": "Completeness",
+            "step": "Prerequisites bullet 2 and header 'Last updated'",
+            "fix": "Leave both [MISSING INFO - NEED HUMAN] tags until a human supplies the module access requirement and the date. Do not guess. The Prerequisites bullet 3 cross-reference 'see Troubleshooting' should state only what the chunk supports about offline mode, with no duration unless the chunk gives one."
+          },
+          {
+            "check": "Tone",
+            "step": "Step 5",
+            "fix": "Reword Step 5 to an imperative verification action, such as confirming the storefront count updated. Keep only the timing the cited chunk supports. Avoid 'Wait up to' unless the chunk supports it."
+          }
+        ],
+        "notes": "The validator score (91) and 'Needs Minor Fix' label are unreliable. no_open_gaps failed with 4 markers, and 4 unresolved [MISSING INFO - NEED HUMAN] tags remain, so under the pre-review checklist (Gate 6) the draft cannot be Ready. 'every_step_cited' and '5/5 steps cited' are false positives because Steps 2 and 3 carry only a gap tag, not a citation. The no_placeholders check also misses the gap tags. Because Steps 2 and 3 have no source, the core procedure is incomplete and needs human or SME input. I could not verify the chunk text against the claims, so the support findings are flagged for re-verification, not confirmed errors."
+      }
+    },
+    {
+      "draft": "draft-v2.md",
+      "validator": {
+        "draft": "draft-v2.md",
+        "score": 91,
+        "readiness": "Needs Minor Fix",
+        "traceability": "4/4 steps cited",
+        "checks": [
+          {
+            "check": "title_present",
+            "pass": true
+          },
+          {
+            "check": "required_sections",
+            "pass": true,
+            "missing": []
+          },
+          {
+            "check": "steps_numbered",
+            "pass": true,
+            "bullet_lines": 0
+          },
+          {
+            "check": "no_banned_terms",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_old_terms",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_placeholders",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_open_gaps",
+            "pass": false,
+            "gap_markers": 4
+          },
+          {
+            "check": "version_or_date_present",
+            "pass": true
+          },
+          {
+            "check": "images_have_alt_text",
+            "pass": true
+          },
+          {
+            "check": "every_step_cited",
+            "pass": true,
+            "uncited_steps": []
+          },
+          {
+            "check": "citations_resolve",
+            "pass": true,
+            "unresolved": []
+          }
+        ]
+      },
+      "reviewer": {
+        "issues": [
+          {
+            "check": "Support / Gate 6 (unresolved tags)",
+            "step": "Step 1: Sign in to the Northwind App on the tablet. [MISSING INFO - NEED HUMAN]",
+            "fix": "Leave the tag in place unless a retrieved chunk describes sign-in. Do not invent credentials, screens, or roles. If a chunk covers sign-in, replace the tag with that wording and its citation."
+          },
+          {
+            "check": "Support / Completeness",
+            "step": "Step 2: Check stock across all store locations. [MISSING INFO - NEED HUMAN]",
+            "fix": "No cited chunk supports this action, and the Overview does not mention it. Either remove the step and renumber, or keep it only if a chunk supports it, with a citation. Do not describe where or how to check stock without a source."
+          },
+          {
+            "check": "Gate 6 (unresolved tags)",
+            "step": "Header: Last updated: [MISSING INFO - NEED HUMAN]",
+            "fix": "Replace with a date only if the source chunks or product-facts.md provide one. Otherwise remove the 'Last updated' line and keep only the verified 'Version: 8.4'."
+          },
+          {
+            "check": "Gate 6 (unresolved tags)",
+            "step": "Prerequisites: A Northwind App account with access to the Retail POS Sync module. [MISSING INFO - NEED HUMAN]",
+            "fix": "Keep the tag unless a chunk names the required license or role. Do not guess a license tier or role ID. Remove the tag only after adding a cited fact."
+          },
+          {
+            "check": "Support",
+            "step": "Prerequisites and Steps 3-4 (every cite is [C:product-access#5])",
+            "fix": "Re-check each claim against the text of chunk product-access#5: iOS 16 and Android 13 minimums, the barcode scan, the 2-second update, and local queuing of transactions. If any claim is absent from that chunk, cite the correct chunk or remove the claim. Cite a different chunk where one exists."
+          },
+          {
+            "check": "Support",
+            "step": "Prerequisites, Wi-Fi bullet: 'If the connection drops, offline mode applies (see Troubleshooting).'",
+            "fix": "'Offline mode' is not described in Troubleshooting, which says only that sales transactions are queued locally and synced automatically. Reword to match the chunk, for example 'If the connection drops, sales transactions are queued locally (see Troubleshooting)', or drop the 'offline mode' label unless the chunk uses it. Also confirm the chunk actually requires store Wi-Fi."
+          },
+          {
+            "check": "Support / Gate 4 (traceability)",
+            "step": "Overview and Version line",
+            "fix": "The Overview claims (connects registers to the online storefront, keeps inventory counts current) and 'Version: 8.4' have no citation. Add a citation for each, or confirm Version 8.4 against product-facts.md. Remove any claim that no chunk supports."
+          },
+          {
+            "check": "Completeness",
+            "step": "Steps (between Step 1 and Step 3)",
+            "fix": "No step tells the user how to open the Retail POS Sync module or start scanning, and the Prerequisites require access to that module. Add a step with a [MISSING INFO - NEED HUMAN] tag unless a chunk describes it. Do not invent UI labels."
+          },
+          {
+            "check": "Tone / Terminology",
+            "step": "Troubleshooting: 'The POS app queues sales transactions locally.'",
+            "fix": "The draft uses 'Northwind Retail POS Sync', 'Northwind App', and 'POS app' for the product. Use the product name from product-facts.md and samples/terms.csv consistently, and make sure the Prerequisites and Troubleshooting refer to the same product."
+          },
+          {
+            "check": "Tone / Redundancy",
+            "step": "Example and Troubleshooting 'Tablet is not supported'",
+            "fix": "The Example repeats Steps 3-4, and the second Troubleshooting item repeats the first Prerequisite. Either condense them or make them add something new, such as the symptom the user sees. Add that only if a chunk supports it. Keep every number and version identical to the cited chunk."
+          }
+        ],
+        "notes": "The validator score of 91 is not reliable for readiness. no_open_gaps failed with 4 gap markers (Last updated, the account prerequisite, Steps 1 and 2). Under Gate 6 these are unresolved, so the draft cannot be Ready, and it should not be classed as above Needs Minor Fix. The 'every_step_cited: 4/4' result is misleading because Steps 1 and 2 carry gap tags, not citations. I could not see the chunk text, so claim support, especially for the single chunk cited throughout, needs confirmation. The citation format [C:product-access#5] resolves per the validator, though the checklist describes [KB-XX]. Structure, numbering, and prose length are fine, and no banned or deprecated terms were found."
+      }
+    },
+    {
+      "draft": "draft-v3.md",
+      "validator": {
+        "draft": "draft-v3.md",
+        "score": 91,
+        "readiness": "Needs Minor Fix",
+        "traceability": "4/4 steps cited",
+        "checks": [
+          {
+            "check": "title_present",
+            "pass": true
+          },
+          {
+            "check": "required_sections",
+            "pass": true,
+            "missing": []
+          },
+          {
+            "check": "steps_numbered",
+            "pass": true,
+            "bullet_lines": 0
+          },
+          {
+            "check": "no_banned_terms",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_old_terms",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_placeholders",
+            "pass": true,
+            "found": []
+          },
+          {
+            "check": "no_open_gaps",
+            "pass": false,
+            "gap_markers": 3
+          },
+          {
+            "check": "version_or_date_present",
+            "pass": true
+          },
+          {
+            "check": "images_have_alt_text",
+            "pass": true
+          },
+          {
+            "check": "every_step_cited",
+            "pass": true,
+            "uncited_steps": []
+          },
+          {
+            "check": "citations_resolve",
+            "pass": true,
+            "unresolved": []
+          }
+        ]
+      },
+      "reviewer": {
+        "issues": [
+          {
+            "check": "Completeness / unresolved gap",
+            "step": "Step 2",
+            "fix": "Keep only the [MISSING INFO - NEED HUMAN] tag and remove the parenthetical explanation from the step text. Put the explanation in a reviewer note or comment, because a user-facing step should not carry drafter commentary. Do not invent navigation. Re-query retrieval for how to open the Retail POS Sync module and start scanning, and fill the step only if a chunk supplies it."
+          },
+          {
+            "check": "Completeness / unresolved gap",
+            "step": "Step 1",
+            "fix": "Make the gap specific. If the missing item is the sign-in method, say so in the tag, for example '[MISSING INFO - NEED HUMAN: sign-in method/credentials for the tablet app]'. If nothing is actually missing beyond generic sign-in, remove the tag and add a citation only if a chunk supports the step. Otherwise leave the step marked as uncited."
+          },
+          {
+            "check": "Completeness / unresolved gap",
+            "step": "Prerequisites bullet 2",
+            "fix": "Name the missing fact in the tag: the license, role or role ID, or module-entitlement name required for Retail POS Sync. Re-query retrieval for it. Do not guess a role name or ID. If no chunk supports it, leave the tag in place."
+          },
+          {
+            "check": "Support",
+            "step": "Steps 3 and 4, Example, Troubleshooting, Prerequisites bullet 1",
+            "fix": "The device requirements (iOS 16, Android 13), the barcode scan behavior, the 2-second update time and the offline queuing are all cited to the same chunk, product-access#5. Check that each claim appears in that chunk. Re-cite any claim that comes from a different chunk. Remove any claim that no chunk supports, or replace it with a [MISSING INFO - NEED HUMAN] tag. In particular, check the offline-queuing statement in Troubleshooting and the '2 seconds' figure."
+          },
+          {
+            "check": "Traceability",
+            "step": "Version: 8.4 and Overview",
+            "fix": "Confirm that version 8.4 matches product-facts.md or a cited chunk. If it does not, correct it to the sourced value or remove it. The Overview's description of the sync behavior has no citation. Add the supporting [C:...] citation, or reduce the Overview to what the cited chunks state."
+          },
+          {
+            "check": "Order",
+            "step": "Steps 2\u20134",
+            "fix": "Step 3 (scan) depends on the module being open (step 2), and step 2 is still a gap. Once step 2 is resolved, keep the order sign in, open the module, scan, confirm. If it stays unresolved, do not reorder or fill it in. Leave the draft marked as not ready."
+          }
+        ],
+        "notes": "The validator report does not match the draft. It names draft-v3.md for a draft whose task file is draft-v1.md, and it says '4/4 steps cited' and every_step_cited passes. Steps 1 and 2 carry no citation. Only steps 3 and 4 do, so check whether the validator counts the gap tags as citations. The validator also scores the draft 91 while labelling it 'Needs Minor Fix', which does not fit the checklist bands. 91 would fall in the Ready range, and no_open_gaps fails with 3 markers (Prerequisites bullet 2, Step 1, Step 2). Under the checklist, Gate 6 fails, so the draft cannot be Ready. Because of the missing core procedure (steps 1\u20132) and the unresolved prerequisite, it is closer to Needs Major Rewrite and needs SME input. I could not see the chunk text, so I could not confirm that product-access#5 supports each claim. The Support finding is a verification instruction, not a confirmed defect. Tone, headings, the numbered-step format and the short prose blocks look fine."
+      }
+    }
+  ],
+  "final_markdown": {
+    "draft": "draft-final-branded.md",
+    "score": 91,
+    "readiness": "Needs Minor Fix",
+    "traceability": "4/4 steps cited",
+    "checks": [
+      {
+        "check": "title_present",
+        "pass": true
+      },
+      {
+        "check": "required_sections",
+        "pass": true,
+        "missing": []
+      },
+      {
+        "check": "steps_numbered",
+        "pass": true,
+        "bullet_lines": 0
+      },
+      {
+        "check": "no_banned_terms",
+        "pass": true,
+        "found": []
+      },
+      {
+        "check": "no_old_terms",
+        "pass": true,
+        "found": []
+      },
+      {
+        "check": "no_placeholders",
+        "pass": true,
+        "found": []
+      },
+      {
+        "check": "no_open_gaps",
+        "pass": false,
+        "gap_markers": 3
+      },
+      {
+        "check": "version_or_date_present",
+        "pass": true
+      },
+      {
+        "check": "images_have_alt_text",
+        "pass": true
+      },
+      {
+        "check": "every_step_cited",
+        "pass": true,
+        "uncited_steps": []
+      },
+      {
+        "check": "citations_resolve",
+        "pass": true,
+        "unresolved": []
+      }
+    ]
+  },
+  "dita": {
+    "score": 100,
+    "pass": true,
+    "checks": [
+      {
+        "check": "dita_well_formed",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "root_is_topic",
+        "pass": true
+      },
+      {
+        "check": "has_title",
+        "pass": true
+      },
+      {
+        "check": "no_markdown_leftovers",
+        "pass": true
+      }
+    ]
+  }
+}

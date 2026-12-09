@@ -7,7 +7,7 @@ import shutil
 import sys
 import time
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -24,6 +24,7 @@ from validator import (  # noqa: E402
 from validate_core import check_terminology_text, load_terms  # noqa: E402
 from pmm_transform import PMM_TYPES, to_pmm  # noqa: E402
 from transforms import dedupe_sentences, rebrand  # noqa: E402
+from outputs import archive_previous, snapshot  # noqa: E402
 
 UPDATED = "2026-12-09"
 
@@ -68,7 +69,7 @@ SAMPLES = (
                 "Standard and Pro tiers do not create a Tier 2 queue item when escalation is attempted. [KB-02]",
             )),
         ),
-        facts_path="samples/product-access.md",
+        facts_path="samples/knowledge-base/product-access.md",
     ),
     DemoSample(
         name="sample-2-supply-chain-transcript",
@@ -96,7 +97,7 @@ SAMPLES = (
                 "A bulk upload larger than 5 MB returns 413 Payload Too Large. [KB-03]",
             )),
         ),
-        facts_path="samples/product-access.md",
+        facts_path="samples/knowledge-base/product-access.md",
     ),
     DemoSample(
         name="sample-3-retail-marketing",
@@ -124,7 +125,7 @@ SAMPLES = (
                 "When store Wi-Fi disconnects, the POS app queues sales locally and syncs them after connectivity returns. [KB-04]",
             )),
         ),
-        facts_path="samples/product-access.md",
+        facts_path="samples/knowledge-base/product-access.md",
     ),
     DemoSample(
         name="sample-4-finance-wiki",
@@ -153,7 +154,7 @@ SAMPLES = (
                 "A variance above $50 requires manual review and approval by a user with the Finance_Controller role. [KB-05]",
             )),
         ),
-        facts_path="samples/product-access.md",
+        facts_path="samples/knowledge-base/product-access.md",
     ),
     DemoSample(
         name="sample-5-admin-transcript",
@@ -182,11 +183,11 @@ SAMPLES = (
                 "Role mapping changes take effect on the user's next sign-in. [KB-06]",
             )),
         ),
-        facts_path="samples/product-access.md",
+        facts_path="samples/knowledge-base/product-access.md",
     ),
     DemoSample(
         name="general-kb-inputs",
-        source="samples/general-kb-inputs.txt",
+        source="samples/engineering-transcripts/general-kb-inputs.txt",
         query="sign in Northwind App work email password two-step verification authenticator export project CSV PDF rows",
         required_chunks=("KB-01", "KB-03", "KB-05"),
         title="Sign in and export a project in the Northwind App",
@@ -272,6 +273,26 @@ SAMPLES = (
 )
 
 
+# Confluence inputs (ProductInputs space, folder 163881). Each reuses the section set of the
+# matching demo input, with its own name, source file, and PMM document type.
+CONFLUENCE_INPUTS = (
+    ("customer-support-ticket-escalation", "samples/wiki/customer-support-ticket-escalation.md",
+     "sample-1-customer-support-wiki", "launch-brief"),
+    ("finance-month-end-reconciliation", "samples/wiki/finance-month-end-reconciliation.md",
+     "sample-4-finance-wiki", "launch-brief"),
+    ("supply-chain-low-stock-reorder", "samples/engineering-transcripts/supply-chain-low-stock-reorder.txt",
+     "sample-2-supply-chain-transcript", "sales-one-pager"),
+    ("admin-sso-configuration", "samples/engineering-transcripts/admin-sso-configuration.txt",
+     "sample-5-admin-transcript", "sales-one-pager"),
+    ("retail-pos-sync-marketing", "samples/pmm-scripts/retail-pos-sync-marketing.txt",
+     "sample-3-retail-marketing", "datasheet"),
+)
+_BASE = {sample.name: sample for sample in SAMPLES}
+SAMPLES = SAMPLES + tuple(
+    replace(_BASE[base], name=name, source=source) for name, source, base, _ in CONFLUENCE_INPUTS
+)
+
+
 PMM_TYPE_BY_SAMPLE = {
     "sample-1-customer-support-wiki": "launch-brief",
     "sample-2-supply-chain-transcript": "sales-one-pager",
@@ -281,6 +302,7 @@ PMM_TYPE_BY_SAMPLE = {
     "general-kb-inputs": "sales-one-pager",
     "sample-2-wiki": "launch-brief",
     "pmm-transcripts": "datasheet",
+    **{name: pmm_type for name, _, _, pmm_type in CONFLUENCE_INPUTS},
 }
 
 
@@ -343,25 +365,6 @@ MISSING = "[MISSING INFO - NEED HUMAN]"
 STAGING = REPO / ".demo-staging"
 
 
-def _archive_previous(out_dir: Path, new_final: str) -> None:
-    """Keep superseded outputs: move the current final files and drafts into drafts/previous/<stamp>/."""
-    final_md = out_dir / "draft-final.md"
-    if not final_md.exists() or final_md.read_text(encoding="utf-8") == new_final:
-        return
-    dest = out_dir / "drafts" / "previous" / time.strftime("%Y%m%d-%H%M%S")
-    dest.mkdir(parents=True, exist_ok=True)
-    for path in [out_dir / "draft-final.md", *out_dir.glob("draft-final.dita"), *(out_dir / "drafts").glob("*.*")]:
-        if path.is_file():
-            shutil.move(str(path), dest / path.name)
-
-
-def _snapshot(src: Path, dst: Path) -> None:
-    """Mirror a finished output folder (current versions only) into the reference snapshot."""
-    if dst.exists():
-        shutil.rmtree(dst)
-    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("previous"))
-
-
 def _cross_document_check(paths: list[Path], terms, banned) -> dict:
     """Rebranding across documents: every final file must pass the term rules."""
     flagged = {}
@@ -382,14 +385,16 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
     """
     started = time.perf_counter()
     terms, banned = load_terms()
-    summaries, final_files = [], []
+    summaries, final_files, skipped = [], [], []
     shutil.rmtree(STAGING, ignore_errors=True)
 
     try:
         for sample in SAMPLES:
             source_path = REPO / sample.source
             if not source_path.is_file():
-                raise FileNotFoundError(f"Input not found: {sample.source}")
+                print(f"SKIP {sample.name}: input {sample.source} is not in samples/ (renamed or moved?)")
+                skipped.append(sample.name)
+                continue
             source_text = source_path.read_text(encoding="utf-8")
             facts = sample.facts_path
 
@@ -430,7 +435,7 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
             kb_final_dita = _render_dita(sample, include_citations=False)
 
             kb_dir = output_dir / sample.name
-            _archive_previous(kb_dir, kb_final_md)
+            archive_previous(kb_dir, kb_final_md)
             (kb_dir / "drafts").mkdir(parents=True, exist_ok=True)
             (kb_dir / "drafts" / "draft-v1.md").write_text(source_text, encoding="utf-8")
             shutil.copy2(v2, kb_dir / "drafts" / "draft-v2.md")
@@ -465,7 +470,7 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
             pmm_after = pmm_review(pmm_final, pmm_sections, REPO / facts)
 
             pmm_dir_sample = pmm_dir / sample.name
-            _archive_previous(pmm_dir_sample, pmm_final)
+            archive_previous(pmm_dir_sample, pmm_final)
             (pmm_dir_sample / "drafts").mkdir(parents=True, exist_ok=True)
             (pmm_dir_sample / "drafts" / "draft-v1.md").write_text(source_text, encoding="utf-8")
             (pmm_dir_sample / "drafts" / "draft-v2.md").write_text(pmm_draft, encoding="utf-8")
@@ -473,7 +478,7 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
             pmm_report = {
                 "sample": sample.name,
                 "doc_type": pmm_type,
-                "kb_source": f"outputs/KB/{sample.name}/drafts/draft-v2.md",
+                "kb_source": f"draftbase/KB/{sample.name}/drafts/draft-v2.md",
                 "facts_source": facts,
                 "status": pmm_after["status"],
                 "named_gaps": pmm_after["named_gaps"],
@@ -499,14 +504,17 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
         "offline": True,
         "elapsed_seconds": round(elapsed, 3),
         "samples": summaries,
+        "skipped_inputs": skipped,
         "cross_document_terminology": cross_document,
     }
-    summary_path = output_dir.parent / "run-summary.json"
+    summary_path = output_dir.parent / "run-summary.json"  # draftbase/run-summary.json
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     for sample in SAMPLES:
-        _snapshot(output_dir / sample.name, expected_dir / "KB" / sample.name)
-        _snapshot(pmm_dir / sample.name, expected_dir / "PMM" / sample.name)
+        if (output_dir / sample.name).exists():
+            snapshot(output_dir / sample.name, expected_dir / "KB" / sample.name)
+        if (pmm_dir / sample.name).exists():
+            snapshot(pmm_dir / sample.name, expected_dir / "PMM" / sample.name)
     shutil.copy2(summary_path, expected_dir / "run-summary.json")
 
     print(f"Cross-document terminology: {cross_document['files_checked']} files, "
@@ -517,8 +525,8 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", default="outputs/KB", help="KB output directory (relative to repo root)")
-    parser.add_argument("--pmm-out", default="outputs/PMM", help="PMM output directory (relative to repo root)")
+    parser.add_argument("--out", default="draftbase/KB", help="KB output directory (relative to repo root)")
+    parser.add_argument("--pmm-out", default="draftbase/PMM", help="PMM output directory (relative to repo root)")
     parser.add_argument("--expected-out", default="expected-outputs", help="Reference snapshot directory (relative to repo root)")
     args = parser.parse_args()
     run(REPO / args.out, REPO / args.expected_out, REPO / args.pmm_out)

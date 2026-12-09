@@ -1,0 +1,50 @@
+{
+  "documents": {
+    "01-positioning-messaging-house.md": {
+      "doc_type": "positioning-messaging-house",
+      "score": 100,
+      "readiness": "Ready",
+      "status": "PENDING_HUMAN_APPROVAL",
+      "named_gaps": []
+    },
+    "02-buyers-guide.md": {
+      "doc_type": "buyers-guide",
+      "score": 86,
+      "readiness": "Needs Minor Fix",
+      "status": "NEEDS_HUMAN_EDIT",
+      "named_gaps": [
+        "Buyer trial, contact, and purchase path: [MISSING INFO - NEED HUMAN]"
+      ]
+    },
+    "03-sales-datasheet.md": {
+      "doc_type": "sales-datasheet",
+      "score": 86,
+      "readiness": "Needs Minor Fix",
+      "status": "NEEDS_HUMAN_EDIT",
+      "named_gaps": [
+        "Pricing, packaging, and ordering: [MISSING INFO - NEED HUMAN]"
+      ]
+    },
+    "04-competitive-battlecard.md": {
+      "doc_type": "competitive-battlecard",
+      "score": 86,
+      "readiness": "Needs Minor Fix",
+      "status": "NEEDS_HUMAN_EDIT",
+      "named_gaps": [
+        "Competitor names, capabilities, and pricing: [MISSING INFO - NEED HUMAN]",
+        "Competitor sources and verified facts: [MISSING INFO - NEED HUMAN]"
+      ]
+    },
+    "05-launch-brief.md": {
+      "doc_type": "launch-brief",
+      "score": 86,
+      "readiness": "Needs Minor Fix",
+      "status": "NEEDS_HUMAN_EDIT",
+      "named_gaps": [
+        "- Launch date, approvers, and channels: [MISSING INFO - NEED HUMAN]",
+        "- Sales and support enablement materials: [MISSING INFO - NEED HUMAN]"
+      ]
+    }
+  },
+  "pending_items": 28
+}

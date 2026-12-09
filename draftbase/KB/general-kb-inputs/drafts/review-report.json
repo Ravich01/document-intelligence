@@ -1,6 +1,6 @@
 {
   "sample": "general-kb-inputs",
-  "source": "samples/general-kb-inputs.txt",
+  "source": "samples/engineering-transcripts/general-kb-inputs.txt",
   "facts_source": "samples/knowledge-base/product-facts.md",
   "retrieved_chunks": [
     "KB-01",

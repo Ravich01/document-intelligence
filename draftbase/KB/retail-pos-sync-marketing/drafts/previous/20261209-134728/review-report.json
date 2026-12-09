@@ -1,0 +1,27 @@
+{
+  "sample": "retail-pos-sync-marketing",
+  "source": "samples/pmm-scripts/retail-pos-sync-marketing.txt",
+  "facts_source": "samples/knowledge-base/product-access.md",
+  "retrieved_chunks": [
+    "KB-01",
+    "KB-02",
+    "KB-03",
+    "KB-04",
+    "KB-05",
+    "KB-06"
+  ],
+  "status": "PENDING_HUMAN_APPROVAL",
+  "named_gaps": [],
+  "before": {
+    "score": 15,
+    "readiness": "Needs Major Rewrite"
+  },
+  "after": {
+    "score": 100,
+    "readiness": "Ready",
+    "terminology_violations": 0,
+    "claims_traceable": true,
+    "dita_well_formed": true
+  },
+  "score_jump": 85
+}

@@ -8,7 +8,7 @@ sys.path.insert(0, str(REPO / "mcp-server"))
 import validator  # noqa: E402
 from validate_core import load_terms, load_term_rows  # noqa: E402
 
-PRODUCT_ACCESS = REPO / "samples" / "product-access.md"
+PRODUCT_ACCESS = REPO / "samples" / "knowledge-base" / "product-access.md"
 
 
 def test_pmm_terms_schema_loads_replacements_and_banned_words():

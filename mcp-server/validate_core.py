@@ -9,7 +9,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-TERMS_PATH = REPO / "samples" / "terms.csv"
+KB_DIR = REPO / "samples" / "knowledge-base"
+TERM_SOURCES = (KB_DIR / "terms.csv", KB_DIR / "terminology.csv")
+TERMS_PATH = TERM_SOURCES[0]
 STORE_PATH = REPO / "rag" / "vector-store.json"
 
 REQUIRED_SECTIONS = ["Overview", "Prerequisites", "Steps", "Example", "Troubleshooting"]
@@ -35,36 +37,41 @@ def _steps_body(text):
     return m.group(1) if m else ""
 
 
-def load_terms(path=TERMS_PATH):
+def _term_rows(path=None):
+    """Rows from every term file (or one file when path is given)."""
+    for source in ([Path(path)] if path else [p for p in TERM_SOURCES if p.exists()]):
+        with open(source, newline="", encoding="utf-8") as f:
+            yield from csv.DictReader(f)
+
+
+def load_terms(path=None):
     terms, banned = [], []
-    with open(path, newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            old = (row.get("old") or row.get("deprecated_term") or "").strip()
-            new = (row.get("new") or row.get("approved_term") or "").strip()
-            kind = (row.get("kind") or ("banned" if new == "[REMOVE]" else "term")).strip()
-            if kind == "banned":
-                banned.append(old)
-            else:
-                terms.append((old, new))
+    for row in _term_rows(path):
+        old = (row.get("old") or row.get("deprecated_term") or "").strip()
+        new = (row.get("new") or row.get("approved_term") or "").strip()
+        kind = (row.get("kind") or ("banned" if new == "[REMOVE]" else "term")).strip()
+        if kind == "banned":
+            banned.append(old)
+        else:
+            terms.append((old, new))
     return terms, banned
 
 
-def load_term_rows(path=TERMS_PATH):
+def load_term_rows(path=None):
     """All rows with their category and rule_note, for reporting."""
-    with open(path, newline="", encoding="utf-8") as f:
-        rules = []
-        for row in csv.DictReader(f):
-            old = (row.get("old") or row.get("deprecated_term") or "").strip()
-            new = (row.get("new") or row.get("approved_term") or "").strip()
-            kind = (row.get("kind") or ("banned" if new == "[REMOVE]" else "term")).strip()
-            rules.append({
-                "old": old,
-                "new": new,
-                "kind": kind,
-                "category": (row.get("category") or "").strip(),
-                "note": (row.get("rule_note") or "").strip(),
-            })
-        return rules
+    rules = []
+    for row in _term_rows(path):
+        old = (row.get("old") or row.get("deprecated_term") or "").strip()
+        new = (row.get("new") or row.get("approved_term") or "").strip()
+        kind = (row.get("kind") or ("banned" if new == "[REMOVE]" else "term")).strip()
+        rules.append({
+            "old": old,
+            "new": new,
+            "kind": kind,
+            "category": (row.get("category") or "").strip(),
+            "note": (row.get("rule_note") or "").strip(),
+        })
+    return rules
 
 
 def load_chunk_ids(store_path=STORE_PATH):

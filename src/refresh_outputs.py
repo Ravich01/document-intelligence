@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Regenerate KB and PMM outputs whenever anything under samples/ changes.
+"""Rebuild outputs under draftbase/ whenever anything under samples/ changes.
 
 Safe to run often: it fingerprints samples/ and does nothing when the fingerprint is unchanged.
-Run manually with `python src/refresh_outputs.py`, or use `--force` to rebuild regardless.
-A Claude Code PostToolUse hook in .claude/settings.json runs it after file edits.
+  python src/refresh_outputs.py          rebuild only when samples/ changed
+  python src/refresh_outputs.py --force  rebuild regardless
+
+Builds both: the release-notes module (samples/release-notes -> KB topic, PMM suite, product facts)
+and the demo inputs in src/run_demo.py (every input with a section set). Inputs without a section set
+need the live pipeline (src/run_live.py, needs ANTHROPIC_API_KEY).
+
+A Claude Code PostToolUse hook in .claude/settings.json runs this after file edits.
 """
 import hashlib
 import json
@@ -11,7 +17,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-STATE = REPO / "outputs" / ".refresh-state.json"
+STATE = REPO / "draftbase" / ".refresh-state.json"
 sys.path.insert(0, str(REPO / "src"))
 
 
@@ -28,12 +34,14 @@ def main() -> None:
     current = fingerprint()
     previous = json.loads(STATE.read_text(encoding="utf-8")).get("fingerprint") if STATE.exists() else None
     if previous == current and "--force" not in sys.argv:
-        print("Outputs are up to date with samples/.")
+        print("draftbase/ is up to date with samples/.")
         return
 
+    import release_notes
     import run_demo
 
-    run_demo.run(REPO / "outputs" / "KB", REPO / "expected-outputs", REPO / "outputs" / "PMM")
+    release_notes.build()
+    run_demo.run(REPO / "draftbase" / "KB", REPO / "expected-outputs", REPO / "draftbase" / "PMM")
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps({"fingerprint": current}, indent=2), encoding="utf-8")
 
