@@ -111,6 +111,64 @@ def _run_claim_verification(text: str, kb_path: Path | None = None) -> dict:
     }
 
 
+MISSING_MARKER = "[MISSING INFO - NEED HUMAN]"
+
+
+def pmm_review(text: str, sections: tuple[str, ...], kb_path: Path | None = None) -> dict:
+    """Deterministic pre-review for a PMM deliverable: structure, terms, placeholders, claims, gaps.
+
+    Status is PENDING_HUMAN_APPROVAL only when every check passes. Any open gap
+    keeps the document at NEEDS_HUMAN_EDIT and the gap lines are named in the result.
+    """
+    lines = text.splitlines()
+    checks: list[dict] = []
+
+    def add(name: str, ok: bool, **extra) -> None:
+        checks.append({"check": name, "pass": bool(ok), **extra})
+
+    first = next((line for line in lines if line.strip()), "")
+    add("title_present", first.startswith("# "))
+    add("version_or_date_present", re.search(r"(Version:|Last updated:|\b\d{4}-\d{2}-\d{2}\b)", text, re.I) is not None)
+
+    headings = {m.group(1).strip() for m in re.finditer(r"^##\s+(.+?)\s*$", text, re.M)}
+    missing = [s for s in sections if s not in headings]
+    add("required_sections", not missing, missing=missing)
+
+    terms = _run_terminology_scan(text)
+    add("terminology_clean", not terms, violations=terms)
+
+    placeholders = sorted(set(re.findall(r"\[TODO[^\]]*\]|\bTBD\b", text)))
+    add("no_placeholders", not placeholders, found=placeholders)
+
+    claims = _run_claim_verification(text, kb_path)
+    add(
+        "claims_traceable",
+        claims["pass"],
+        cited_chunks=claims["cited_chunks"],
+        invalid_chunk_ids=claims["invalid_chunk_ids"],
+        unverified_facts=claims["unverified_facts"],
+    )
+
+    gaps = [line.strip() for line in lines if MISSING_MARKER in line]
+    add("no_open_gaps", not gaps, gap_count=len(gaps))
+
+    passed = sum(c["pass"] for c in checks)
+    total = len(checks)
+    score = round(100 * passed / total)
+    readiness = (
+        "Ready" if passed == total
+        else "Needs Minor Fix" if score >= 70
+        else "Needs Major Rewrite"
+    )
+    return {
+        "score": score,
+        "readiness": readiness,
+        "status": "PENDING_HUMAN_APPROVAL" if passed == total else "NEEDS_HUMAN_EDIT",
+        "checks": checks,
+        "named_gaps": gaps,
+    }
+
+
 @mcp.tool()
 def search_product_facts(query: str, top_k: int = 3, facts_path: str = "") -> str:
     """Retrieve matching ground-truth chunks from a local facts file."""

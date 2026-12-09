@@ -1,0 +1,8 @@
+old,new,kind,category,rule_note
+login,sign in,term,plain_language,Use 'sign in' for the action and 'sign-in' for the noun
+AcmeCloud,Northwind App,term,brand,Rebrand legacy product name across all modules
+utilize,use,term,plain_language,Replace inflated verb with 'use'
+revolutionary,,banned,marketing,Remove marketing claim; state the fact instead
+cutting-edge,,banned,marketing,Remove marketing claim; state the fact instead
+game-changing,,banned,marketing,Remove marketing claim; state the fact instead
+seamless,,banned,marketing,Remove marketing claim; state the fact instead

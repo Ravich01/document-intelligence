@@ -1,0 +1,57 @@
+{
+  "sample": "sample-3-retail-marketing",
+  "doc_type": "datasheet",
+  "kb_source": "outputs/KB/sample-3-retail-marketing/drafts/draft-v2.md",
+  "facts_source": "samples/product-access.md",
+  "status": "NEEDS_HUMAN_EDIT",
+  "named_gaps": [
+    "Pricing, packaging, and ordering: [MISSING INFO - NEED HUMAN]"
+  ],
+  "before": {
+    "score": 29,
+    "readiness": "Needs Major Rewrite"
+  },
+  "after": {
+    "score": 86,
+    "readiness": "Needs Minor Fix"
+  },
+  "checks": [
+    {
+      "check": "title_present",
+      "pass": true
+    },
+    {
+      "check": "version_or_date_present",
+      "pass": true
+    },
+    {
+      "check": "required_sections",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "terminology_clean",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "check": "no_placeholders",
+      "pass": true,
+      "found": []
+    },
+    {
+      "check": "claims_traceable",
+      "pass": true,
+      "cited_chunks": [
+        "KB-04"
+      ],
+      "invalid_chunk_ids": [],
+      "unverified_facts": []
+    },
+    {
+      "check": "no_open_gaps",
+      "pass": false,
+      "gap_count": 1
+    }
+  ]
+}

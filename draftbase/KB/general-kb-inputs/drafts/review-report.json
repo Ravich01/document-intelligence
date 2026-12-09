@@ -1,0 +1,27 @@
+{
+  "sample": "general-kb-inputs",
+  "source": "samples/general-kb-inputs.txt",
+  "facts_source": "samples/knowledge-base/product-facts.md",
+  "retrieved_chunks": [
+    "KB-01",
+    "KB-02",
+    "KB-03",
+    "KB-05",
+    "KB-07",
+    "KB-08"
+  ],
+  "status": "PENDING_HUMAN_APPROVAL",
+  "named_gaps": [],
+  "before": {
+    "score": 60,
+    "readiness": "Needs Major Rewrite"
+  },
+  "after": {
+    "score": 100,
+    "readiness": "Ready",
+    "terminology_violations": 0,
+    "claims_traceable": true,
+    "dita_well_formed": true
+  },
+  "score_jump": 40
+}

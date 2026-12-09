@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset='utf-8'><title>initial-admin-center-kb</title><style>
+@page { size: A4; margin: 18mm; }
+body { font-family: Arial, sans-serif; color: #202124; line-height: 1.45; }
+h1, h2, h3 { color: #17365d; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #b8b8b8; padding: 6px; text-align: left; }
+code { background: #f2f2f2; padding: 1px 3px; }
+</style></head><body><h1>Configure Northwind Admin Center single sign-on</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Overview</h2>
+<p>Configure SAML single sign-on and map identity-provider groups to Northwind roles.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>You need Organization Owner permissions.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>
+<p>Open Settings &gt; Security &gt; Single Sign-On in Northwind Admin Center.</p>
+</li>
+<li>
+<p>Paste the identity provider's SAML 2.0 Metadata URL.</p>
+</li>
+<li>
+<p>Download the Northwind Service Provider certificate and upload it to the identity provider.</p>
+</li>
+<li>
+<p>Test authentication with a non-admin test account before enforcing SSO organization-wide.</p>
+</li>
+<li>
+<p>Map identity-provider groups to Support_Agent, Supply_Planner, Store_Manager, or Finance_Controller.</p>
+</li>
+</ol>
+<h2>Example</h2>
+<p>Test SSO with a non-admin account before enabling it for the organization.</p>
+<h2>Troubleshooting</h2>
+<p>Role mapping changes take effect on the user's next sign-in.</p></body></html>

@@ -16,10 +16,16 @@ sys.path.insert(0, str(REPO / "mcp-server"))
 
 from validator import (  # noqa: E402
     check_terminology,
+    pmm_review,
     search_product_facts,
     validate_draft,
     verify_claims,
 )
+from validate_core import check_terminology_text, load_terms  # noqa: E402
+from pmm_transform import PMM_TYPES, to_pmm  # noqa: E402
+from transforms import dedupe_sentences, rebrand  # noqa: E402
+
+UPDATED = "2026-12-09"
 
 
 @dataclass(frozen=True)
@@ -119,11 +125,9 @@ SAMPLES = (
             )),
         ),
         facts_path="samples/product-access.md",
-        final_markdown_name="final.md",
-        final_dita_name="final.dita",
     ),
     DemoSample(
-        name="sample-4-finance-reconciliation",
+        name="sample-4-finance-wiki",
         source="samples/sample-4-finance-wiki.md",
         query="Finance month-end invoice reconciliation 2% $50 Finance_Controller CSV PDF",
         required_chunks=("KB-05",),
@@ -180,7 +184,104 @@ SAMPLES = (
         ),
         facts_path="samples/product-access.md",
     ),
+    DemoSample(
+        name="general-kb-inputs",
+        source="samples/general-kb-inputs.txt",
+        query="sign in Northwind App work email password two-step verification authenticator export project CSV PDF rows",
+        required_chunks=("KB-01", "KB-03", "KB-05"),
+        title="Sign in and export a project in the Northwind App",
+        sections=(
+            ("Overview", (
+                "Sign in to the Northwind App, then export a project to a CSV or PDF file.",
+            )),
+            ("Prerequisites", (
+                "A work email address and password. [KB-01]",
+                "An authenticator app, if two-step verification is turned on. [KB-03]",
+            )),
+            ("Steps", (
+                "Open the Northwind App sign-in page in your browser. [KB-01]",
+                "Enter your work email address and password. [KB-01]",
+                "Select Sign in. [KB-01]",
+                "Open the project. [KB-05]",
+                "Select Export. [KB-05]",
+                "Choose CSV or PDF. [KB-05]",
+            )),
+            ("Example", (
+                "Sign in with your work email address and password, open a project, select Export, and choose CSV. A CSV export supports up to 10,000 rows. [KB-05]",
+            )),
+            ("Troubleshooting", (
+                "If five failed sign-in attempts lock your account, wait 15 minutes before you try again. [KB-01]",
+                "If an export has more than 10,000 rows, split it into smaller exports by date range. [KB-05]",
+            )),
+        ),
+    ),
+    DemoSample(
+        name="sample-2-wiki",
+        source="samples/sample-2-wiki.md",
+        query="forgot password reset link sign in Northwind App 30 minutes Forgot password work email",
+        required_chunks=("KB-01", "KB-02"),
+        title="Reset a forgotten password in the Northwind App",
+        sections=(
+            ("Overview", (
+                "Reset your password from the sign-in page if you forget it.",
+            )),
+            ("Prerequisites", (
+                "Access to your work email address. [KB-02]",
+            )),
+            ("Steps", (
+                "Open the Northwind App sign-in page in your browser. [KB-01]",
+                "Select Forgot password. [KB-02]",
+                "Enter your work email address. [KB-02]",
+                "Open the reset link within 30 minutes. [KB-02]",
+            )),
+            ("Example", (
+                "Select Forgot password, enter your work email address, and open the reset link within 30 minutes. [KB-02]",
+            )),
+            ("Troubleshooting", (
+                "If five failed sign-in attempts lock your account, wait 15 minutes before you try again. [KB-01]",
+            )),
+        ),
+    ),
+    DemoSample(
+        name="pmm-transcripts",
+        source="samples/pmm-transcripts.txt",
+        query="export project CSV PDF 10,000 rows sign in work email password",
+        required_chunks=("KB-05",),
+        title="Export a project from the Northwind App",
+        sections=(
+            ("Overview", (
+                "Export a project from the Northwind App to a CSV or PDF file.",
+            )),
+            ("Prerequisites", (
+                "Sign in with your work email address and password. [KB-01]",
+            )),
+            ("Steps", (
+                "Open the project. [KB-05]",
+                "Select Export. [KB-05]",
+                "Choose CSV or PDF. [KB-05]",
+            )),
+            ("Example", (
+                "Open a project, select Export, and choose CSV. A CSV export supports up to 10,000 rows. [KB-05]",
+            )),
+            ("Troubleshooting", (
+                "If an export has more than 10,000 rows, split it into smaller exports by date range. [KB-05]",
+                "The source says sign-in takes seconds. No verified sign-in time is in the facts. [MISSING INFO - NEED HUMAN]",
+            )),
+        ),
+    ),
 )
+
+
+PMM_TYPE_BY_SAMPLE = {
+    "sample-1-customer-support-wiki": "launch-brief",
+    "sample-2-supply-chain-transcript": "sales-one-pager",
+    "sample-3-retail-marketing": "datasheet",
+    "sample-4-finance-wiki": "launch-brief",
+    "sample-5-admin-transcript": "sales-one-pager",
+    "general-kb-inputs": "sales-one-pager",
+    "sample-2-wiki": "launch-brief",
+    "pmm-transcripts": "datasheet",
+}
 
 
 def _tool_result(result: str) -> dict:
@@ -197,6 +298,8 @@ def _render_markdown(sample: DemoSample, include_citations: bool = True) -> str:
         for index, paragraph in enumerate(paragraphs, start=1):
             if heading == "Steps":
                 paragraph = f"{index}. {paragraph}"
+            elif heading == "Prerequisites":
+                paragraph = f"- {paragraph}"
             lines.append(re.sub(r"\s*\[KB-\d+\]", "", paragraph) if not include_citations else paragraph)
             lines.append("")
     return "\n".join(lines).rstrip() + "\n"
@@ -236,131 +339,189 @@ def _render_dita(sample: DemoSample, include_citations: bool = True) -> str:
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + xml_text + "\n"
 
 
-def _copy_expected(source_dir: Path, expected_dir: Path) -> None:
-    expected_dir.mkdir(parents=True, exist_ok=True)
-    for path in source_dir.iterdir():
+MISSING = "[MISSING INFO - NEED HUMAN]"
+STAGING = REPO / ".demo-staging"
+
+
+def _archive_previous(out_dir: Path, new_final: str) -> None:
+    """Keep superseded outputs: move the current final files and drafts into drafts/previous/<stamp>/."""
+    final_md = out_dir / "draft-final.md"
+    if not final_md.exists() or final_md.read_text(encoding="utf-8") == new_final:
+        return
+    dest = out_dir / "drafts" / "previous" / time.strftime("%Y%m%d-%H%M%S")
+    dest.mkdir(parents=True, exist_ok=True)
+    for path in [out_dir / "draft-final.md", *out_dir.glob("draft-final.dita"), *(out_dir / "drafts").glob("*.*")]:
         if path.is_file():
-            shutil.copy2(path, expected_dir / path.name)
+            shutil.move(str(path), dest / path.name)
 
 
-def run(output_dir: Path, expected_dir: Path) -> list[dict]:
+def _snapshot(src: Path, dst: Path) -> None:
+    """Mirror a finished output folder (current versions only) into the reference snapshot."""
+    if dst.exists():
+        shutil.rmtree(dst)
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("previous"))
+
+
+def _cross_document_check(paths: list[Path], terms, banned) -> dict:
+    """Rebranding across documents: every final file must pass the term rules."""
+    flagged = {}
+    for path in sorted(paths):
+        found = check_terminology_text(path.read_text(encoding="utf-8"), terms=terms, banned=banned)
+        if found["old_terms_found"] or found["banned_found"]:
+            flagged[path.relative_to(REPO).as_posix()] = found
+    return {"files_checked": len(paths), "files_with_violations": flagged}
+
+
+def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
+    """Regenerate KB and PMM outputs for every input in SAMPLES.
+
+    Layout per input (folder named after the sample file's stem):
+      <out>/<name>/draft-final.md, draft-final.dita       current deliverables
+      <out>/<name>/drafts/draft-v1.md, draft-v2.md, review-report.json
+      <out>/<name>/drafts/previous/<stamp>/...            superseded versions, kept when inputs change
+    """
     started = time.perf_counter()
-    summaries = []
+    terms, banned = load_terms()
+    summaries, final_files = [], []
+    shutil.rmtree(STAGING, ignore_errors=True)
 
-    for sample in SAMPLES:
-        source_path = REPO / sample.source
-        if not source_path.is_file():
-            raise FileNotFoundError(f"Demo source not found: {sample.source}")
+    try:
+        for sample in SAMPLES:
+            source_path = REPO / sample.source
+            if not source_path.is_file():
+                raise FileNotFoundError(f"Input not found: {sample.source}")
+            source_text = source_path.read_text(encoding="utf-8")
+            facts = sample.facts_path
 
-        sample_out = output_dir / sample.name
-        sample_out.mkdir(parents=True, exist_ok=True)
-        source_text = source_path.read_text(encoding="utf-8")
-        raw_path = sample_out / "draft-v1.md"
-        raw_path.write_text(source_text, encoding="utf-8")
-        before = _tool_result(validate_draft(str(raw_path)))
+            # ---- KB: stage candidates, validate, then publish ----
+            stage = STAGING / sample.name
+            stage.mkdir(parents=True)
+            v2 = stage / "draft-v2.md"
+            v2.write_text(_render_markdown(sample), encoding="utf-8")
+            dita_stage = stage / sample.final_dita_name
+            dita_stage.write_text(_render_dita(sample), encoding="utf-8")
+            before = _tool_result(validate_draft(str(source_path)))
 
-        retrieval = _tool_result(search_product_facts(
-            sample.query,
-            top_k=6,
-            facts_path=sample.facts_path,
-        ))
-        retrieved_ids = {
-            chunk["id"] for chunk in retrieval.get("matches", [])
-        }
-        missing = sorted(set(sample.required_chunks) - retrieved_ids)
-        if missing:
-            raise RuntimeError(
-                f"Local RAG did not retrieve required chunks for {sample.name}: {missing}"
+            retrieval = _tool_result(search_product_facts(sample.query, top_k=6, facts_path=facts))
+            retrieved_ids = {chunk["id"] for chunk in retrieval.get("matches", [])}
+            missing = sorted(set(sample.required_chunks) - retrieved_ids)
+            if missing:
+                raise RuntimeError(f"Local RAG did not retrieve required chunks for {sample.name}: {missing}")
+
+            after = _tool_result(validate_draft(str(v2), str(dita_stage), facts_path=facts))
+            term_check = _tool_result(check_terminology(str(v2)))
+            claims = _tool_result(verify_claims(str(v2), facts_path=facts))
+            dita_pass = after.get("checks", {}).get("dita_xml", {}).get("pass", False)
+            gaps = v2.read_text(encoding="utf-8").count(MISSING)
+            # Open gaps are a legitimate end state (NEEDS_HUMAN_EDIT); anything else failing is a bug.
+            blocking = (
+                term_check.get("violation_count") != 0
+                or not claims.get("pass")
+                or not dita_pass
+                or (after.get("readiness") != "Ready" and gaps == 0)
             )
+            if blocking:
+                raise RuntimeError(
+                    f"Final validation failed for {sample.name}: "
+                    f"{json.dumps({'validation': after, 'terminology': term_check, 'claims': claims})}"
+                )
+            kb_status = "NEEDS_HUMAN_EDIT" if gaps else "PENDING_HUMAN_APPROVAL"
+            kb_final_md = _render_markdown(sample, include_citations=False)
+            kb_final_dita = _render_dita(sample, include_citations=False)
 
-        verified_path = sample_out / "draft-v2.md"
-        verified_path.write_text(_render_markdown(sample), encoding="utf-8")
-        dita_path = sample_out / sample.final_dita_name
-        dita_path.write_text(_render_dita(sample), encoding="utf-8")
+            kb_dir = output_dir / sample.name
+            _archive_previous(kb_dir, kb_final_md)
+            (kb_dir / "drafts").mkdir(parents=True, exist_ok=True)
+            (kb_dir / "drafts" / "draft-v1.md").write_text(source_text, encoding="utf-8")
+            shutil.copy2(v2, kb_dir / "drafts" / "draft-v2.md")
+            (kb_dir / "draft-final.md").write_text(kb_final_md, encoding="utf-8")
+            (kb_dir / sample.final_dita_name).write_text(kb_final_dita, encoding="utf-8")
+            kb_report = {
+                "sample": sample.name,
+                "source": sample.source,
+                "facts_source": facts,
+                "retrieved_chunks": sorted(retrieved_ids),
+                "status": kb_status,
+                "named_gaps": [l.strip() for l in kb_final_md.splitlines() if MISSING in l],
+                "before": {"score": before.get("score"), "readiness": before.get("readiness")},
+                "after": {
+                    "score": after.get("score"),
+                    "readiness": after.get("readiness"),
+                    "terminology_violations": term_check.get("violation_count"),
+                    "claims_traceable": claims.get("pass"),
+                    "dita_well_formed": dita_pass,
+                },
+                "score_jump": after.get("score", 0) - before.get("score", 0),
+            }
+            (kb_dir / "drafts" / "review-report.json").write_text(json.dumps(kb_report, indent=2), encoding="utf-8")
+            final_files += [kb_dir / "draft-final.md", kb_dir / sample.final_dita_name]
 
-        after = _tool_result(validate_draft(
-            str(verified_path),
-            str(dita_path),
-            facts_path=sample.facts_path,
-        ))
-        terminology = _tool_result(check_terminology(str(verified_path)))
-        claims = _tool_result(verify_claims(str(verified_path), facts_path=sample.facts_path))
-        dita_pass = after.get("checks", {}).get("dita_xml", {}).get("pass", False)
-        if (
-            after.get("readiness") != "Ready"
-            or terminology.get("violation_count") != 0
-            or not claims.get("pass")
-            or not dita_pass
-        ):
-            raise RuntimeError(
-                f"Final validation failed for {sample.name}: "
-                f"{json.dumps({'validation': after, 'terminology': terminology, 'claims': claims})}"
+            # ---- PMM: transform the grounded KB draft into a marketing deliverable ----
+            pmm_type = PMM_TYPE_BY_SAMPLE[sample.name]
+            pmm_sections = PMM_TYPES[pmm_type]["sections"]
+            pmm_draft = to_pmm(v2.read_text(encoding="utf-8"), pmm_type, UPDATED)
+            pmm_final = dedupe_sentences(rebrand(pmm_draft, terms))
+            pmm_before = pmm_review(source_text, pmm_sections, REPO / facts)
+            pmm_after = pmm_review(pmm_final, pmm_sections, REPO / facts)
+
+            pmm_dir_sample = pmm_dir / sample.name
+            _archive_previous(pmm_dir_sample, pmm_final)
+            (pmm_dir_sample / "drafts").mkdir(parents=True, exist_ok=True)
+            (pmm_dir_sample / "drafts" / "draft-v1.md").write_text(source_text, encoding="utf-8")
+            (pmm_dir_sample / "drafts" / "draft-v2.md").write_text(pmm_draft, encoding="utf-8")
+            (pmm_dir_sample / "draft-final.md").write_text(pmm_final, encoding="utf-8")
+            pmm_report = {
+                "sample": sample.name,
+                "doc_type": pmm_type,
+                "kb_source": f"outputs/KB/{sample.name}/drafts/draft-v2.md",
+                "facts_source": facts,
+                "status": pmm_after["status"],
+                "named_gaps": pmm_after["named_gaps"],
+                "before": {"score": pmm_before["score"], "readiness": pmm_before["readiness"]},
+                "after": {"score": pmm_after["score"], "readiness": pmm_after["readiness"]},
+                "checks": pmm_after["checks"],
+            }
+            (pmm_dir_sample / "drafts" / "review-report.json").write_text(json.dumps(pmm_report, indent=2), encoding="utf-8")
+            final_files.append(pmm_dir_sample / "draft-final.md")
+
+            summaries.append({"kb": kb_report, "pmm": pmm_report})
+            print(
+                f"{sample.name}: KB {kb_report['before']['score']} -> {kb_report['after']['score']} "
+                f"{kb_status} | DITA {'PASS' if dita_pass else 'FAIL'} "
+                f"| PMM {PMM_TYPES[pmm_type]['label']} {pmm_before['score']} -> {pmm_after['score']} {pmm_after['status']}"
             )
+    finally:
+        shutil.rmtree(STAGING, ignore_errors=True)
 
-        final_markdown = sample_out / sample.final_markdown_name
-        final_markdown.write_text(
-            _render_markdown(sample, include_citations=False),
-            encoding="utf-8",
-        )
-        dita_path.write_text(
-            _render_dita(sample, include_citations=False),
-            encoding="utf-8",
-        )
-
-        report = {
-            "sample": sample.name,
-            "source": sample.source,
-            "facts_source": sample.facts_path,
-            "retrieved_chunks": sorted(retrieved_ids),
-            "before": {
-                "score": before.get("score"),
-                "readiness": before.get("readiness"),
-            },
-            "after": {
-                "score": after.get("score"),
-                "readiness": after.get("readiness"),
-                "terminology_violations": terminology.get("violation_count"),
-                "claims_traceable": claims.get("pass"),
-                "dita_well_formed": dita_pass,
-            },
-            "score_jump": after.get("score", 0) - before.get("score", 0),
-            "validated_draft": verified_path.name,
-            "final_markdown": final_markdown.name,
-            "final_dita": dita_path.name,
-        }
-        report_path = sample_out / "review-report.json"
-        report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
-        _copy_expected(sample_out, expected_dir / sample.name)
-        summaries.append(report)
-        print(
-            f"{sample.name}: {report['before']['score']} -> {report['after']['score']} "
-            f"({report['score_jump']:+}) | {report['after']['readiness']} "
-            f"| DITA {'PASS' if dita_pass else 'FAIL'}"
-        )
-
+    cross_document = _cross_document_check(final_files, terms, banned)
     elapsed = time.perf_counter() - started
-    summary_path = output_dir / "demo-summary.json"
-    summary_path.parent.mkdir(parents=True, exist_ok=True)
-    summary_path.write_text(json.dumps({
+    summary = {
         "offline": True,
         "elapsed_seconds": round(elapsed, 3),
         "samples": summaries,
-    }, indent=2), encoding="utf-8")
-    shutil.copy2(summary_path, expected_dir / "demo-summary.json")
-    print(f"Completed offline demo in {elapsed:.3f}s (no LLM or network calls).")
+        "cross_document_terminology": cross_document,
+    }
+    summary_path = output_dir.parent / "run-summary.json"
+    summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+
+    for sample in SAMPLES:
+        _snapshot(output_dir / sample.name, expected_dir / "KB" / sample.name)
+        _snapshot(pmm_dir / sample.name, expected_dir / "PMM" / sample.name)
+    shutil.copy2(summary_path, expected_dir / "run-summary.json")
+
+    print(f"Cross-document terminology: {cross_document['files_checked']} files, "
+          f"{len(cross_document['files_with_violations'])} with violations.")
+    print(f"Completed offline run in {elapsed:.3f}s (no LLM or network calls).")
     return summaries
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", default="outputs/KB/demo", help="Output directory (relative to repo root)")
-    parser.add_argument(
-        "--expected-out",
-        default="expected-outputs/demo",
-        help="Reference output directory (relative to repo root)",
-    )
+    parser.add_argument("--out", default="outputs/KB", help="KB output directory (relative to repo root)")
+    parser.add_argument("--pmm-out", default="outputs/PMM", help="PMM output directory (relative to repo root)")
+    parser.add_argument("--expected-out", default="expected-outputs", help="Reference snapshot directory (relative to repo root)")
     args = parser.parse_args()
-    run(REPO / args.out, REPO / args.expected_out)
+    run(REPO / args.out, REPO / args.expected_out, REPO / args.pmm_out)
 
 
 if __name__ == "__main__":

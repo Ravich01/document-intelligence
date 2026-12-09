@@ -1,0 +1,57 @@
+{
+  "sample": "sample-1-customer-support-wiki",
+  "doc_type": "launch-brief",
+  "kb_source": "outputs/KB/sample-1-customer-support-wiki/drafts/draft-v2.md",
+  "facts_source": "samples/product-access.md",
+  "status": "NEEDS_HUMAN_EDIT",
+  "named_gaps": [
+    "- Launch date, approvers, and channels: [MISSING INFO - NEED HUMAN]"
+  ],
+  "before": {
+    "score": 43,
+    "readiness": "Needs Major Rewrite"
+  },
+  "after": {
+    "score": 86,
+    "readiness": "Needs Minor Fix"
+  },
+  "checks": [
+    {
+      "check": "title_present",
+      "pass": true
+    },
+    {
+      "check": "version_or_date_present",
+      "pass": true
+    },
+    {
+      "check": "required_sections",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "terminology_clean",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "check": "no_placeholders",
+      "pass": true,
+      "found": []
+    },
+    {
+      "check": "claims_traceable",
+      "pass": true,
+      "cited_chunks": [
+        "KB-02"
+      ],
+      "invalid_chunk_ids": [],
+      "unverified_facts": []
+    },
+    {
+      "check": "no_open_gaps",
+      "pass": false,
+      "gap_count": 1
+    }
+  ]
+}
