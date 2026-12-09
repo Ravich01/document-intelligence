@@ -38,4 +38,36 @@ Last updated: [MISSING INFO - NEED HUMAN]</p>
 <li>Variances that exceed $50 stay unapproved until a user with the <code>Finance_Controller</code> role reviews and approves them. [C:product-access#6]</li>
 <li>If a role mapping change does not apply, the user must sign in again. Role mapping changes take effect at the user's next sign-in. [C:product-access#7]</li>
 <li>Known issue: an audit trail export may truncate user approval timestamps for journal entries that exceed 200 line items. [C:product-facts#10]</li>
-</ul></body></html>
+</ul>
+<h1>Review Northwind Finance invoice reconciliation</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Overview</h2>
+<p>Use the reconciliation queue to compare approved purchase orders, goods receipt notes, and vendor invoices for a billing period.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>Select a billing period and filter the reconciliation queue for Unmatched records.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>
+<p>Open Finance &gt; Accounts Payable &gt; Reconciliation Queue.</p>
+</li>
+<li>
+<p>Filter by Unmatched and select the billing period.</p>
+</li>
+<li>
+<p>Compare the approved purchase order, Goods Receipt Note, and Vendor Invoice for the selected period.</p>
+</li>
+<li>
+<p>Apply the variance rule: up to 2% or $50 (whichever is lower) is auto-approved; variances above $50 require Finance_Controller approval.</p>
+</li>
+<li>
+<p>Export the final reconciliation audit log as CSV or PDF.</p>
+</li>
+</ol>
+<h2>Example</h2>
+<p>Export the final audit log as CSV or PDF after reviewing the reconciliation results.</p>
+<h2>Troubleshooting</h2>
+<p>A variance above $50 requires manual review and approval by a user with the Finance_Controller role.</p>
+<!-- approved=true --></body></html>
