@@ -4,9 +4,11 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "mcp-server"))
+sys.path.insert(0, str(REPO / "src"))
 
 import validator  # noqa: E402
-from validate_core import load_terms, load_term_rows  # noqa: E402
+from validate_core import check_terminology_text, load_terms, load_term_rows  # noqa: E402
+from transforms import rebrand  # noqa: E402
 
 PRODUCT_ACCESS = REPO / "samples" / "knowledge-base" / "product-access.md"
 
@@ -18,6 +20,51 @@ def test_pmm_terms_schema_loads_replacements_and_banned_words():
     assert ("AcmeCloud", "Northwind App") in terms
     assert "blazing-fast" in banned
     assert any(rule["old"] == "click on" for rule in rules)
+
+
+def test_seeded_deprecated_terms_and_hype_are_flagged():
+    text = (
+        "AcmeCloud and AcmeCloud Supply Chain offer a revolutionary, seamless, "
+        "blazing-fast, cutting-edge, effortless workflow."
+    )
+
+    result = check_terminology_text(text)
+
+    assert "AcmeCloud" in result["old_terms_found"]
+    assert "AcmeCloud Supply Chain" in result["old_terms_found"]
+    assert set(result["banned_found"]) == {
+        "revolutionary",
+        "seamless",
+        "blazing-fast",
+        "cutting-edge",
+        "effortless",
+    }
+
+
+def test_rebrand_handles_specific_brand_names_and_ui_language():
+    terms, _ = load_terms()
+    text = (
+        "AcmeCloud Supply Chain login: click on Submit and utilize the option. "
+        "[TODO] screenshot."
+    )
+
+    branded = rebrand(text, terms)
+    remaining = check_terminology_text(branded)
+    flagged = check_terminology_text(text)
+
+    assert branded == (
+        "Northwind Supply Chain sign in: select Submit and use the option. "
+        "[MISSING INFO - NEED HUMAN] screenshot."
+    )
+    assert {
+        "AcmeCloud",
+        "AcmeCloud Supply Chain",
+        "login",
+        "click on",
+        "utilize",
+        "[TODO]",
+    }.issubset(set(flagged["old_terms_found"]))
+    assert remaining["old_terms_found"] == []
 
 
 def test_product_access_rag_retrieves_retail_facts():

@@ -2,7 +2,9 @@
 """Export draftbase Markdown deliverables to initialdeliverables HTML and PDF."""
 
 import json
+import re
 import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -13,6 +15,14 @@ REPO = Path(__file__).resolve().parent.parent
 DRAFTBASE = REPO / "draftbase"
 SAMPLES = REPO / "samples"
 OUT = REPO / "initialdeliverables"
+
+sys.path.insert(0, str(REPO / "src"))
+
+from grammar_reports import propagate_to_initialdeliverables  # noqa: E402
+
+APPROVAL_MARKER = re.compile(
+    r"(?im)^\s*(?:<!--\s*)?approved\s*=\s*true(?:\s*-->)?\s*$"
+)
 
 EDGE_CANDIDATES = (
     Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
@@ -102,6 +112,10 @@ def write_formats(source: Path, destination: Path, title: str) -> tuple[Path, Pa
     return html_path, pdf_path
 
 
+def is_approved(source: Path) -> bool:
+    return bool(APPROVAL_MARKER.search(source.read_text(encoding="utf-8")))
+
+
 def sample_registry() -> dict:
     path = SAMPLES / "draftbase-entry.json"
     if path.exists():
@@ -129,36 +143,34 @@ def main() -> None:
     timestamp = datetime.now(timezone.utc).isoformat()
     samples_registry = sample_registry()
     draftbase_registry_data = draftbase_registry()
-    samples_registry["entries"] = [
-        entry for entry in samples_registry["entries"]
-        if "drafts/previous/" not in entry.get("source", "")
-        and not (entry.get("source", "").endswith("/consolidcomplete/draft-final.md")
-                 and entry.get("title") == "initial-draft-final")
-    ]
-    draftbase_registry_data["entries"] = [
-        entry for entry in draftbase_registry_data["entries"]
-        if "drafts/previous/" not in entry.get("source", "")
-        and not (entry.get("source", "").endswith("/consolidcomplete/draft-final.md")
-                 and entry.get("title") == "initial-draft-final")
-    ]
-    if (OUT / "KB").exists():
-        import shutil
-        shutil.rmtree(OUT / "KB")
-    if (OUT / "PMM").exists():
-        import shutil
-        shutil.rmtree(OUT / "PMM")
+    OUT.mkdir(parents=True, exist_ok=True)
+    exported = 0
     for area in ("KB", "PMM"):
         area_dir = DRAFTBASE / area
         if not area_dir.exists():
             continue
         for source in sorted(area_dir.rglob("draft-final.md")):
-            if area == "PMM":
-                continue
             relative = source.relative_to(area_dir)
+            if area == "PMM" and len(relative.parts) == 1:
+                continue
             if "previous" in relative.parts:
                 continue
+            if area == "KB":
+                dita_source = source.with_suffix(".dita")
+                if not is_approved(source) or not dita_source.is_file() or not is_approved(dita_source):
+                    print(f"SKIP {source.relative_to(REPO).as_posix()}: approve both Markdown and DITA")
+                    continue
+            else:
+                report_path = source.parent / "drafts" / "review-report.json"
+                report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else {}
+                if report.get("doc_type") not in {"launch-brief", "sales-one-pager", "datasheet"}:
+                    print(f"SKIP {source.relative_to(REPO).as_posix()}: unsupported PMM deliverable type")
+                    continue
+                if not is_approved(source):
+                    print(f"SKIP {source.relative_to(REPO).as_posix()}: approval marker missing")
+                    continue
             name = relative.parts[0]
-            title = name
+            title = name if area == "KB" else f"{report['doc_type']}-{name}"
             folder = module_folder(area, name)
             html_path, pdf_path = write_formats(source, OUT / area / folder, title)
             entry = {
@@ -169,9 +181,11 @@ def main() -> None:
                 "module": folder,
                 "html": html_path.relative_to(REPO).as_posix(),
                 "pdf": pdf_path.relative_to(REPO).as_posix(),
+                "approved": True,
             }
             register(samples_registry, entry)
             register(draftbase_registry_data, entry)
+            exported += 1
 
     pmm_deliverables = (
         ("Positioning + Messaging House", DRAFTBASE / "PMM" / "01-positioning-messaging-house.md"),
@@ -183,6 +197,9 @@ def main() -> None:
     for title, source in pmm_deliverables:
         if not source.exists():
             continue
+        if not is_approved(source):
+            print(f"SKIP {source.relative_to(REPO).as_posix()}: approval marker missing")
+            continue
         folder = "01-initial-general-northwind-app"
         html_path, pdf_path = write_formats(source, OUT / "PMM" / folder, title)
         entry = {
@@ -193,9 +210,11 @@ def main() -> None:
             "module": folder,
             "html": html_path.relative_to(REPO).as_posix(),
             "pdf": pdf_path.relative_to(REPO).as_posix(),
+            "approved": True,
         }
         register(samples_registry, entry)
         register(draftbase_registry_data, entry)
+        exported += 1
 
     SAMPLES.mkdir(parents=True, exist_ok=True)
     (SAMPLES / "draftbase-entry.json").write_text(
@@ -206,7 +225,8 @@ def main() -> None:
         json.dumps(draftbase_registry_data, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Exported initialdeliverables: {(OUT).relative_to(REPO)}")
+    propagate_to_initialdeliverables()
+    print(f"Exported {exported} approved deliverables to {(OUT).relative_to(REPO)}")
 
 
 if __name__ == "__main__":

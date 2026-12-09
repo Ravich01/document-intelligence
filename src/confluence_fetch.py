@@ -14,6 +14,9 @@ from pathlib import Path
 
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "src"))
+
+from grammar_reports import propagate_to_draftbase, sync_sample_inventory  # noqa: E402
 
 
 class TextParser(HTMLParser):
@@ -93,6 +96,9 @@ def main() -> None:
         folder.mkdir(parents=True, exist_ok=True)
         (folder / filename).write_text(plain_text(storage), encoding="utf-8")
         print(folder / filename)
+
+    sync_sample_inventory()
+    propagate_to_draftbase()
 
     if args.refresh:
         import subprocess

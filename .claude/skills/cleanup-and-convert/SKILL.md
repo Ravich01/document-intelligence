@@ -26,3 +26,9 @@ When generating DITA task output, map Markdown elements cleanly and ensure valid
 
 ## Final Gate
 Run `validate_draft(draft_path="outputs/draft-final.md", dita_path="outputs/draft-final.dita")` to confirm `"readiness": "Ready"` and `"dita_xml": {"pass": true}` before requesting human PR approval.
+
+## Initial Deliverables Approval
+- Never set `approved=true` on behalf of a writer or reviewer.
+- Export to `initialdeliverables/` only after a human adds `<!-- approved=true -->` to the final file. For KB, require the marker in both `draft-final.md` and `draft-final.dita`; for PMM, require it in the final Markdown deliverable.
+- Any newly generated content clears the approval marker and requires another human review.
+- Run the `grammar-and-spelling` agent against prose in `samples/`, `draftbase/`, and `initialdeliverables/`; save findings in the JSON report located at each respective root before approval.

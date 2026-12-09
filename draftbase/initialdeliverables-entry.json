@@ -110,13 +110,14 @@
       "pdf": "initialdeliverables/KB/04-initial-retail-pos-sync/initial-retail-pos-sync-marketing.pdf"
     },
     {
-      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "timestamp": "2026-12-09T10:43:22.139200+00:00",
       "area": "KB",
       "source": "draftbase/KB/supply-chain-low-stock-reorder/draft-final.md",
       "title": "initial-supply-chain-low-stock-reorder",
       "module": "03-initial-supply-chain",
       "html": "initialdeliverables/KB/03-initial-supply-chain/initial-supply-chain-low-stock-reorder.html",
-      "pdf": "initialdeliverables/KB/03-initial-supply-chain/initial-supply-chain-low-stock-reorder.pdf"
+      "pdf": "initialdeliverables/KB/03-initial-supply-chain/initial-supply-chain-low-stock-reorder.pdf",
+      "approved": true
     },
     {
       "timestamp": "2026-12-09T10:01:29.001478+00:00",
@@ -360,6 +361,16 @@
       "module": "01-initial-general-northwind-app",
       "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-launch-solutions-brief.html",
       "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-launch-solutions-brief.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:43:22.139200+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/supply-chain-low-stock-reorder/draft-final.md",
+      "title": "initial-sales-one-pager-supply-chain-low-stock-reorder",
+      "module": "03-initial-supply-chain",
+      "html": "initialdeliverables/PMM/03-initial-supply-chain/initial-sales-one-pager-supply-chain-low-stock-reorder.html",
+      "pdf": "initialdeliverables/PMM/03-initial-supply-chain/initial-sales-one-pager-supply-chain-low-stock-reorder.pdf",
+      "approved": true
     }
   ]
 }

@@ -26,6 +26,7 @@ from pmm_transform import PMM_TYPES, to_pmm  # noqa: E402
 from transforms import dedupe_sentences, rebrand  # noqa: E402
 from outputs import additive_update, archive_previous, snapshot  # noqa: E402
 from dita import md_to_dita  # noqa: E402
+from grammar_reports import propagate_to_draftbase, sync_sample_inventory  # noqa: E402
 
 UPDATED = "2026-12-09"
 
@@ -548,6 +549,8 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
         if (pmm_dir / sample.name).exists():
             snapshot(pmm_dir / sample.name, expected_dir / "PMM" / sample.name)
     shutil.copy2(summary_path, expected_dir / "run-summary.json")
+    sync_sample_inventory()
+    propagate_to_draftbase()
 
     print(f"Cross-document terminology: {cross_document['files_checked']} files, "
           f"{len(cross_document['files_with_violations'])} with violations.")

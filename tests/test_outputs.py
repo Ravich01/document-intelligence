@@ -28,3 +28,18 @@ def test_additive_update_respects_writer_commented_content():
     assert "<!--\n- Retire this entry.\n-->" in updated
     assert "- Add this entry." in updated
     assert updated.count("Retire this entry.") == 1
+
+
+def test_approval_is_kept_for_unchanged_content_and_cleared_when_new_content_is_added():
+    current = "# Topic\n\n## Details\n\n- Existing entry.\n\n<!-- approved=true -->\n"
+
+    unchanged = additive_update(current, "# Topic\n\n## Details\n\n- Existing entry.\n")
+    updated = additive_update(
+        current,
+        "# Topic\n\n## Details\n\n- Existing entry.\n- New entry.\n",
+    )
+
+    assert "<!-- approved=true -->" in unchanged
+    assert "<!-- approved=true -->" not in updated
+    assert "- Existing entry." in updated
+    assert "- New entry." in updated

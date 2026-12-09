@@ -8,6 +8,7 @@ from pathlib import Path
 
 HEADING = re.compile(r"^(#{1,6})\s+.+$")
 HTML_COMMENT = re.compile(r"<!--(.*?)-->", re.DOTALL)
+APPROVAL_MARKER = re.compile(r"<!--\s*approved\s*=\s*true\s*-->", re.IGNORECASE)
 
 
 def _normalise_line(line: str) -> str:
@@ -40,7 +41,8 @@ def _parse_markdown(text: str) -> dict:
     return root
 
 
-def _merge_nodes(existing: dict, incoming: dict, commented: set[str]) -> None:
+def _merge_nodes(existing: dict, incoming: dict, commented: set[str]) -> bool:
+    changed = False
     old_lines = existing["lines"]
     old_nonempty = {_normalise_line(line) for line in old_lines if line.strip()}
     new_lines = []
@@ -56,6 +58,7 @@ def _merge_nodes(existing: dict, incoming: dict, commented: set[str]) -> None:
         if old_lines and old_lines[-1].strip():
             old_lines.append("")
         old_lines.extend(new_lines)
+        changed = True
 
     for new_child in incoming["children"]:
         match = next(
@@ -64,8 +67,10 @@ def _merge_nodes(existing: dict, incoming: dict, commented: set[str]) -> None:
         )
         if match is None:
             existing["children"].append(copy.deepcopy(new_child))
+            changed = True
         else:
-            _merge_nodes(match, new_child, commented)
+            changed = _merge_nodes(match, new_child, commented) or changed
+    return changed
 
 
 def _render_markdown(node: dict) -> str:
@@ -93,8 +98,11 @@ def additive_update(current: str, generated: str) -> str:
     ]
     old_tree = _parse_markdown(current)
     new_tree = _parse_markdown(generated)
-    _merge_nodes(old_tree, new_tree, set(old_comments))
-    return _render_markdown(old_tree).rstrip() + "\n"
+    changed = _merge_nodes(old_tree, new_tree, set(old_comments))
+    result = _render_markdown(old_tree).rstrip() + "\n"
+    if changed:
+        result = APPROVAL_MARKER.sub("", result)
+    return result
 
 
 def archive_previous(out_dir: Path, new_final: str, final_name: str = "draft-final.md") -> bool:

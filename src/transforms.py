@@ -14,11 +14,13 @@ def _match_case(src, new):
 
 
 def rebrand(text, terms):
-    """Replace each retired term with its approved form. Whole words only, case preserved at the first letter."""
-    for old, new in terms:
+    """Replace retired terms longest-first to prevent short terms masking specific names."""
+    for old, new in sorted(terms, key=lambda term: len(term[0]), reverse=True):
         if not new:
             continue
-        pattern = re.compile(rf"\b{re.escape(old)}\b", re.I)
+        left_boundary = r"\b" if old[:1].isalnum() else r"(?<!\w)"
+        right_boundary = r"\b" if old[-1:].isalnum() else r"(?!\w)"
+        pattern = re.compile(rf"{left_boundary}{re.escape(old)}{right_boundary}", re.I)
         text = pattern.sub(lambda m, n=new: _match_case(m.group(0), n), text)
     return text
 

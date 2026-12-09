@@ -25,7 +25,13 @@ MISSING_MARKER = "[MISSING INFO - NEED HUMAN]"
 
 
 def _word_in(term, text):
-    return re.search(rf"\b{re.escape(term)}\b", text, re.I) is not None
+    left_boundary = r"\b" if term[:1].isalnum() else r"(?<!\w)"
+    right_boundary = r"\b" if term[-1:].isalnum() else r"(?!\w)"
+    return re.search(
+        rf"{left_boundary}{re.escape(term)}{right_boundary}",
+        text,
+        re.I,
+    ) is not None
 
 
 def _has_section(text, name):

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "scope": "draftbase",
+  "status": "pending_upstream_review",
+  "files_reviewed": [],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [],
+  "inherited_entries": [],
+  "upstream_reports": [
+    "samples/grammar-spelling-report.json"
+  ],
+  "needs_human_review": []
+}

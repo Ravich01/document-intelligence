@@ -26,6 +26,7 @@ def test_md_to_dita_builds_topic_with_nested_sections_and_lists():
     assert validate_dita_text(xml_text)["pass"]
     assert "<!-- KB-01 -->" in md_to_dita(md, keep_citations=True)
     assert "retired sentence" not in md_to_dita("# Demo\n\n<!-- retired sentence -->\n\nActive text.")
+    assert "<!-- approved=true -->" in md_to_dita("# Demo\n\n<!-- approved=true -->")
 
 
 def test_parse_item_splits_text_audience_action_and_ids():

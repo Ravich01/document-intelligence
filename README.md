@@ -31,7 +31,7 @@ src/
   refresh_outputs.py          Rebuilds draftbase/ (release notes and demo inputs)
   run_live.py                 Runs the live pipeline on the Confluence inputs into draftbase/KB/
 expected-outputs/             Reference snapshots of the demo outputs
-.claude/agents/               Drafter, Pre-Reviewer, Converter agent definitions
+.claude/agents/               Drafter, Pre-Reviewer, Converter, Grammar and Spelling agents
 .claude/skills/               doc-drafting-style, terminology-brand-guard, pre-review-checklist, dita-converter
 tests/                        Offline tests
 ```
@@ -101,7 +101,7 @@ Refreshes preserve existing Markdown in `draftbase/` and add new entries from `s
 ```bash
 python src/export_initial_deliverables.py
 ```
-This command exports every KB `draft-final.md` from `draftbase/KB/` into `initialdeliverables/KB/<module>/`. It exports only these five PMM Markdown deliverables from `draftbase/PMM/`: Positioning + Messaging House, Buyer’s Guide, Sales One-Pager / Datasheet, Competitive Battlecard, and Launch Solutions Brief. It writes PDF and HTML files and maintains `samples/draftbase-entry.json` for sample-to-draftbase history and `draftbase/initialdeliverables-entry.json` for draftbase-to-initialdeliverables history.
+This command exports approved KB `draft-final.md` files from `draftbase/KB/` into `initialdeliverables/KB/<module>/`. For each KB article, add `<!-- approved=true -->` at the end of both `draft-final.md` and `draft-final.dita`. Both files must have the marker. PMM exports include the five top-level deliverables—Positioning + Messaging House, Buyer’s Guide, Sales One-Pager / Datasheet, Competitive Battlecard, and Launch Solutions Brief—and approved module-level PMM drafts of type `launch-brief`, `sales-one-pager`, or `datasheet`. Add the same marker at the end of each PMM `.md` file. Unapproved files are skipped, and existing deliverables are left untouched. New generated content clears an existing approval marker; re-approve after reviewing. Remove the marker when making manual edits, then add it again after approval. The command writes PDF and HTML files and maintains `samples/draftbase-entry.json` for sample-to-draftbase history and `draftbase/initialdeliverables-entry.json` for draftbase-to-initialdeliverables history.
 
 ## Run the live pipeline on the Confluence inputs (needs ANTHROPIC_API_KEY)
 ```bash
@@ -115,6 +115,15 @@ python src/confluence_fetch.py --url "https://ravi-chandran-iyer.atlassian.net/w
 ```
 This command fetches module pages from the Confluence folder, routes them to the matching team folders under `samples/`, and rebuilds `draftbase/`. The `--refresh` option runs `python src/refresh_outputs.py --force` after the fetched inputs are saved.
 
+## Update samples, draftbase, and initialdeliverables
+Run these commands from the repository root:
+```bash
+python src/confluence_fetch.py --url "https://ravi-chandran-iyer.atlassian.net/wiki/spaces/ProductInp/folder/163881" --refresh
+python src/refresh_outputs.py
+python src/export_initial_deliverables.py
+```
+The first command fetches Confluence inputs into `samples/` and refreshes `draftbase/`. Use the second after adding or editing sample files locally. The third generates PDF and HTML files in `initialdeliverables/` from approved drafts only. KB articles need `<!-- approved=true -->` in both `draft-final.md` and `draft-final.dita`; PMM deliverables need it in their final `.md` file.
+
 ## Run the offline demo (no API key needed)
 ```bash
 python src/run_demo.py
@@ -125,6 +134,9 @@ This runs the hand-authored sections for the earlier inputs. Inputs whose files 
 ```bash
 python -m pytest tests -q
 ```
+
+## Review grammar and spelling
+Run the `grammar-and-spelling` agent to review prose in `samples/`, `draftbase/`, and `initialdeliverables/`. It writes a JSON report in each folder, with each confirmed error recorded as an entry containing the original wording, suggested correction, file, and line. The Confluence fetch and release-notes refresh record discovered sample inputs in `samples/grammar-spelling-report.json`. After the agent adds findings there, rerun `python src/refresh_outputs.py` to carry sample findings into `draftbase/grammar-spelling-report.json`; `python src/export_initial_deliverables.py` carries draftbase findings into `initialdeliverables/grammar-spelling-report.json`. Findings are propagated with original file provenance and are not duplicated. The CLI commands track and propagate findings; run the agent to detect errors.
 
 ## Use the validator as an MCP server
 The root `.mcp.json` registers the server with Claude Code:

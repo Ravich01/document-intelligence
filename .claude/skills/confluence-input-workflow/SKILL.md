@@ -26,6 +26,7 @@ Takes new inputs from product, engineering, and product marketing modules and pr
 7. **Register the input.** Add an alias in `CONFLUENCE_INPUTS` in `src/run_demo.py` if an existing demo section set covers the topic. Otherwise add a new `DemoSample` with a title, sections, query, and required chunks. Every numbered step needs a `[KB-NN]` citation, or `[MISSING INFO - NEED HUMAN]`.
 8. **Build.** Run `python src/run_demo.py`. Inputs whose files are missing are skipped and listed under `skipped_inputs` in `draftbase/run-summary.json`.
 9. **Verify.** Run `python -m pytest tests -q`. Check each new `draftbase/KB/<name>/` and `draftbase/PMM/<name>/` folder.
+10. **Review spelling and grammar.** Run the `grammar-and-spelling` agent for `samples/`, `draftbase/`, and `initialdeliverables/`. It records new sample files for review in `samples/grammar-spelling-report.json`. After recording or updating findings, run `python src/refresh_outputs.py` to carry sample findings into the draftbase report; the exporter carries draftbase findings into the initialdeliverables report.
 
 ## Routing
 

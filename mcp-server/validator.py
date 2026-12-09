@@ -67,7 +67,9 @@ def _load_kb_chunks(kb_path: Path | None = None) -> dict[str, dict[str, str]]:
 
 def _word_pattern(term: str) -> str:
     escaped = re.escape(term)
-    return rf"\b{escaped}\b" if term[0].isalnum() else escaped
+    left_boundary = r"\b" if term[:1].isalnum() else r"(?<!\w)"
+    right_boundary = r"\b" if term[-1:].isalnum() else r"(?!\w)"
+    return rf"{left_boundary}{escaped}{right_boundary}"
 
 
 def _run_terminology_scan(text: str) -> list[dict]:

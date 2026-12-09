@@ -25,6 +25,7 @@ sys.path.insert(0, str(REPO / "src"))
 
 from dita import md_to_dita  # noqa: E402
 from outputs import additive_update, archive_previous  # noqa: E402
+from grammar_reports import propagate_to_draftbase, sync_sample_inventory  # noqa: E402
 from validate_core import validate_dita_text  # noqa: E402
 from validator import pmm_review  # noqa: E402
 
@@ -460,6 +461,8 @@ def build() -> dict:
     for name, status in summary["pmm"].items():
         print(f"  PMM {name}: {status}")
     print(f"  KB consolidcomplete: {kb['status']}, DITA {'PASS' if kb['after']['dita_well_formed'] else 'FAIL'}")
+    sync_sample_inventory()
+    propagate_to_draftbase()
     return summary
 
 

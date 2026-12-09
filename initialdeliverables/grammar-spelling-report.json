@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "scope": "initialdeliverables",
+  "status": "pending_review",
+  "files_reviewed": [],
+  "inputs_seen": [],
+  "pending_review": [],
+  "entries": [],
+  "inherited_entries": [],
+  "upstream_reports": [],
+  "needs_human_review": []
+}

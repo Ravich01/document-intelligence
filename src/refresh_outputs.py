@@ -23,17 +23,21 @@ REPO = Path(__file__).resolve().parent.parent
 STATE = REPO / "draftbase" / ".refresh-state.json"
 sys.path.insert(0, str(REPO / "src"))
 
+from grammar_reports import propagate_to_draftbase, sync_sample_inventory  # noqa: E402
+
 
 def fingerprint() -> str:
     digest = hashlib.sha256()
     for path in sorted((REPO / "samples").rglob("*")):
-        if path.is_file():
+        if path.is_file() and path.name not in {"draftbase-entry.json", "grammar-spelling-report.json"}:
             digest.update(path.relative_to(REPO).as_posix().encode("utf-8"))
             digest.update(path.read_bytes())
     return digest.hexdigest()
 
 
 def main() -> None:
+    sync_sample_inventory()
+    propagate_to_draftbase()
     current = fingerprint()
     previous = json.loads(STATE.read_text(encoding="utf-8")).get("fingerprint") if STATE.exists() else None
     if previous == current and "--force" not in sys.argv:
@@ -45,6 +49,7 @@ def main() -> None:
 
     release_notes.build()
     run_demo.run(REPO / "draftbase" / "KB", REPO / "expected-outputs", REPO / "draftbase" / "PMM")
+    propagate_to_draftbase()
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps({"fingerprint": current}, indent=2), encoding="utf-8")
 

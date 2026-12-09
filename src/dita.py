@@ -18,6 +18,7 @@ import re
 from xml.sax.saxutils import escape
 
 CITATION = re.compile(r"\s*\[((?:KB-\d+)|(?:C:[^\]]+))\]")
+APPROVAL_MARKER = re.compile(r"<!--\s*approved\s*=\s*true\s*-->", re.IGNORECASE)
 LINK = re.compile(r"\[([^\]]+)\]\([^)]*\)")
 CODE = re.compile(r"`([^`]+)`")
 BOLD = re.compile(r"\*\*(.+?)\*\*")
@@ -44,6 +45,7 @@ def _inline(text: str, keep_citations: bool) -> str:
 
 
 def md_to_dita(md: str, keep_citations: bool = False) -> str:
+    approved = bool(APPROVAL_MARKER.search(md))
     md = re.sub(r"<!--.*?-->", "", md, flags=re.DOTALL)
     lines = md.splitlines()
     title = next((m.group(2) for m in (HEADING.match(l) for l in lines) if m and len(m.group(1)) == 1), None)
@@ -110,4 +112,6 @@ def md_to_dita(md: str, keep_citations: bool = False) -> str:
         depth -= 1
         out.append(indent(depth) + "</section>")
     out += ["  </body>", "</topic>"]
+    if approved:
+        out.append("<!-- approved=true -->")
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + "\n".join(out) + "\n"
