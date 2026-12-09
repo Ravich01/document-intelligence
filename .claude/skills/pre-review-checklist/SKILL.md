@@ -1,35 +1,25 @@
 ---
 name: pre-review-checklist
-description: Checklist and readiness rules for reviewing Northwind App drafts before human approval. Use whenever checking a draft for completeness, style, traceability, or publish readiness, or whenever a reviewer needs to decide between ready, minor fixes, or a major rewrite.
+description: Audit a documentation draft for style, completeness, terminology, and source traceability without rewriting the draft.
 ---
 
-# Pre-review checklist
+# Automated Pre-Review Checklist
 
-The validator runs these checks deterministically. The Pre-Reviewer confirms the judgment items and reports findings in JSON. It does not rewrite and does not score.
+## Role Constraint
+You are an evaluator, not an author. Do **not** rewrite `draft-v1.md`. Output a structured JSON report (`outputs/review-report.json`) combining deterministic MCP tool results with editorial checks.
 
-## Deterministic checks (validator)
-1. `title_present`: the first line is `# Title`.
-2. `required_sections`: Overview, Prerequisites, Steps, Example, and Troubleshooting are present.
-3. `steps_numbered`: Steps use a numbered list with no bullets.
-4. `no_banned_terms`: no banned word from terminology.csv appears.
-5. `no_old_terms`: no retired term from terminology.csv appears.
-6. `no_placeholders`: no TODO or TBD markers.
-7. `no_open_gaps`: no `[MISSING INFO - NEED HUMAN]` markers remain. A human must resolve them.
-8. `version_or_date_present`: a Version or Last updated line with a date.
-9. `images_have_alt_text`: every image has non-empty alt text.
-10. `every_step_cited`: every numbered step carries a chunk citation.
-11. `citations_resolve`: every cited chunk ID exists in the vector store.
+## Evaluation Workflow
+1. Call `validate_draft(draft_path="outputs/draft-v1.md")` on the `northwind-validator` MCP server.
+2. Inspect the draft against all 7 readiness gates:
+   - **Gate 1 (Title):** Starts with a single `# ` H1 task title.
+   - **Gate 2 (Prerequisites):** Explicitly states required licenses, roles, or file limits before step 1.
+   - **Gate 3 (Numbered Steps):** Procedure uses numbered steps (`1.`, `2.`) with imperative verbs.
+   - **Gate 4 (Traceability):** Every numeric threshold, error code, role ID, and template code cites a valid `[KB-XX]` chunk and matches `product-facts.md`.
+   - **Gate 5 (Terminology):** Zero matches against `deprecated_term` in `samples/terms.csv`.
+   - **Gate 6 (No Unresolved Tags):** Zero `[TODO]` or `[MISSING INFO - NEED HUMAN]` tags remain unresolved.
+   - **Gate 7 (Readability):** No prose block exceeds 4 lines; passive voice is kept below 20%.
 
-## Judgment items (Pre-Reviewer)
-- Support: each step matches what its cited chunk says.
-- Order: steps follow a sequence a user can perform.
-- Completeness: no missing action needed to finish the task, apart from items already marked as gaps.
-- Tone: matches doc-drafting-style.
-
-## Readiness labels
-- `Ready`: all deterministic checks pass and no judgment issues are blocking.
-- `Needs Minor Fix`: score 70 or higher, with one or more failing checks such as an open gap or a single uncited step.
-- `Needs Major Rewrite`: score below 70.
-
-## Reviewer output format
-Return only JSON: `{"issues": [{"check": "...", "step": "...", "fix": "..."}], "notes": "..."}`. Each `fix` must be an instruction the Drafter can apply without adding facts.
+## Readiness Classification
+- **Ready (`90–100`):** Zero terminology violations, zero unresolved placeholders, and 100% claim traceability.
+- **Needs Minor Fix (`70–89`):** Structural framework is sound, but terminology, prerequisite ordering, or minor prose defects require automated cleanup.
+- **Needs Major Rewrite (`< 70`):** Missing core sections, unverified claims, or severe source gaps requiring human SME intervention.
