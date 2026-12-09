@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "northwind-validator": {
+      "command": "python",
+      "args": ["mcp-server/validate_server.py"]
+    }
+  }
+}
