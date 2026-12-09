@@ -5,7 +5,7 @@ Turns messy source material into a reviewed, rebranded Markdown draft and a DITA
 ## Layout
 ```
 charter.md                  Project charter and architecture
-samples/                    Synthetic sources and knowledge base
+samples/                    Source inputs, terminology, and knowledge base
 rag/                        Local keyword RAG (ingest + retriever)
 mcp-server/                 Custom Validator MCP server (Python)
 .claude/agents/             Drafter, Pre-Reviewer, Converter agent definitions
@@ -14,8 +14,15 @@ mcp-server/                 Custom Validator MCP server (Python)
 src/                        Orchestrator and transforms
 tests/                      Offline tests for validator and DITA checks
 expected-outputs/           Reference outputs for the demo
-outputs/                    Pipeline runs (one folder per run)
+outputs/KB/                 KB-grounded pipeline drafts, reviews, and DITA
+outputs/PMM/                PMM deliverables and launch materials
 ```
+
+## Input-to-output flow
+
+Keep source material in `samples/`, including recordings, wiki pages, marketing inputs, and the knowledge base in `samples/knowledge-base/`. The pipeline retrieves relevant facts, drafts content, and checks style, completeness, terminology, claims, and readiness. It then applies cleanup and rebranding before converting Markdown to DITA-XML. Human review remains required; the pipeline does not publish content.
+
+Use `outputs/KB/` for generated, knowledge-base-grounded runs. Each run can contain first drafts, revised drafts, a pre-review report, final Markdown, and DITA-XML. Use `outputs/PMM/` for PMM assets such as positioning and messaging, buyer guides, datasheets, battlecards, launch briefs, GTM plans, style guides, and case studies.
 
 ## Setup
 ```bash
@@ -33,12 +40,14 @@ python rag/retriever.py "sign in to Northwind App"
 ## Run the pipeline
 ```bash
 python src/run_pipeline.py --source samples/sample-1-transcript.txt \
-  --query "sign in and export a project in Northwind App" --out outputs/sample-1
+  --query "sign in and export a project in Northwind App" --out outputs/KB/sample-1
 
 python src/run_pipeline.py --source samples/sample-2-wiki.md \
-  --query "sign in and export a project in Northwind App" --out outputs/sample-2
+  --query "sign in and export a project in Northwind App" --out outputs/KB/sample-2
 ```
 Each run writes `draft-v*.md`, `draft-final-branded.md`, `draft-final.dita`, and `review-report.json`. The status field is `PENDING_HUMAN_APPROVAL` or `NEEDS_HUMAN_EDIT`.
+
+Run the deterministic five-input demo with `python src/run_demo.py`. It writes KB-grounded run artifacts to `outputs/KB/demo/` and reference snapshots to `expected-outputs/demo/`.
 
 ## Run the offline tests (no API key needed)
 ```bash

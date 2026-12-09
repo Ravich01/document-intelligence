@@ -4,7 +4,7 @@
 **Industry:** Omnichannel retail and distribution  
 **Product:** Northwind App v8.4 (Retail POS Sync, Supply Chain, Finance, and Admin Center modules) [KB-01]
 
-> **Synthetic scenario:** Harborline Retailers and its operating context are fictional. Product capabilities and limits below are based on the verified facts in [product-access.md](./product-access.md). This is not a real customer testimonial or a report of measured customer results.
+> **Synthetic scenario:** Harborline Retailers and its operating context are fictional. Product capabilities and limits below are based on the verified facts in [product-access.md](../../samples/product-access.md). This is not a real customer testimonial or a report of measured customer results.
 
 ## Executive Summary
 
@@ -46,8 +46,8 @@ The outcomes above describe product behavior applied to a fictional scenario. Th
 
 ## Source Notes
 
-- Product version, modules, and export formats: [KB-01](./product-access.md#kb-01-platform-overview--release-baseline)
-- Supply Chain workflows and limits: [KB-03](./product-access.md#kb-03-supply-chain-module-automated-low-stock-reordering)
-- Retail POS Sync behavior and supported devices: [KB-04](./product-access.md#kb-04-retail-module-northwind-retail-pos-sync)
-- Finance reconciliation and export behavior: [KB-05](./product-access.md#kb-05-finance-module-month-end-3-way-invoice-reconciliation)
-- SSO requirements and role mapping: [KB-06](./product-access.md#kb-06-admin-center-saml-20-sso--role-mapping)
+- Product version, modules, and export formats: [KB-01](../../samples/product-access.md#kb-01-platform-overview--release-baseline)
+- Supply Chain workflows and limits: [KB-03](../../samples/product-access.md#kb-03-supply-chain-module-automated-low-stock-reordering)
+- Retail POS Sync behavior and supported devices: [KB-04](../../samples/product-access.md#kb-04-retail-module-northwind-retail-pos-sync)
+- Finance reconciliation and export behavior: [KB-05](../../samples/product-access.md#kb-05-finance-module-month-end-3-way-invoice-reconciliation)
+- SSO requirements and role mapping: [KB-06](../../samples/product-access.md#kb-06-admin-center-saml-20-sso--role-mapping)

@@ -9,9 +9,9 @@ Use this guide to create consistent, evidence-based Product Marketing Management
 
 ## Source of truth
 
-- Use [product-facts.md](./knowledge-base/product-facts.md) as the canonical source for verified capabilities, limits, roles, prerequisites, and 26.12 release facts.
-- Use [terms.csv](./terms.csv) for approved product names, UI wording, banned marketing terms, and placeholder handling.
-- Treat [product-access.md](./product-access.md) as supplemental source material; do not use it to override the canonical knowledge base.
+- Use [product-facts.md](../../samples/knowledge-base/product-facts.md) as the canonical source for general capabilities, limits, roles, prerequisites, and 26.12 release facts.
+- Use [product-access.md](../../samples/product-access.md) for the v8.4 module facts cited in these PMM deliverables.
+- Use [terms.csv](../../samples/terms.csv) for approved product names, UI wording, banned marketing terms, and placeholder handling.
 - Treat source transcripts, wiki notes, and marketing copy as inputs to review, not as proof that a claim is true.
 - If a claim or detail is absent from the verified facts, omit it or mark it `[MISSING INFO - NEED HUMAN]`.
 
@@ -79,7 +79,7 @@ Use only the proof points relevant to the deliverable. Preserve the wording and 
 ## Review before publication
 
 - Confirm each factual statement has a valid citation and matches its cited chunk.
-- Check that names, UI wording, limits, roles, and formats match `terms.csv` and `product-facts.md`.
+- Check that names and UI wording match `terms.csv`, and check each fact against its cited source chunk.
 - Resolve or clearly mark missing information; do not make silent assumptions.
 - Run the terminology and claim checks, then validate the Markdown and DITA output.
 - Keep the review report with the deliverable and require human approval before external release.

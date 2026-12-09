@@ -2,3 +2,9 @@
 __pycache__/
 outputs/*
 !outputs/.gitkeep
+!outputs/KB/
+outputs/KB/*
+!outputs/KB/.gitkeep
+!outputs/PMM/
+outputs/PMM/*
+!outputs/PMM/*.md

@@ -60,4 +60,4 @@ Northwind Admin Center requires Organization Owner permissions for SAML 2.0 conf
 
 ## Source
 
-Verified product statements cite [product-access.md](../product-access.md), chunks KB-01 through KB-06. This guide does not provide competitor comparisons or commercial terms.
+Verified product statements cite [product-access.md](../../samples/product-access.md), chunks KB-01 through KB-06. This guide does not provide competitor comparisons or commercial terms.

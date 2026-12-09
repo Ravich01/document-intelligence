@@ -11,7 +11,7 @@ Stages:
 
 Usage:
   python src/run_pipeline.py --source samples/sample-1-transcript.txt \
-      --query "sign in and export a project in Northwind App" --out outputs/sample-1
+      --query "sign in and export a project in Northwind App" --out outputs/KB/sample-1
 """
 import argparse
 import json

@@ -26,7 +26,7 @@ This draft organizes the supplied consolidated 26.12 release notes into a cross-
 | Customer Support | AI-assisted ticket routing; conversation merging; knowledge-base widget; sentiment indicators; SLA timer and CSAT improvements; language detection and translation. | Support agents and support administrators |
 | Supply Chain | Carrier exception alerts; vendor scorecards; purchase-order discrepancy resolution; customs HS-code validation; demand forecasting; reverse-logistics labels. | Logistics coordinators, procurement specialists, warehouse operators, trade-compliance specialists, inventory planners |
 
-**Source:** The module summaries and audiences above come from their corresponding sections in `outputs/html/consolidcomplete.html`. Confirm each item with the release owner before publishing.
+**Source:** The module summaries and audiences above come from the supplied consolidated 26.12 release-notes HTML. Confirm each item with the release owner before publishing.
 
 ## Draft message framework
 

@@ -56,4 +56,4 @@ Call to action and contact details: [MISSING INFO - NEED HUMAN]
 
 ## Source
 
-Verified product statements cite [product-access.md](../product-access.md), chunks KB-01 through KB-06. No pricing, deployment, or service-level claims are included.
+Verified product statements cite [product-access.md](../../samples/product-access.md), chunks KB-01 through KB-06. No pricing, deployment, or service-level claims are included.

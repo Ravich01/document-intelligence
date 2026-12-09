@@ -49,4 +49,4 @@ Organization Owners can test authentication with a non-admin account before enfo
 
 ## Source
 
-Northwind App statements cite [product-access.md](../product-access.md), chunks KB-01 through KB-06. This draft does not assert competitor capabilities.
+Northwind App statements cite [product-access.md](../../samples/product-access.md), chunks KB-01 through KB-06. This draft does not assert competitor capabilities.

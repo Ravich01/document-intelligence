@@ -15,7 +15,7 @@
 - **Recording Storyboard (1:50 total):**
   - **0:00–0:25 (Before):** Show the five raw inputs under `samples/`; highlight legacy terms, filler, hype, and unresolved notes.
   - **0:25–1:05 (Offline Run):** Execute `python src/run_demo.py`. Show local fact retrieval and the initial -> final scores: Support 35 -> 100, Supply Chain 30 -> 100, Retail 20 -> 100, Finance 35 -> 100, and Admin 40 -> 100.
-  - **1:05–1:50 (After & Gate):** Show reviewed Markdown/DITA outputs and the Retail Sales One-Pager at `outputs/demo/sample-3-retail-marketing/final.md` and `final.dita`. Highlight zero terminology violations, traceable claims, and well-formed XML.
+  - **1:05–1:50 (After & Gate):** Show reviewed Markdown/DITA outputs in `outputs/KB/demo/sample-3-retail-marketing/` and the Retail Sales Datasheet at `outputs/PMM/03-sales-datasheet.md`. Highlight zero terminology violations, traceable claims, and well-formed XML.
 - **Run time:** The latest five-input offline run completed in 0.581 seconds without LLM or network calls.
 
 *Recording checklist: Enable captions, hide unrelated tabs and notifications, and show only synthetic product names and data.*

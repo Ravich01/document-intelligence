@@ -54,4 +54,4 @@ Do not claim competitor advantages, customer results, supported integrations, de
 
 ## Source
 
-Verified product statements cite [product-access.md](../product-access.md), chunks KB-01 through KB-06. Audience and positioning decisions remain unverified.
+Verified product statements cite [product-access.md](../../samples/product-access.md), chunks KB-01 through KB-06. Audience and positioning decisions remain unverified.

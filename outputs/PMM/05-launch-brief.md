@@ -40,4 +40,4 @@ Northwind App v8.4 covers Support Hub, Supply Chain, Retail POS Sync, Finance, a
 
 ## Source
 
-Verified product statements cite [product-access.md](../product-access.md), chunks KB-01 through KB-06. Release coordination and commercial details require human confirmation.
+Verified product statements cite [product-access.md](../../samples/product-access.md), chunks KB-01 through KB-06. Release coordination and commercial details require human confirmation.

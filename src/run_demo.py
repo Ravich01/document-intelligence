@@ -353,7 +353,7 @@ def run(output_dir: Path, expected_dir: Path) -> list[dict]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", default="outputs/demo", help="Output directory (relative to repo root)")
+    parser.add_argument("--out", default="outputs/KB/demo", help="Output directory (relative to repo root)")
     parser.add_argument(
         "--expected-out",
         default="expected-outputs/demo",
