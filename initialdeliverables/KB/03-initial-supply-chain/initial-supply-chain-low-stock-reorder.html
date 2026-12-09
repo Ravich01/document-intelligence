@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><title>supply-chain-low-stock-reorder</title><style>
+@page { size: A4; margin: 18mm; }
+body { font-family: Arial, sans-serif; color: #202124; line-height: 1.45; }
+h1, h2, h3 { color: #17365d; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #b8b8b8; padding: 6px; text-align: left; }
+code { background: #f2f2f2; padding: 1px 3px; }
+</style></head><body><h1>Set up low-stock reordering in Northwind Supply Chain</h1>
+<p>Version: [MISSING INFO - NEED HUMAN]
+Last updated: [MISSING INFO - NEED HUMAN]</p>
+<h2>Overview</h2>
+<p>You set a minimum reorder threshold for SKUs in Northwind Supply Chain, either one SKU at a time or in bulk. This supports automated low-stock reordering.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>You are a warehouse manager. [C:product-access#4]</li>
+<li>For bulk setup, a CSV file that is 5 MB or smaller, with the columns <code>sku_id</code>, <code>min_qty</code>, and <code>supplier_code</code>. [C:product-access#4]</li>
+<li>A Finance Manager available to approve automated purchase orders (POs) over $10,000. [C:product-access#4]</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Go to <code>Inventory &gt; Warehouse Rules</code>. [C:product-access#4]</li>
+</ol>
+<p><strong>Path A: Set a threshold for one SKU</strong></p>
+<ol>
+<li>Set a minimum reorder threshold for the SKU directly in Warehouse Rules. [C:product-access#4]</li>
+<li>Threshold field name and location: [MISSING INFO - NEED HUMAN]</li>
+</ol>
+<p><strong>Path B: Set thresholds in bulk</strong></p>
+<ol>
+<li>For bulk setup, prepare one CSV file that meets the CSV prerequisite. [C:product-access#4]</li>
+<li>[MISSING INFO - NEED HUMAN] (The UI label and location of the CSV upload control are not in the retrieved chunks.)</li>
+</ol>
+<p><strong>Both paths: Approve high-value POs</strong></p>
+<ol>
+<li>If an automated PO total exceeds $10,000, ask a Finance Manager to approve it. [C:product-access#4]</li>
+</ol>
+<p><strong>Note:</strong> An automated PO with a total at or below $10,000 releases automatically. Approved POs transmit to the configured vendor EDI endpoint. [C:product-access#4]</p>
+<h2>Example</h2>
+<p>You are a warehouse manager who needs thresholds for many SKUs. You go to <code>Inventory &gt; Warehouse Rules</code> and prepare one CSV file with the header row <code>sku_id,min_qty,supplier_code</code>. [C:product-access#4]</p>
+<p>[MISSING INFO - NEED HUMAN] (Sample SKU rows and the CSV submission procedure are not in the retrieved chunks. See Step 4.)</p>
+<p>A resulting automated PO totals more than $10,000, so a Finance Manager approves it before release. [C:product-access#4]</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>Your CSV file returns HTTP <code>413 Payload Too Large</code>:</strong> The file is larger than 5 MB. Reduce the file to 5 MB or smaller and submit it again. [C:product-access#4]</li>
+<li><strong>An automated PO totals more than $10,000:</strong> It requires Finance Manager approval before release. Ask a Finance Manager to approve it. [C:product-access#4]</li>
+</ul></body></html>

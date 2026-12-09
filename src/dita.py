@@ -44,6 +44,7 @@ def _inline(text: str, keep_citations: bool) -> str:
 
 
 def md_to_dita(md: str, keep_citations: bool = False) -> str:
+    md = re.sub(r"<!--.*?-->", "", md, flags=re.DOTALL)
     lines = md.splitlines()
     title = next((m.group(2) for m in (HEADING.match(l) for l in lines) if m and len(m.group(1)) == 1), None)
     if title is None:

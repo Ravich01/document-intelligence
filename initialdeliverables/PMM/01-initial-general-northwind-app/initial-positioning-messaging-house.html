@@ -1,66 +1,79 @@
-<!doctype html><html><head><meta charset='utf-8'><title>initial-positioning-messaging-house</title><style>
+<!doctype html><html><head><meta charset="utf-8"><title>Positioning + Messaging House</title><style>
 @page { size: A4; margin: 18mm; }
 body { font-family: Arial, sans-serif; color: #202124; line-height: 1.45; }
 h1, h2, h3 { color: #17365d; }
 table { border-collapse: collapse; width: 100%; }
 th, td { border: 1px solid #b8b8b8; padding: 6px; text-align: left; }
 code { background: #f2f2f2; padding: 1px 3px; }
-</style></head><body><h1>Northwind App v8.4: Positioning and Messaging House</h1>
-<p>Version: 1.0<br />
+</style></head><body><h1>Northwind App 26.12: positioning and messaging house</h1>
+<p>Version: 1.0
 Last updated: 2026-12-09</p>
-<h2>Positioning Statement</h2>
+<h2>Positioning statement</h2>
+<p>Northwind App 26.12 includes released changes for staff administration, retail operations, finance close, customer support, and supply chain. [KB-07] [KB-08] [KB-09] [KB-10] [KB-11]</p>
+<h2>Message pillars</h2>
+<h3>Staff lifecycle and access administration</h3>
 <ul>
-<li><strong>Audience:</strong> [MISSING INFO - NEED HUMAN]</li>
-<li><strong>Need:</strong> [MISSING INFO - NEED HUMAN]</li>
-<li><strong>Product:</strong> Northwind App v8.4 includes Retail POS Sync, Supply Chain, Finance, Customer Support, and Admin Center capabilities. [KB-01]</li>
-<li><strong>Supported value:</strong> Store inventory updates within 2 seconds of a barcode scan; SKU-level reorder thresholds; three-way invoice matching; support-ticket escalation; and SAML 2.0 role mapping. [KB-02] [KB-03] [KB-04] [KB-05] [KB-06]</li>
-<li><strong>Competitive alternative:</strong> [MISSING INFO - NEED HUMAN]</li>
+<li>Admin Staff: Added dark mode option in admin system settings. [KB-07]</li>
 </ul>
-<h2>Messaging House</h2>
-<h3>Core Message</h3>
-<p>Northwind App v8.4 provides workflows for retail inventory updates, purchase-order approvals, invoice reconciliation, support escalation, and identity management. [KB-01] [KB-02] [KB-03] [KB-04] [KB-05] [KB-06]</p>
-<h3>Pillar 1: Retail Inventory and Reordering</h3>
-<p>Barcode scans update online storefront inventory within 2 seconds. Curbside orders route to the nearest store with available stock. [KB-04]</p>
-<p>Warehouse managers set reorder thresholds per SKU. Bulk CSV imports use <code>sku_id</code>, <code>min_qty</code>, and <code>supplier_code</code>, with a 5 MB maximum. Purchase orders above $10,000 require Finance Manager approval. [KB-03]</p>
-<h3>Pillar 2: Finance and Support Controls</h3>
-<p>Northwind Finance auto-approves invoice variances up to 2% or $50 (whichever is lower). Variances above $50 require review and approval by a <code>Finance_Controller</code>. [KB-05]</p>
-<p>Support agents can escalate tickets for customers with an Enterprise SLA tier and send the <code>ESC-99</code> canned response. [KB-02]</p>
-<h3>Pillar 3: Identity and Audit Exports</h3>
-<p>Organization Owners can configure SAML 2.0 SSO with Okta, Microsoft Entra ID, or Google Workspace. They can test with a non-admin account before enforcement and map groups to supported Northwind roles. [KB-06]</p>
-<p>Reconciliation audit logs export as CSV or PDF. Northwind App v8.4 removed legacy <code>.xls</code> exports. [KB-01] [KB-05]</p>
-<h2>Messaging Guardrails</h2>
-<table>
-<thead>
-<tr>
-<th>Approved statement</th>
-<th>Evidence</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Barcode scans update online inventory within 2 seconds.</td>
-<td>[KB-04]</td>
-</tr>
-<tr>
-<td>Purchase orders above $10,000 require Finance Manager approval.</td>
-<td>[KB-03]</td>
-</tr>
-<tr>
-<td>Reconciliation variances use the documented 2% or $50 threshold.</td>
-<td>[KB-05]</td>
-</tr>
-<tr>
-<td>Organization Owners can test SSO with a non-admin account before enforcement.</td>
-<td>[KB-06]</td>
-</tr>
-</tbody>
-</table>
-<p>Do not claim competitor advantages, customer results, supported integrations, deployment timelines, or performance metrics unless a verified source supports them.</p>
-<h2>Decisions Needed</h2>
+<h3>Store and online retail operations</h3>
 <ul>
-<li>Confirm target audience and buyer roles: [MISSING INFO - NEED HUMAN]</li>
-<li>Approve the competitive alternative and comparison evidence: [MISSING INFO - NEED HUMAN]</li>
-<li>Approve the final positioning statement: [MISSING INFO - NEED HUMAN]</li>
+<li>Retail: Added scheduled exports. [KB-08]</li>
 </ul>
-<h2>Source</h2>
-<p>Verified product statements cite <a href="../../samples/product-access.md">product-access.md</a>, chunks KB-01 through KB-06. Audience and positioning decisions remain unverified.</p></body></html>
+<h3>Finance close and revenue controls</h3>
+<ul>
+<li>Finance: ASC 606 and IFRS 15 revenue recognition engine automates deferred revenue amortization schedules for multi-year subscription contracts. [KB-09]</li>
+</ul>
+<h3>Customer support triage and handoffs</h3>
+<ul>
+<li>Customer Support: AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue. [KB-10]</li>
+</ul>
+<h3>Supply chain visibility and control</h3>
+<ul>
+<li>Supply Chain: Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan. [KB-11]</li>
+</ul>
+<h2>Proof points</h2>
+<ul>
+<li>Added dark mode option in admin system settings (All users). Action: None. [KB-07]</li>
+<li>Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes (IT administrators). Action: Connect HRIS directory sync in Identity Settings. [KB-07]</li>
+<li>Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy (Office administrators). Action: None. [KB-07]</li>
+<li>Faster sign in on slow networks (Mobile users). Action: None. [KB-07]</li>
+<li>Dashboard loads 40% faster for large teams (Team admins). Action: None. [KB-07]</li>
+<li>Improved search relevance (All users). Action: None. [KB-07]</li>
+<li>Centralized audit log viewer supports filtering user sign in events, permission escalations, and configuration edits by IP address and date range (Security administrators). Action: None. [KB-07]</li>
+<li>Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles (HR administrators). Action: None. [KB-07]</li>
+<li>Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed (System administrators). Action: Set inactivity threshold in License Management. [KB-07]</li>
+<li>Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking (Facilities coordinators). Action: None. [KB-07]</li>
+<li>Added scheduled exports (Team admins). Action: None. [KB-08]</li>
+<li>Sign in now remembers device for 30 days (All users). Action: None. [KB-08]</li>
+<li>ASC 606 and IFRS 15 revenue recognition engine automates deferred revenue amortization schedules for multi-year subscription contracts (Revenue accountants). Action: None. [KB-09]</li>
+<li>Real-time cash flow forecasting dashboard models 13-week liquidity projections using open receivables, scheduled payables, and payroll commitments (Financial planners). Action: None. [KB-09]</li>
+<li>Accounts receivable dunning workflows allow customizable escalation cadences and automated payment link generation based on customer risk scores (Accounts receivable specialists). Action: None. [KB-09]</li>
+<li>General ledger journal entry bulk uploader validates balanced debit and credit totals and active account codes prior to posting (Staff accountants). Action: None. [KB-09]</li>
+<li>AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue (Support agents). Action: None. [KB-10]</li>
+<li>Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline (Support agents). Action: None. [KB-10]</li>
+<li>New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket (Support administrators). Action: Enable the Knowledge Base widget in Portal Settings. [KB-10]</li>
+<li>Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation (Support agents). Action: None. [KB-10]</li>
+<li>SLA countdown timer now pauses automatically when a ticket status is set to Awaiting Customer Response and resumes upon reply (Support agents). Action: None. [KB-10]</li>
+<li>Canned response templates support dynamic customer variables such as account tier, open order ID, and regional support hours (Support agents). Action: None. [KB-10]</li>
+<li>CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure (Support administrators). Action: Configure the CSAT delay timer in Notification Settings. [KB-10]</li>
+<li>Agent collision detection displays a live banner when two agents open or type in the same customer ticket simultaneously (Support agents). Action: None. [KB-10]</li>
+<li>Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages (Support agents). Action: None. [KB-10]</li>
+<li>Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan (Logistics coordinators). Action: None. [KB-11]</li>
+<li>Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers (Procurement specialists). Action: None. [KB-11]</li>
+<li>Purchase order discrepancy resolver highlights quantity and unit-price mismatches between ASN manifests and warehouse receiving logs (Warehouse operators). Action: None. [KB-11]</li>
+<li>Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch (Trade compliance specialists). Action: Enable HS Code Pre-Check in Compliance Settings. [KB-11]</li>
+<li>Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs (Inventory planners). Action: None. [KB-11]</li>
+<li>Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim (Warehouse operators). Action: Configure default carrier return accounts in Warehouse Settings. [KB-11]</li>
+<li>Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes (Inventory planners). Action: Review and update lead-time buffers in Inventory Rules. [KB-11]</li>
+<li>Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates (Logistics coordinators). Action: None. [KB-11]</li>
+<li>Lot traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds (Quality assurance teams). Action: None. [KB-11]</li>
+<li>Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration (Logistics coordinators). Action: Configure carrier free-time thresholds in Freight Rules. [KB-11]</li>
+<li>Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD (Procurement specialists). Action: None. [KB-11]</li>
+<li>Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map (Logistics coordinators). Action: None. [KB-11]</li>
+<li>Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers (Logistics coordinators). Action: None. [KB-11]</li>
+</ul>
+<h2>Prohibited claims</h2>
+<ul>
+<li>Do not describe items under Not yet released as available.</li>
+<li>Do not state pricing, uptime, or competitor comparisons. No verified facts are available for them.</li>
+</ul></body></html>

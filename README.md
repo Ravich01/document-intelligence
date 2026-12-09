@@ -65,6 +65,10 @@ Status is `PENDING_HUMAN_APPROVAL` only when no gaps remain. Otherwise it is `NE
 
 ## Refresh
 
+```bash
+python src/refresh_outputs.py
+```
+
 A Claude Code `PostToolUse` hook in `.claude/settings.json` runs `python src/refresh_outputs.py` after file edits. The script fingerprints `samples/` and rebuilds only when it changed. It rebuilds both the release-notes outputs and the demo inputs. Edits made outside Claude need `python src/refresh_outputs.py`.
 
 Caution: the offline rebuild replaces the live pipeline's drafts for the same input names. Previous versions are kept under `drafts/previous/`, but run the live pipeline again if you want its drafts to be current.
@@ -84,16 +88,32 @@ python rag/retriever.py "sign in to Northwind App"
 
 ## Update draftbase from samples (no API key)
 ```bash
-python src/refresh_outputs.py --force  # rebuild all of draftbase/ from samples/
-python src/refresh_outputs.py          # rebuild only if samples/ changed since the last run
+python src/refresh_outputs.py          # Refresh draftbase from local samples
+python src/refresh_outputs.py --force  # Force a complete rebuild
 ```
 The first command rebuilds the release-notes outputs (KB topic, PMM suite, product facts) and every demo input. Inputs whose files are missing are skipped and listed under `skipped_inputs` in `draftbase/run-summary.json`.
+
+Use `python src/refresh_outputs.py` to refresh `draftbase/` only when local files in `samples/` have changed. Use `python src/refresh_outputs.py --force` to rebuild all KB and PMM outputs regardless of the last refresh state.
+
+Refreshes preserve existing Markdown in `draftbase/` and add new entries from `samples/`; they do not automatically remove old content. To keep an old entry but prevent it from being re-added as active content, wrap it in an HTML comment (`<!-- ... -->`) in the generated Markdown. Superseded snapshots are also kept under `drafts/previous/`.
+
+## Generate initial PDF and HTML deliverables
+```bash
+python src/export_initial_deliverables.py
+```
+This command exports every KB `draft-final.md` from `draftbase/KB/` into `initialdeliverables/KB/<module>/`. It exports only these five PMM Markdown deliverables from `draftbase/PMM/`: Positioning + Messaging House, Buyer’s Guide, Sales One-Pager / Datasheet, Competitive Battlecard, and Launch Solutions Brief. It writes PDF and HTML files and maintains `samples/draftbase-entry.json` for sample-to-draftbase history and `draftbase/initialdeliverables-entry.json` for draftbase-to-initialdeliverables history.
 
 ## Run the live pipeline on the Confluence inputs (needs ANTHROPIC_API_KEY)
 ```bash
 python src/run_live.py
 ```
 This runs the Claude agents on the five Confluence inputs and arranges each result into `draftbase/KB/<name>/` with the layout above. It takes several minutes and uses API tokens. It does not build PMM documents. For a single input, `python src/run_pipeline.py --source <file> --query "<query>" --out <folder>` writes a flat folder and does not use the `draftbase/` layout.
+
+## Fetch Confluence folder inputs (needs ATLASSIAN_EMAIL and ATLASSIAN_API_TOKEN)
+```bash
+python src/confluence_fetch.py --url "https://ravi-chandran-iyer.atlassian.net/wiki/spaces/ProductInp/folder/163881" --refresh
+```
+This command fetches module pages from the Confluence folder, routes them to the matching team folders under `samples/`, and rebuilds `draftbase/`. The `--refresh` option runs `python src/refresh_outputs.py --force` after the fetched inputs are saved.
 
 ## Run the offline demo (no API key needed)
 ```bash

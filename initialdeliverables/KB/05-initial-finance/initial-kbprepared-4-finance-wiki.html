@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><title>kbprepared-4-finance-wiki</title><style>
+@page { size: A4; margin: 18mm; }
+body { font-family: Arial, sans-serif; color: #202124; line-height: 1.45; }
+h1, h2, h3 { color: #17365d; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #b8b8b8; padding: 6px; text-align: left; }
+code { background: #f2f2f2; padding: 1px 3px; }
+</style></head><body><h1>Review Northwind Finance invoice reconciliation</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Overview</h2>
+<p>Use the reconciliation queue to compare approved purchase orders, goods receipt notes, and vendor invoices for a billing period.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>Select a billing period and filter the reconciliation queue for Unmatched records.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>
+<p>Open Finance &gt; Accounts Payable &gt; Reconciliation Queue.</p>
+</li>
+<li>
+<p>Filter by Unmatched and select the billing period.</p>
+</li>
+<li>
+<p>Compare the approved purchase order, Goods Receipt Note, and Vendor Invoice for the selected period.</p>
+</li>
+<li>
+<p>Apply the variance rule: up to 2% or $50 (whichever is lower) is auto-approved; variances above $50 require Finance_Controller approval.</p>
+</li>
+<li>
+<p>Export the final reconciliation audit log as CSV or PDF.</p>
+</li>
+</ol>
+<h2>Example</h2>
+<p>Export the final audit log as CSV or PDF after reviewing the reconciliation results.</p>
+<h2>Troubleshooting</h2>
+<p>A variance above $50 requires manual review and approval by a user with the Finance_Controller role.</p></body></html>

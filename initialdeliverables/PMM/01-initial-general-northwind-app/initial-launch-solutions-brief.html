@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Launch Solutions Brief</title><style>
+@page { size: A4; margin: 18mm; }
+body { font-family: Arial, sans-serif; color: #202124; line-height: 1.45; }
+h1, h2, h3 { color: #17365d; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #b8b8b8; padding: 6px; text-align: left; }
+code { background: #f2f2f2; padding: 1px 3px; }
+</style></head><body><h1>Northwind App 26.12: launch brief</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Summary</h2>
+<p>Northwind App 26.12 released changes for five modules. This brief lists what changes, required actions, and known issues. [KB-07] [KB-08] [KB-09] [KB-10] [KB-11]</p>
+<h2>What is changing</h2>
+<ul>
+<li>Admin Staff: 10 new or improved items and 4 fixed items. [KB-07]</li>
+<li>Retail: 2 new or improved items and 2 fixed items. [KB-08]</li>
+<li>Finance: 4 new or improved items and 2 fixed items. [KB-09]</li>
+<li>Customer Support: 9 new or improved items and 3 fixed items. [KB-10]</li>
+<li>Supply Chain: 13 new or improved items and 4 fixed items. [KB-11]</li>
+</ul>
+<h2>Actions required</h2>
+<ul>
+<li>Connect HRIS directory sync in Identity Settings (Admin Staff). [KB-07]</li>
+<li>Set inactivity threshold in License Management (Admin Staff). [KB-07]</li>
+<li>Check notification settings after update (Admin Staff). [KB-07]</li>
+<li>Migrate to v2 export endpoint before upgrading (Retail). [KB-08]</li>
+<li>Enable Ship-to-Home Routing in Store Fulfillment Settings (Retail). [KB-08]</li>
+<li>Enable the Knowledge Base widget in Portal Settings (Customer Support). [KB-10]</li>
+<li>Configure the CSAT delay timer in Notification Settings (Customer Support). [KB-10]</li>
+<li>Enable HS Code Pre-Check in Compliance Settings (Supply Chain). [KB-11]</li>
+<li>Configure default carrier return accounts in Warehouse Settings (Supply Chain). [KB-11]</li>
+<li>Review and update lead-time buffers in Inventory Rules (Supply Chain). [KB-11]</li>
+<li>Configure carrier free-time thresholds in Freight Rules (Supply Chain). [KB-11]</li>
+</ul>
+<h2>Known issues</h2>
+<ul>
+<li>Known issue: Notifications may arrive up to 5 minutes late on Android (Android users). Action: Check notification settings after update. [KB-07]</li>
+<li>Known issue: Audit trail export may truncate user approval timestamps for journal entries exceeding 200 line items (Finance administrators). Action: None. [KB-09]</li>
+<li>Known issue: Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations (Inventory planners). Action: None. [KB-11]</li>
+</ul>
+<h2>Not yet released</h2>
+<p>Do not publish these items until they are released. Source: product team review and draft files.</p>
+<ul>
+<li>Added dark mode option in Settings (Admin Staff, In draft, consoliddraft.html). Not for publication.</li>
+<li>Added role-based access control (RBAC) policy templates allowing administrators to clone permission sets across regional departments in one click (Admin Staff, In draft, consoliddraft.html). Not for publication.</li>
+<li>Fixed crash when exporting empty reports (Admin Staff, In draft, consoliddraft.html). Not for publication.</li>
+<li>Omnichannel buy-online-pickup-in-store (BOPIS) orchestration reserves local store inventory in real time and sends automated SMS pickup QR codes to shoppers (Retail, In draft, consoliddraft.html). Not for publication.</li>
+<li>Added mobile point-of-sale (mPOS) contactless tap-to-pay checkout so floor staff can process split-tender payments anywhere in the store (Retail, In draft, consoliddraft.html). Not for publication.</li>
+<li>Dynamic markdown optimizer recommends automated clearance price tiers based on sell-through velocity, seasonal end dates, and regional stock levels (Retail, In draft, consoliddraft.html). Not for publication.</li>
+<li>Loyalty rewards engine now applies tiered birthday multipliers and instant point redemptions across both e-commerce carts and in-store registers (Retail, In draft, consoliddraft.html). Not for publication.</li>
+<li>Planogram compliance scanner compares shelf photos against store-specific merchandising layouts to highlight missing facings and misplaced price tags (Retail, In draft, consoliddraft.html). Not for publication.</li>
+<li>End-of-day register reconciliation report groups cash drawer variances, gift card activations, and voided transactions by cashier shift (Retail, In draft, consoliddraft.html). Not for publication.</li>
+<li>Fixed an issue where promotional buy-one-get-one (BOGO) discounts failed to recalculate when a shopper removed an eligible item at checkout (Retail, In draft, consoliddraft.html). Not for publication.</li>
+<li>Resolved barcode scanner timeouts when reading damaged or low-contrast GS1-128 labels on apparel hangtags (Retail, In draft, consoliddraft.html). Not for publication.</li>
+<li>Fixed offline POS queue sync conflicts that duplicated loyalty point accruals after temporary store Wi-Fi outages (Retail, In draft, consoliddraft.html). Not for publication.</li>
+<li>Automated three-way invoice matching reconciles purchase orders, goods receipt notes, and vendor invoices before releasing payment approvals (Finance, In draft, consoliddraft.html). Not for publication.</li>
+<li>Added multi-currency bank feed synchronization with automated daily FX rate lock-ins for intercompany settlements (Finance, In draft, consoliddraft.html). Not for publication.</li>
+<li>Corporate credit card expense auto-categorization maps merchant category codes directly to general ledger cost centers and flags policy violations (Finance, In draft, consoliddraft.html). Not for publication.</li>
+<li>Tax calculation engine updated to support automated e-invoicing schema validation and withholding tax rules across 18 additional jurisdictions (Finance, In draft, consoliddraft.html). Not for publication.</li>
+<li>Fixed asset depreciation calculator supports mid-quarter convention adjustments and automated disposal gain/loss journal postings (Finance, In draft, consoliddraft.html). Not for publication.</li>
+<li>Fixed an issue where partial customer credit memos failed to reduce open invoice balances on aged receivables summary reports (Finance, In draft, consoliddraft.html). Not for publication.</li>
+<li>Resolved unrealized foreign exchange gain/loss miscalculations when revaluing multi-currency vendor accruals at period end (Finance, In draft, consoliddraft.html). Not for publication.</li>
+<li>Resolved intercompany elimination entries failing to auto-balance when subsidiary entities used differing fiscal year-end calendars (Finance, In draft, consoliddraft.html). Not for publication.</li>
+<li>Dynamic port congestion rerouting suggests alternate maritime ports and inland rail hubs when vessel dwell times exceed 72 hours (Supply Chain, In draft, consoliddraft.html). Not for publication.</li>
+<li>Added multi-tier supplier risk heatmaps tracking geopolitical alerts, weather disruptions, and single-source component dependencies (Supply Chain, In draft, consoliddraft.html). Not for publication.</li>
+<li>Cycle count variance workflows allow warehouse supervisors to approve or recount bin discrepancies directly from handheld RF scanners (Supply Chain, In draft, consoliddraft.html). Not for publication.</li>
+<li>Cold-chain telemetry logs display temperature excursion timestamps alongside carrier handover checkpoints (Supply Chain, In draft, consoliddraft.html). Not for publication.</li>
+<li>Dock door appointment scheduler automatically adjusts unloading slot durations based on pallet count and hazardous material flags (Supply Chain, In draft, consoliddraft.html). Not for publication.</li>
+<li>Webhook payloads for ERP inventory syncs now include warehouse zone codes and batch expiration dates (Supply Chain, In draft, consoliddraft.html). Not for publication.</li>
+<li>Fixed an issue where cross-docking transfer orders failed to generate pick tickets when inbound containers arrived ahead of schedule (Supply Chain, In draft, consoliddraft.html). Not for publication.</li>
+<li>Resolved timeout errors when exporting quarterly supplier on-time-in-full (OTIF) audit logs exceeding 50,000 rows (Supply Chain, In draft, consoliddraft.html). Not for publication.</li>
+</ul>
+<h2>Enablement and readiness</h2>
+<ul>
+<li>Launch date, approvers, and channels: [MISSING INFO - NEED HUMAN]</li>
+<li>Sales and support enablement materials: [MISSING INFO - NEED HUMAN]</li>
+</ul></body></html>

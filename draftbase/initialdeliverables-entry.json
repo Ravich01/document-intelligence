@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "KB",
+      "source": "draftbase/KB/admin-sso-configuration/draft-final.md",
+      "title": "initial-admin-sso-configuration",
+      "module": "06-initial-admin-center",
+      "html": "initialdeliverables/KB/06-initial-admin-center/initial-admin-sso-configuration.html",
+      "pdf": "initialdeliverables/KB/06-initial-admin-center/initial-admin-sso-configuration.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "KB",
+      "source": "draftbase/KB/customer-support-ticket-escalation/draft-final.md",
+      "title": "initial-customer-support-ticket-escalation",
+      "module": "02-initial-customer-support",
+      "html": "initialdeliverables/KB/02-initial-customer-support/initial-customer-support-ticket-escalation.html",
+      "pdf": "initialdeliverables/KB/02-initial-customer-support/initial-customer-support-ticket-escalation.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "KB",
+      "source": "draftbase/KB/finance-month-end-reconciliation/draft-final.md",
+      "title": "initial-finance-month-end-reconciliation",
+      "module": "05-initial-finance",
+      "html": "initialdeliverables/KB/05-initial-finance/initial-finance-month-end-reconciliation.html",
+      "pdf": "initialdeliverables/KB/05-initial-finance/initial-finance-month-end-reconciliation.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "KB",
+      "source": "draftbase/KB/general-kb-inputs/draft-final.md",
+      "title": "initial-general-kb-inputs",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/KB/01-initial-general-northwind-app/initial-general-kb-inputs.html",
+      "pdf": "initialdeliverables/KB/01-initial-general-northwind-app/initial-general-kb-inputs.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "KB",
+      "source": "draftbase/KB/kbprepared-1-customer-support-wiki/draft-final.md",
+      "title": "initial-kbprepared-1-customer-support-wiki",
+      "module": "02-initial-customer-support",
+      "html": "initialdeliverables/KB/02-initial-customer-support/initial-kbprepared-1-customer-support-wiki.html",
+      "pdf": "initialdeliverables/KB/02-initial-customer-support/initial-kbprepared-1-customer-support-wiki.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "KB",
+      "source": "draftbase/KB/kbprepared-2-supply-chain-transcript/draft-final.md",
+      "title": "initial-kbprepared-2-supply-chain-transcript",
+      "module": "03-initial-supply-chain",
+      "html": "initialdeliverables/KB/03-initial-supply-chain/initial-kbprepared-2-supply-chain-transcript.html",
+      "pdf": "initialdeliverables/KB/03-initial-supply-chain/initial-kbprepared-2-supply-chain-transcript.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "KB",
+      "source": "draftbase/KB/kbprepared-2-wiki/draft-final.md",
+      "title": "initial-kbprepared-2-wiki",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/KB/01-initial-general-northwind-app/initial-kbprepared-2-wiki.html",
+      "pdf": "initialdeliverables/KB/01-initial-general-northwind-app/initial-kbprepared-2-wiki.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "KB",
+      "source": "draftbase/KB/kbprepared-3-retail-marketing/draft-final.md",
+      "title": "initial-kbprepared-3-retail-marketing",
+      "module": "04-initial-retail-pos-sync",
+      "html": "initialdeliverables/KB/04-initial-retail-pos-sync/initial-kbprepared-3-retail-marketing.html",
+      "pdf": "initialdeliverables/KB/04-initial-retail-pos-sync/initial-kbprepared-3-retail-marketing.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "KB",
+      "source": "draftbase/KB/kbprepared-4-finance-wiki/draft-final.md",
+      "title": "initial-kbprepared-4-finance-wiki",
+      "module": "05-initial-finance",
+      "html": "initialdeliverables/KB/05-initial-finance/initial-kbprepared-4-finance-wiki.html",
+      "pdf": "initialdeliverables/KB/05-initial-finance/initial-kbprepared-4-finance-wiki.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "KB",
+      "source": "draftbase/KB/kbprepared-5-admin-transcript/draft-final.md",
+      "title": "initial-kbprepared-5-admin-transcript",
+      "module": "06-initial-admin-center",
+      "html": "initialdeliverables/KB/06-initial-admin-center/initial-kbprepared-5-admin-transcript.html",
+      "pdf": "initialdeliverables/KB/06-initial-admin-center/initial-kbprepared-5-admin-transcript.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "KB",
+      "source": "draftbase/KB/pmm-transcripts/draft-final.md",
+      "title": "initial-pmm-transcripts",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/KB/01-initial-general-northwind-app/initial-pmm-transcripts.html",
+      "pdf": "initialdeliverables/KB/01-initial-general-northwind-app/initial-pmm-transcripts.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "KB",
+      "source": "draftbase/KB/retail-pos-sync-marketing/draft-final.md",
+      "title": "initial-retail-pos-sync-marketing",
+      "module": "04-initial-retail-pos-sync",
+      "html": "initialdeliverables/KB/04-initial-retail-pos-sync/initial-retail-pos-sync-marketing.html",
+      "pdf": "initialdeliverables/KB/04-initial-retail-pos-sync/initial-retail-pos-sync-marketing.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "KB",
+      "source": "draftbase/KB/supply-chain-low-stock-reorder/draft-final.md",
+      "title": "initial-supply-chain-low-stock-reorder",
+      "module": "03-initial-supply-chain",
+      "html": "initialdeliverables/KB/03-initial-supply-chain/initial-supply-chain-low-stock-reorder.html",
+      "pdf": "initialdeliverables/KB/03-initial-supply-chain/initial-supply-chain-low-stock-reorder.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/admin-sso-configuration/draft-final.md",
+      "title": "initial-admin-sso-configuration",
+      "module": "06-initial-admin-center",
+      "html": "initialdeliverables/PMM/06-initial-admin-center/initial-admin-sso-configuration.html",
+      "pdf": "initialdeliverables/PMM/06-initial-admin-center/initial-admin-sso-configuration.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/customer-support-ticket-escalation/draft-final.md",
+      "title": "initial-customer-support-ticket-escalation",
+      "module": "02-initial-customer-support",
+      "html": "initialdeliverables/PMM/02-initial-customer-support/initial-customer-support-ticket-escalation.html",
+      "pdf": "initialdeliverables/PMM/02-initial-customer-support/initial-customer-support-ticket-escalation.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/finance-month-end-reconciliation/draft-final.md",
+      "title": "initial-finance-month-end-reconciliation",
+      "module": "05-initial-finance",
+      "html": "initialdeliverables/PMM/05-initial-finance/initial-finance-month-end-reconciliation.html",
+      "pdf": "initialdeliverables/PMM/05-initial-finance/initial-finance-month-end-reconciliation.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/general-kb-inputs/draft-final.md",
+      "title": "initial-general-kb-inputs",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-general-kb-inputs.html",
+      "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-general-kb-inputs.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/pmm-transcripts/draft-final.md",
+      "title": "initial-pmm-transcripts",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-pmm-transcripts.html",
+      "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-pmm-transcripts.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/pmmprepared-1-customer-support-wiki/draft-final.md",
+      "title": "initial-pmmprepared-1-customer-support-wiki",
+      "module": "02-initial-customer-support",
+      "html": "initialdeliverables/PMM/02-initial-customer-support/initial-pmmprepared-1-customer-support-wiki.html",
+      "pdf": "initialdeliverables/PMM/02-initial-customer-support/initial-pmmprepared-1-customer-support-wiki.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/pmmprepared-2-supply-chain-transcript/draft-final.md",
+      "title": "initial-pmmprepared-2-supply-chain-transcript",
+      "module": "03-initial-supply-chain",
+      "html": "initialdeliverables/PMM/03-initial-supply-chain/initial-pmmprepared-2-supply-chain-transcript.html",
+      "pdf": "initialdeliverables/PMM/03-initial-supply-chain/initial-pmmprepared-2-supply-chain-transcript.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/pmmprepared-2-wiki/draft-final.md",
+      "title": "initial-pmmprepared-2-wiki",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-pmmprepared-2-wiki.html",
+      "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-pmmprepared-2-wiki.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/pmmprepared-3-retail-marketing/draft-final.md",
+      "title": "initial-pmmprepared-3-retail-marketing",
+      "module": "04-initial-retail-pos-sync",
+      "html": "initialdeliverables/PMM/04-initial-retail-pos-sync/initial-pmmprepared-3-retail-marketing.html",
+      "pdf": "initialdeliverables/PMM/04-initial-retail-pos-sync/initial-pmmprepared-3-retail-marketing.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/pmmprepared-4-finance-wiki/draft-final.md",
+      "title": "initial-pmmprepared-4-finance-wiki",
+      "module": "05-initial-finance",
+      "html": "initialdeliverables/PMM/05-initial-finance/initial-pmmprepared-4-finance-wiki.html",
+      "pdf": "initialdeliverables/PMM/05-initial-finance/initial-pmmprepared-4-finance-wiki.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/pmmprepared-5-admin-transcript/draft-final.md",
+      "title": "initial-pmmprepared-5-admin-transcript",
+      "module": "06-initial-admin-center",
+      "html": "initialdeliverables/PMM/06-initial-admin-center/initial-pmmprepared-5-admin-transcript.html",
+      "pdf": "initialdeliverables/PMM/06-initial-admin-center/initial-pmmprepared-5-admin-transcript.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/retail-pos-sync-marketing/draft-final.md",
+      "title": "initial-retail-pos-sync-marketing",
+      "module": "04-initial-retail-pos-sync",
+      "html": "initialdeliverables/PMM/04-initial-retail-pos-sync/initial-retail-pos-sync-marketing.html",
+      "pdf": "initialdeliverables/PMM/04-initial-retail-pos-sync/initial-retail-pos-sync-marketing.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/supply-chain-low-stock-reorder/draft-final.md",
+      "title": "initial-supply-chain-low-stock-reorder",
+      "module": "03-initial-supply-chain",
+      "html": "initialdeliverables/PMM/03-initial-supply-chain/initial-supply-chain-low-stock-reorder.html",
+      "pdf": "initialdeliverables/PMM/03-initial-supply-chain/initial-supply-chain-low-stock-reorder.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/01-positioning-messaging-house.md",
+      "title": "initial-01-positioning-messaging-house",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-01-positioning-messaging-house.html",
+      "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-01-positioning-messaging-house.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/02-buyers-guide.md",
+      "title": "initial-02-buyers-guide",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-02-buyers-guide.html",
+      "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-02-buyers-guide.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/03-sales-datasheet.md",
+      "title": "initial-03-sales-datasheet",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-03-sales-datasheet.html",
+      "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-03-sales-datasheet.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/04-competitive-battlecard.md",
+      "title": "initial-04-competitive-battlecard",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-04-competitive-battlecard.html",
+      "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-04-competitive-battlecard.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/05-launch-brief.md",
+      "title": "initial-05-launch-brief",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-05-launch-brief.html",
+      "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-05-launch-brief.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/gtm-plan.md",
+      "title": "initial-gtm-plan",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-gtm-plan.html",
+      "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-gtm-plan.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/markstyleguide.md",
+      "title": "initial-markstyleguide",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-markstyleguide.html",
+      "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-markstyleguide.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:01:29.001478+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/sample-6-pmm-case-study.md",
+      "title": "initial-sample-6-pmm-case-study",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-sample-6-pmm-case-study.html",
+      "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-sample-6-pmm-case-study.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "KB",
+      "source": "draftbase/KB/consolidcomplete/draft-final.md",
+      "title": "initial-consolidcomplete",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/KB/01-initial-general-northwind-app/initial-consolidcomplete.html",
+      "pdf": "initialdeliverables/KB/01-initial-general-northwind-app/initial-consolidcomplete.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/01-positioning-messaging-house.md",
+      "title": "initial-Positioning + Messaging House",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-positioning-messaging-house.html",
+      "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-positioning-messaging-house.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/02-buyers-guide.md",
+      "title": "initial-Buyer's Guide",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-buyer-s-guide.html",
+      "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-buyer-s-guide.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/03-sales-datasheet.md",
+      "title": "initial-Sales One-Pager Datasheet",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-sales-one-pager-datasheet.html",
+      "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-sales-one-pager-datasheet.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/04-competitive-battlecard.md",
+      "title": "initial-Competitive Battlecard",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-competitive-battlecard.html",
+      "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-competitive-battlecard.pdf"
+    },
+    {
+      "timestamp": "2026-12-09T10:06:54.513132+00:00",
+      "area": "PMM",
+      "source": "draftbase/PMM/05-launch-brief.md",
+      "title": "initial-Launch Solutions Brief",
+      "module": "01-initial-general-northwind-app",
+      "html": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-launch-solutions-brief.html",
+      "pdf": "initialdeliverables/PMM/01-initial-general-northwind-app/initial-launch-solutions-brief.pdf"
+    }
+  ]
+}

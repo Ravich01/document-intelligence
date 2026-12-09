@@ -24,7 +24,7 @@ sys.path.insert(0, str(REPO / "mcp-server"))
 sys.path.insert(0, str(REPO / "src"))
 
 from dita import md_to_dita  # noqa: E402
-from outputs import archive_previous  # noqa: E402
+from outputs import additive_update, archive_previous  # noqa: E402
 from validate_core import validate_dita_text  # noqa: E402
 from validator import pmm_review  # noqa: E402
 
@@ -182,14 +182,39 @@ def sync_product_facts(released: list[dict]) -> bool:
     marker = f"<!-- {_chunk(MODULES[0])} -->"
     if marker not in text:
         raise ValueError(f"{FACTS} has no {marker} marker")
-    new_text = text[: text.index(marker)] + facts_block(released)
+    generated = facts_block(released)
+    new_text = _merge_fact_chunks(text, generated, marker)
     if new_text == text:
         return False
     FACTS.write_text(new_text, encoding="utf-8")
     mirror = DRAFTBASE / "product-facts.md"
     if mirror.exists():
-        mirror.write_text(new_text, encoding="utf-8")
+        mirror_text = mirror.read_text(encoding="utf-8")
+        mirror.write_text(_merge_fact_chunks(mirror_text, generated, marker), encoding="utf-8")
     return True
+
+
+def _merge_fact_chunks(current: str, generated: str, first_marker: str) -> str:
+    """Append new fact lines to their existing KB chunk without dropping prior facts."""
+    current_prefix = current[: current.index(first_marker)]
+    marker_re = re.compile(r"(?m)^<!-- (KB-\d+) -->\s*$")
+
+    def chunks(text: str) -> dict[str, str]:
+        matches = list(marker_re.finditer(text))
+        result = {}
+        for index, match in enumerate(matches):
+            end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+            result[match.group(1)] = text[match.start():end].strip()
+        return result
+
+    old_chunks = chunks(current[current.index(first_marker):])
+    new_chunks = chunks(generated[generated.index(first_marker):])
+    merged = dict(old_chunks)
+    for chunk_id, new_chunk in new_chunks.items():
+        merged[chunk_id] = additive_update(merged.get(chunk_id, ""), new_chunk).strip()
+    ordered_ids = list(old_chunks)
+    ordered_ids.extend(chunk_id for chunk_id in new_chunks if chunk_id not in old_chunks)
+    return current_prefix + "\n\n".join(merged[chunk_id] for chunk_id in ordered_ids).rstrip() + "\n"
 
 
 # ---------------------------------------------------------------- KB release-notes topic
@@ -221,7 +246,14 @@ def kb_markdown(released: list[dict]) -> str:
 def build_kb(released: list[dict]) -> dict:
     out = KB_OUT / "consolidcomplete"
     draft_v2 = kb_markdown(released)
+    drafts_dir = out / "drafts"
+    draft_v2_path = drafts_dir / "draft-v2.md"
+    if draft_v2_path.exists():
+        draft_v2 = additive_update(draft_v2_path.read_text(encoding="utf-8"), draft_v2)
     final_md = re.sub(r"\s*\[KB-\d+\]", "", draft_v2)
+    final_path = out / "draft-final.md"
+    if final_path.exists():
+        final_md = additive_update(final_path.read_text(encoding="utf-8"), final_md)
     final_dita = md_to_dita(final_md)
     dita_check = validate_dita_text(final_dita)
     # Review the cited draft: the claim check needs the [KB-NN] citations that the final file strips.
@@ -232,10 +264,14 @@ def build_kb(released: list[dict]) -> dict:
     raw = "\n".join(
         f"{item['module']} | {item['section']} | {item['text']} | {item['action']}" for item in released
     )
+    raw_path = drafts_dir / "draft-v1.md"
+    if raw_path.exists():
+        raw = additive_update(raw_path.read_text(encoding="utf-8"), raw)
     archive_previous(out, final_md)
-    (out / "drafts").mkdir(parents=True, exist_ok=True)
-    (out / "drafts" / "draft-v1.md").write_text(raw + "\n", encoding="utf-8")
-    (out / "drafts" / "draft-v2.md").write_text(draft_v2, encoding="utf-8")
+    drafts_dir.mkdir(parents=True, exist_ok=True)
+    raw_text = raw.rstrip() + "\n"
+    (drafts_dir / "draft-v1.md").write_text(raw_text, encoding="utf-8")
+    (drafts_dir / "draft-v2.md").write_text(draft_v2, encoding="utf-8")
     (out / "draft-final.md").write_text(final_md, encoding="utf-8")
     (out / "draft-final.dita").write_text(final_dita, encoding="utf-8")
     report = {
@@ -385,8 +421,11 @@ def build_pmm(released: list[dict], pending: list[dict]) -> dict:
     documents = {}
     for builder in (_pmm_positioning, _pmm_buyers_guide, _pmm_datasheet, _pmm_battlecard, _pmm_launch_brief):
         doc_type, filename, text, sections = builder(released, pending)
+        path = PMM_OUT / filename
+        if path.exists():
+            text = additive_update(path.read_text(encoding="utf-8"), text)
         review = pmm_review(text, sections, FACTS)
-        (PMM_OUT / filename).write_text(text, encoding="utf-8")
+        path.write_text(text, encoding="utf-8")
         documents[filename] = {
             "doc_type": doc_type,
             "score": review["score"],

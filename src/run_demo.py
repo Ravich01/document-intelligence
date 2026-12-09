@@ -24,7 +24,8 @@ from validator import (  # noqa: E402
 from validate_core import check_terminology_text, load_terms  # noqa: E402
 from pmm_transform import PMM_TYPES, to_pmm  # noqa: E402
 from transforms import dedupe_sentences, rebrand  # noqa: E402
-from outputs import archive_previous, snapshot  # noqa: E402
+from outputs import additive_update, archive_previous, snapshot  # noqa: E402
+from dita import md_to_dita  # noqa: E402
 
 UPDATED = "2026-12-09"
 
@@ -432,13 +433,29 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
                 )
             kb_status = "NEEDS_HUMAN_EDIT" if gaps else "PENDING_HUMAN_APPROVAL"
             kb_final_md = _render_markdown(sample, include_citations=False)
-            kb_final_dita = _render_dita(sample, include_citations=False)
 
             kb_dir = output_dir / sample.name
+            kb_final_md = additive_update(
+                (kb_dir / "draft-final.md").read_text(encoding="utf-8")
+                if (kb_dir / "draft-final.md").exists()
+                else "",
+                kb_final_md,
+            )
+            kb_final_dita = md_to_dita(kb_final_md)
+            draft_v1_path = kb_dir / "drafts" / "draft-v1.md"
+            draft_v2_path = kb_dir / "drafts" / "draft-v2.md"
+            source_text = additive_update(
+                draft_v1_path.read_text(encoding="utf-8") if draft_v1_path.exists() else "",
+                source_text,
+            )
+            v2_text = additive_update(
+                draft_v2_path.read_text(encoding="utf-8") if draft_v2_path.exists() else "",
+                v2.read_text(encoding="utf-8"),
+            )
             archive_previous(kb_dir, kb_final_md)
             (kb_dir / "drafts").mkdir(parents=True, exist_ok=True)
             (kb_dir / "drafts" / "draft-v1.md").write_text(source_text, encoding="utf-8")
-            shutil.copy2(v2, kb_dir / "drafts" / "draft-v2.md")
+            (kb_dir / "drafts" / "draft-v2.md").write_text(v2_text, encoding="utf-8")
             (kb_dir / "draft-final.md").write_text(kb_final_md, encoding="utf-8")
             (kb_dir / sample.final_dita_name).write_text(kb_final_dita, encoding="utf-8")
             kb_report = {
@@ -467,12 +484,27 @@ def run(output_dir: Path, expected_dir: Path, pmm_dir: Path) -> list[dict]:
             pmm_draft = to_pmm(v2.read_text(encoding="utf-8"), pmm_type, UPDATED)
             pmm_final = dedupe_sentences(rebrand(pmm_draft, terms))
             pmm_before = pmm_review(source_text, pmm_sections, REPO / facts)
-            pmm_after = pmm_review(pmm_final, pmm_sections, REPO / facts)
 
             pmm_dir_sample = pmm_dir / sample.name
+            pmm_final_path = pmm_dir_sample / "draft-final.md"
+            pmm_final = additive_update(
+                pmm_final_path.read_text(encoding="utf-8") if pmm_final_path.exists() else "",
+                pmm_final,
+            )
+            pmm_after = pmm_review(pmm_final, pmm_sections, REPO / facts)
+            pmm_v1_path = pmm_dir_sample / "drafts" / "draft-v1.md"
+            pmm_v2_path = pmm_dir_sample / "drafts" / "draft-v2.md"
+            pmm_source_text = additive_update(
+                pmm_v1_path.read_text(encoding="utf-8") if pmm_v1_path.exists() else "",
+                source_text,
+            )
+            pmm_draft = additive_update(
+                pmm_v2_path.read_text(encoding="utf-8") if pmm_v2_path.exists() else "",
+                pmm_draft,
+            )
             archive_previous(pmm_dir_sample, pmm_final)
             (pmm_dir_sample / "drafts").mkdir(parents=True, exist_ok=True)
-            (pmm_dir_sample / "drafts" / "draft-v1.md").write_text(source_text, encoding="utf-8")
+            (pmm_dir_sample / "drafts" / "draft-v1.md").write_text(pmm_source_text, encoding="utf-8")
             (pmm_dir_sample / "drafts" / "draft-v2.md").write_text(pmm_draft, encoding="utf-8")
             (pmm_dir_sample / "draft-final.md").write_text(pmm_final, encoding="utf-8")
             pmm_report = {

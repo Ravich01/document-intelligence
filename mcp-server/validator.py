@@ -72,6 +72,7 @@ def _word_pattern(term: str) -> str:
 
 def _run_terminology_scan(text: str) -> list[dict]:
     """Flag retired terms (kind=term) and banned words (kind=banned) per line."""
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
     if not any(p.exists() for p in TERM_SOURCES):
         return [{"error": f"No terms file found in {KB_DIR}"}]
     rules = load_term_rows()
@@ -92,6 +93,7 @@ def _run_terminology_scan(text: str) -> list[dict]:
 
 def _run_claim_verification(text: str, kb_path: Path | None = None) -> dict:
     """Check [KB-NN] citations and high-risk facts against the cited chunks."""
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
     chunks = _load_kb_chunks(kb_path)
     cited_ids = sorted(set(re.findall(r"\[(KB-\d+)\]", text)))
     missing_kb_ids = [cid for cid in cited_ids if cid not in chunks]
@@ -121,6 +123,7 @@ def pmm_review(text: str, sections: tuple[str, ...], kb_path: Path | None = None
     Status is PENDING_HUMAN_APPROVAL only when every check passes. Any open gap
     keeps the document at NEEDS_HUMAN_EDIT and the gap lines are named in the result.
     """
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
     lines = text.splitlines()
     checks: list[dict] = []
 
@@ -227,7 +230,7 @@ def validate_draft(draft_path: str, dita_path: str = "", facts_path: str = "") -
     if not target.exists():
         return json.dumps({"error": f"Draft not found: {target}"})
 
-    text = target.read_text(encoding="utf-8")
+    text = re.sub(r"<!--.*?-->", "", target.read_text(encoding="utf-8"), flags=re.DOTALL)
     lines = text.splitlines()
 
     # 1. Structure

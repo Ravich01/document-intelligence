@@ -186,6 +186,7 @@ def validate_dita_file(path):
 def check_terminology_text(text, terms=None, banned=None):
     if terms is None or banned is None:
         terms, banned = load_terms()
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
     return {
         "old_terms_found": [o for o, _ in terms if _word_in(o, text)],
         "banned_found": [b for b in banned if _word_in(b, text)],

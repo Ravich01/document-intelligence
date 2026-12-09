@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Rebuild outputs under draftbase/ whenever anything under samples/ changes.
+"""Update outputs under draftbase/ whenever anything under samples/ changes.
 
 Safe to run often: it fingerprints samples/ and does nothing when the fingerprint is unchanged.
   python src/refresh_outputs.py          rebuild only when samples/ changed
   python src/refresh_outputs.py --force  rebuild regardless
+
+Generated Markdown is updated additively: existing content is retained and new
+entries are appended. To suppress an old entry, wrap it in an HTML comment.
 
 Builds both: the release-notes module (samples/release-notes -> KB topic, PMM suite, product facts)
 and the demo inputs in src/run_demo.py (every input with a section set). Inputs without a section set
