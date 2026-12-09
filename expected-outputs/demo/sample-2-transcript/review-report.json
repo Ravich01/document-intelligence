@@ -1,6 +1,7 @@
 {
   "sample": "sample-2-transcript",
   "source": "samples/sample-1-transcript.txt",
+  "facts_source": "samples/knowledge-base/product-facts.md",
   "retrieved_chunks": [
     "KB-01",
     "KB-02",

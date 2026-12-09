@@ -13,6 +13,7 @@ from validate_core import (  # noqa: E402
     check_terminology_file,
     validate_dita_file,
     validate_draft_file,
+    verify_claims_file,
 )
 
 mcp = FastMCP("northwind-validator")
@@ -34,6 +35,12 @@ def validate_dita(dita_path: str) -> dict:
 def check_terminology(text_path: str) -> dict:
     """List retired terms and banned words found in a text file."""
     return check_terminology_file(text_path)
+
+
+@mcp.tool()
+def verify_claims(draft_path: str, kb_path: str = "") -> dict:
+    """Check that every number, role ID, and template code in a draft is cited with [KB-NN] and appears in that chunk."""
+    return verify_claims_file(draft_path, kb_path or None)
 
 
 if __name__ == "__main__":

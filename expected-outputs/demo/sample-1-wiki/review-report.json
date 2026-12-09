@@ -1,6 +1,7 @@
 {
   "sample": "sample-1-wiki",
   "source": "samples/sample-2-wiki.md",
+  "facts_source": "samples/knowledge-base/product-facts.md",
   "retrieved_chunks": [
     "KB-01",
     "KB-02",

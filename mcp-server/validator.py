@@ -40,15 +40,28 @@ def _resolve_repo_path(file_path: str) -> Path:
     return p if p.is_absolute() else (REPO / p).resolve()
 
 
-def _load_kb_chunks() -> dict[str, dict[str, str]]:
-    """Return {'KB-02': {'id', 'content'}} from product-facts.md markers."""
-    if not KB_PATH.exists():
+def _load_kb_chunks(kb_path: Path | None = None) -> dict[str, dict[str, str]]:
+    """Load numbered chunks from comment markers or [KB-NN] section headings."""
+    source = kb_path or KB_PATH
+    if not source.exists():
         return {}
-    raw = split_kb_chunks(KB_PATH.read_text(encoding="utf-8"))
-    return {
-        f"KB-{num:02d}": {"id": f"KB-{num:02d}", "content": body.strip()}
-        for num, body in raw.items()
-    }
+    text = source.read_text(encoding="utf-8")
+    marker_chunks = split_kb_chunks(text)
+    if marker_chunks:
+        raw = {
+            f"KB-{number:02d}": content
+            for number, content in marker_chunks.items()
+        }
+    else:
+        raw = {}
+        markers = list(re.finditer(r"^##\s+\[(KB-\d+)\].*$", text, flags=re.MULTILINE))
+        for index, marker in enumerate(markers):
+            chunk_id = marker.group(1)
+            end = markers[index + 1].start() if index + 1 < len(markers) else len(text)
+            if chunk_id in raw:
+                raise ValueError(f"duplicate chunk marker {chunk_id}")
+            raw[chunk_id] = text[marker.end():end].strip()
+    return {chunk_id: {"id": chunk_id, "content": body.strip()} for chunk_id, body in raw.items()}
 
 
 def _word_pattern(term: str) -> str:
@@ -76,9 +89,9 @@ def _run_terminology_scan(text: str) -> list[dict]:
     return violations
 
 
-def _run_claim_verification(text: str) -> dict:
+def _run_claim_verification(text: str, kb_path: Path | None = None) -> dict:
     """Check [KB-NN] citations and high-risk facts against the cited chunks."""
-    chunks = _load_kb_chunks()
+    chunks = _load_kb_chunks(kb_path)
     cited_ids = sorted(set(re.findall(r"\[(KB-\d+)\]", text)))
     missing_kb_ids = [cid for cid in cited_ids if cid not in chunks]
     cited_corpus = "\n".join(chunks[cid]["content"] for cid in cited_ids if cid in chunks)
@@ -99,11 +112,12 @@ def _run_claim_verification(text: str) -> dict:
 
 
 @mcp.tool()
-def search_product_facts(query: str, top_k: int = 3) -> str:
-    """Retrieve the top matching ground-truth [KB-NN] chunks from product-facts.md."""
-    chunks = _load_kb_chunks()
+def search_product_facts(query: str, top_k: int = 3, facts_path: str = "") -> str:
+    """Retrieve matching ground-truth chunks from a local facts file."""
+    facts_path = _resolve_repo_path(facts_path) if facts_path else KB_PATH
+    chunks = _load_kb_chunks(facts_path)
     if not chunks:
-        return json.dumps({"error": f"Knowledge base not found at {KB_PATH}"})
+        return json.dumps({"error": f"Knowledge base not found or has no chunks at {facts_path}"})
 
     query_tokens = set(re.findall(r"[a-z0-9_]+", query.lower()))
     scored = []
@@ -135,19 +149,20 @@ def check_terminology(draft_path: str) -> str:
 
 
 @mcp.tool()
-def verify_claims(draft_path: str) -> str:
+def verify_claims(draft_path: str, facts_path: str = "") -> str:
     """Verify that [KB-NN] citations and high-risk facts in a draft match product-facts.md."""
     target = _resolve_repo_path(draft_path)
     if not target.exists():
         return json.dumps({"error": f"File not found: {target}"})
 
-    result = _run_claim_verification(target.read_text(encoding="utf-8"))
+    kb_path = _resolve_repo_path(facts_path) if facts_path else KB_PATH
+    result = _run_claim_verification(target.read_text(encoding="utf-8"), kb_path)
     result["file"] = str(target.relative_to(REPO))
     return json.dumps(result, indent=2)
 
 
 @mcp.tool()
-def validate_draft(draft_path: str, dita_path: str = "") -> str:
+def validate_draft(draft_path: str, dita_path: str = "", facts_path: str = "") -> str:
     """Run full deterministic pre-review (structure, terminology, claims, optional DITA XML)."""
     target = _resolve_repo_path(draft_path)
     if not target.exists():
@@ -176,7 +191,8 @@ def validate_draft(draft_path: str, dita_path: str = "") -> str:
 
     # 2. Terminology and claims
     term_violations = _run_terminology_scan(text)
-    claim_check = _run_claim_verification(text)
+    kb_path = _resolve_repo_path(facts_path) if facts_path else KB_PATH
+    claim_check = _run_claim_verification(text, kb_path)
 
     # 3. Optional DITA well-formedness
     dita_status = {"checked": False, "pass": True, "error": None}

@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-TERMS_PATH = REPO / "samples" / "knowledge-base" / "terminology.csv"
+TERMS_PATH = REPO / "samples" / "terms.csv"
 STORE_PATH = REPO / "rag" / "vector-store.json"
 
 REQUIRED_SECTIONS = ["Overview", "Prerequisites", "Steps", "Example", "Troubleshooting"]
@@ -39,12 +39,32 @@ def load_terms(path=TERMS_PATH):
     terms, banned = [], []
     with open(path, newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
-            kind = (row.get("kind") or "term").strip()
+            old = (row.get("old") or row.get("deprecated_term") or "").strip()
+            new = (row.get("new") or row.get("approved_term") or "").strip()
+            kind = (row.get("kind") or ("banned" if new == "[REMOVE]" else "term")).strip()
             if kind == "banned":
-                banned.append(row["old"].strip())
+                banned.append(old)
             else:
-                terms.append((row["old"].strip(), (row.get("new") or "").strip()))
+                terms.append((old, new))
     return terms, banned
+
+
+def load_term_rows(path=TERMS_PATH):
+    """All rows with their category and rule_note, for reporting."""
+    with open(path, newline="", encoding="utf-8") as f:
+        rules = []
+        for row in csv.DictReader(f):
+            old = (row.get("old") or row.get("deprecated_term") or "").strip()
+            new = (row.get("new") or row.get("approved_term") or "").strip()
+            kind = (row.get("kind") or ("banned" if new == "[REMOVE]" else "term")).strip()
+            rules.append({
+                "old": old,
+                "new": new,
+                "kind": kind,
+                "category": (row.get("category") or "").strip(),
+                "note": (row.get("rule_note") or "").strip(),
+            })
+        return rules
 
 
 def load_chunk_ids(store_path=STORE_PATH):
@@ -167,3 +187,90 @@ def check_terminology_text(text, terms=None, banned=None):
 
 def check_terminology_file(path):
     return check_terminology_text(Path(path).read_text(encoding="utf-8"))
+
+
+# --- Traceability: verify_claims -------------------------------------------
+# Each line of a draft that states a number, role ID, or template code must
+# carry a [KB-NN] citation, and every such token must appear in the cited chunk.
+# Chunks in product-facts.md are delimited by <!-- KB-NN --> markers.
+
+KB_PATH = REPO / "samples" / "knowledge-base" / "product-facts.md"
+KB_CITATION_RE = re.compile(r"\[KB-(\d+)\]")
+KB_MARKER_RE = re.compile(r"^<!--[ \t]*KB-(\d+)[ \t]*-->[ \t]*$", re.M)
+RAG_CITATION_RE = re.compile(r"\[C:[^\]]*\]")
+STEP_PREFIX_RE = re.compile(r"^\s*\d+\.\s+")
+ISO_DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
+ROLE_ID_RE = re.compile(r"\b[A-Z][a-z]+(?:_[A-Z][a-z]+)+\b")
+TEMPLATE_CODE_RE = re.compile(r"\b[A-Z]{2,}-\d+\b")
+NUMBER_RE = re.compile(r"(?<![\w.])\$?\d+(?:[,.]\d+)*%?(?![\w-])")
+
+
+def _token_in(token, text):
+    return re.search(rf"(?<![\w.]){re.escape(token)}(?![\w-])", text) is not None
+
+
+def split_kb_chunks(kb_text):
+    """Map chunk number -> chunk text, using <!-- KB-NN --> markers."""
+    matches = list(KB_MARKER_RE.finditer(kb_text))
+    chunks = {}
+    for i, m in enumerate(matches):
+        num = int(m.group(1))
+        if num in chunks:
+            raise ValueError(f"duplicate chunk marker KB-{num:02d}")
+        end = matches[i + 1].start() if i + 1 < len(matches) else len(kb_text)
+        chunks[num] = kb_text[m.end():end]
+    return chunks
+
+
+def extract_claims(line):
+    """Return the checkable tokens on one line: role IDs, template codes, numbers."""
+    s = KB_CITATION_RE.sub(" ", line)
+    s = RAG_CITATION_RE.sub(" ", s)
+    s = STEP_PREFIX_RE.sub("", s)
+    s = ISO_DATE_RE.sub(" ", s)
+    roles = ROLE_ID_RE.findall(s)
+    codes = TEMPLATE_CODE_RE.findall(s)
+    s = TEMPLATE_CODE_RE.sub(" ", ROLE_ID_RE.sub(" ", s))
+    return roles + codes + NUMBER_RE.findall(s)
+
+
+def verify_claims_text(text, kb_text=None):
+    if kb_text is None:
+        kb_text = KB_PATH.read_text(encoding="utf-8")
+    chunks = split_kb_chunks(kb_text)
+    findings, checked = [], 0
+    for lineno, line in enumerate(text.splitlines(), 1):
+        claims = extract_claims(line)
+        if not claims:
+            continue
+        checked += len(claims)
+        cited = [int(n) for n in KB_CITATION_RE.findall(line)]
+        if not cited:
+            findings.append({"line": lineno, "problem": "no_kb_citation", "claims": claims})
+            continue
+        unknown = [f"KB-{n:02d}" for n in cited if n not in chunks]
+        if unknown:
+            findings.append({"line": lineno, "problem": "unresolved_citation", "citations": unknown})
+            continue
+        source = "\n".join(chunks[n] for n in cited)
+        missing = [c for c in claims if not _token_in(c, source)]
+        if missing:
+            findings.append({
+                "line": lineno,
+                "problem": "claim_not_in_cited_chunk",
+                "missing": missing,
+                "citations": [f"KB-{n:02d}" for n in cited],
+            })
+    return {
+        "pass": not findings,
+        "claims_checked": checked,
+        "findings": findings,
+    }
+
+
+def verify_claims_file(draft_path, kb_path=None):
+    kb_path = Path(kb_path) if kb_path else KB_PATH
+    return verify_claims_text(
+        Path(draft_path).read_text(encoding="utf-8"),
+        kb_text=kb_path.read_text(encoding="utf-8"),
+    )

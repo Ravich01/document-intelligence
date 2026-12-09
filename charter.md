@@ -68,7 +68,7 @@ Technical writers and product teams spend excessive manual effort converting uns
 ### 3. Input Sources
 - **Unstructured Demo Transcripts:** Raw spoken walkthroughs containing timestamps, speaker labels, and conversational filler (e.g., `samples/sample-2-supply-chain-transcript.txt`).
 - **Legacy Wiki Pages & Marketing Blurbs:** Outdated internal notes and promotional copy containing deprecated branding (`AcmeCloud`), passive voice, and unresolved `[TODO]` tags (e.g., `samples/sample-1-customer-support-wiki.md`).
-- **Verified Knowledge Base (Local RAG Ground Truth):** `samples/knowledge-base/product-facts.md` and `samples/knowledge-base/terms.csv`.
+- **Verified Knowledge Base (Local RAG Ground Truth):** `samples/knowledge-base/product-facts.md` and `samples/terms.csv`.
 
 ### 4. Expected Output
 - **Structured First Draft (`outputs/draft-v1.md`):** Task-based Markdown topic grounded in `[KB-XX]` source facts.
@@ -87,3 +87,25 @@ Technical writers and product teams spend excessive manual effort converting uns
 2. **Measurable Quality Lift:** Deterministic validator score improves from initial draft (`< 85`) to final rebranded draft (`>= 90`) with zero deprecated `AcmeCloud` or banned marketing terms remaining.
 3. **Zero Hallucinated Metrics:** 100% of numeric limits, UI paths, role names, and template codes in the final output trace back to a verified `[KB-XX]` chunk in `product-facts.md`.
 4. **Reproducibility:** Any reviewer can clone the repository, run `mcp-server/validator.py`, and reproduce the demo locally.
+
+## PMM use case (added)
+
+Product marketing deliverables fall into five groups: strategy, launch, sales enablement, customer-facing, and internal. This pipeline fits the procedure-shaped ones best. Its drafting template (Overview, Prerequisites, Steps, Example, Troubleshooting) suits how-to topics and release notes. It does not suit positioning documents or battlecards, which need their own templates.
+
+| Capstone input | Pipeline output | Fit |
+|---|---|---|
+| Demo transcript | How-to topic (`draft-v1.md`), then user guide or help article | Good: the drafting skill was built for this |
+| Wiki page (internal features) | External release notes; internal launch brief | Good for release notes. A launch brief needs its own template. |
+| Marketing blurb | Rebranded text checked against the terms file | Partial: the rules catch banned words, but the output is not a datasheet or FAQ |
+| All three combined | Pre-review report: terminology, claim traceability, readiness score | Good: this is what the validator does |
+
+**Gaps:**
+- No template for positioning docs, messaging houses, or battlecards.
+- The claim check only verifies facts against `product-facts.md`. It cannot judge whether messaging is consistent across documents.
+
+**Five deliverables for the 3-slide deck, limited to what the pipeline can produce:**
+1. Release notes (PoC output): fits.
+2. User guide topic from the demo transcript: fits.
+3. Internal launch brief from the wiki: needs a new template.
+4. Battlecard: needs a new template and a competitor facts file.
+5. Sales one-pager: partial; needs a datasheet template.

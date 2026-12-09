@@ -30,62 +30,155 @@ class DemoSample:
     required_chunks: tuple[str, ...]
     title: str
     sections: tuple[tuple[str, tuple[str, ...]], ...]
+    facts_path: str = "samples/knowledge-base/product-facts.md"
+    final_markdown_name: str = "draft-final.md"
+    final_dita_name: str = "draft-final.dita"
 
 
 SAMPLES = (
     DemoSample(
-        name="sample-1-wiki",
-        source="samples/sample-2-wiki.md",
-        query="Northwind App sign in account lockout password reset project export CSV PDF",
-        required_chunks=("KB-01", "KB-02", "KB-05"),
-        title="Sign in and export a project",
+        name="sample-1-customer-support-wiki",
+        source="samples/sample-1-customer-support-wiki.md",
+        query="Northwind Support Hub Enterprise SLA ticket escalation Tier 2 ESC-99",
+        required_chunks=("KB-02",),
+        title="Escalate a Northwind Support Hub ticket",
         sections=(
             ("Overview", (
-                "Sign in to Northwind App and export a project as CSV or PDF. [KB-01] [KB-05]",
+                "An active Enterprise SLA tier is required to escalate a ticket to Tier 2 Engineering. [KB-02]",
             )),
             ("Prerequisites", (
-                "Have your work email address and password. [KB-01]",
+                "Confirm that the customer has an active Enterprise SLA tier. [KB-02]",
             )),
             ("Steps", (
-                "Open the Northwind App sign-in page, enter your work email address and password, and select Sign in. [KB-01]",
-                "If you forget your password, select Forgot password, enter your work email address, and use the reset link within 30 minutes. [KB-02]",
-                "Open the project, select Export, and choose CSV or PDF. [KB-05]",
-                "If the CSV contains more than 10,000 rows, split the export by date range. [KB-05]",
+                "Sign in to the Northwind Agent Console. [KB-02]",
+                "Open the Ticket Queue and select the red flame icon next to the target ticket ID. [KB-02]",
+                "Select Tier 2 Engineering from the escalation menu, then select Submit. [KB-02]",
+                "Send canned response template ESC-99 after submission. [KB-02]",
             )),
             ("Example", (
-                "Export a project as a CSV or PDF file. [KB-05]",
+                "Escalate an Enterprise-tier ticket and send template ESC-99. [KB-02]",
             )),
             ("Troubleshooting", (
-                "After five failed sign-in attempts, wait 15 minutes before trying again. [KB-01]",
+                "Standard and Pro tiers do not create a Tier 2 queue item when escalation is attempted. [KB-02]",
             )),
         ),
+        facts_path="samples/product-access.md",
     ),
     DemoSample(
-        name="sample-2-transcript",
-        source="samples/sample-1-transcript.txt",
-        query="Northwind App sign in two-step verification QR code password reset project export",
-        required_chunks=("KB-01", "KB-02", "KB-03", "KB-05"),
-        title="Sign in and secure your account",
+        name="sample-2-supply-chain-transcript",
+        source="samples/sample-2-supply-chain-transcript.txt",
+        query="Supply Chain low stock Warehouse Rules SKU bulk CSV 5 MB $10,000 Finance Manager",
+        required_chunks=("KB-03",),
+        title="Review Northwind Supply Chain low-stock reordering",
         sections=(
             ("Overview", (
-                "Sign in to Northwind App, enable two-step verification, and export a project. [KB-01] [KB-03] [KB-05]",
+                "Northwind Supply Chain supports per-SKU reorder thresholds and bulk CSV imports. [KB-03]",
             )),
             ("Prerequisites", (
-                "Have your work email address and password, an authenticator app, and a project to export. [KB-01] [KB-03] [KB-05]",
+                "For a bulk import, prepare a CSV with sku_id, min_qty, and supplier_code columns. [KB-03]",
             )),
             ("Steps", (
-                "Open the Northwind App sign-in page, enter your work email address and password, and select Sign in. [KB-01]",
-                "Go to Settings > Security > Two-step verification and select Turn on. Scan the QR code with an authenticator app, then enter the six-digit code. [KB-03]",
-                "If you forget your password, select Forgot password, enter your work email address, and use the reset link within 30 minutes. [KB-02]",
-                "Open the project, select Export, and choose CSV or PDF. [KB-05]",
+                "Open Inventory > Warehouse Rules and set a minimum reorder threshold for each SKU. [KB-03]",
+                "For bulk imports, upload a CSV file no larger than 5 MB with the required columns. [KB-03]",
+                "Route purchase orders above $10,000 to a Finance Manager for approval. [KB-03]",
+                "Send approved purchase orders to the configured vendor EDI endpoint. [KB-03]",
             )),
             ("Example", (
-                "Export the project as CSV or PDF. CSV exports support up to 10,000 rows. [KB-05]",
+                "A purchase order at or below $10,000 releases automatically. [KB-03]",
             )),
             ("Troubleshooting", (
-                "After five failed sign-in attempts, wait 15 minutes before trying again. [KB-01]",
+                "A bulk upload larger than 5 MB returns 413 Payload Too Large. [KB-03]",
             )),
         ),
+        facts_path="samples/product-access.md",
+    ),
+    DemoSample(
+        name="sample-3-retail-marketing",
+        source="samples/sample-3-retail-marketing.txt",
+        query="Northwind Retail POS Sync barcode scan inventory 2 seconds iOS 16 Android 13 curbside offline",
+        required_chunks=("KB-04",),
+        title="Review Northwind Retail POS Sync capabilities",
+        sections=(
+            ("Overview", (
+                "Northwind Retail POS Sync updates online inventory after barcode scans and routes curbside orders to stores with available stock. [KB-04]",
+            )),
+            ("Prerequisites", (
+                "Use an iPad running iOS 16 or later or an Android tablet running Android 13 or later. [KB-04]",
+            )),
+            ("Steps", (
+                "Scan a barcode at a brick-and-mortar register. The online storefront inventory count updates within 2 seconds. [KB-04]",
+                "Use curbside pickup routing to send online orders to the nearest store with available stock. [KB-04]",
+                "Use a supported associate device: an iPad running iOS 16 or later or an Android tablet running Android 13 or later. [KB-04]",
+                "When store Wi-Fi disconnects, the POS app queues sales transactions locally and syncs them when connectivity returns. [KB-04]",
+            )),
+            ("Example", (
+                "A barcode scan updates online storefront inventory within 2 seconds. [KB-04]",
+            )),
+            ("Troubleshooting", (
+                "When store Wi-Fi disconnects, the POS app queues sales locally and syncs them after connectivity returns. [KB-04]",
+            )),
+        ),
+        facts_path="samples/product-access.md",
+        final_markdown_name="final.md",
+        final_dita_name="final.dita",
+    ),
+    DemoSample(
+        name="sample-4-finance-reconciliation",
+        source="samples/sample-4-finance-wiki.md",
+        query="Finance month-end invoice reconciliation 2% $50 Finance_Controller CSV PDF",
+        required_chunks=("KB-05",),
+        title="Review Northwind Finance invoice reconciliation",
+        sections=(
+            ("Overview", (
+                "Use the reconciliation queue to compare approved purchase orders, goods receipt notes, and vendor invoices for a billing period. [KB-05]",
+            )),
+            ("Prerequisites", (
+                "Select a billing period and filter the reconciliation queue for Unmatched records. [KB-05]",
+            )),
+            ("Steps", (
+                "Open Finance > Accounts Payable > Reconciliation Queue. [KB-05]",
+                "Filter by Unmatched and select the billing period. [KB-05]",
+                "Compare the approved purchase order, Goods Receipt Note, and Vendor Invoice for the selected period. [KB-05]",
+                "Apply the variance rule: up to 2% or $50 (whichever is lower) is auto-approved; variances above $50 require Finance_Controller approval. [KB-05]",
+                "Export the final reconciliation audit log as CSV or PDF. [KB-05]",
+            )),
+            ("Example", (
+                "Export the final audit log as CSV or PDF after reviewing the reconciliation results. [KB-05]",
+            )),
+            ("Troubleshooting", (
+                "A variance above $50 requires manual review and approval by a user with the Finance_Controller role. [KB-05]",
+            )),
+        ),
+        facts_path="samples/product-access.md",
+    ),
+    DemoSample(
+        name="sample-5-admin-transcript",
+        source="samples/sample-5-admin-transcript.txt",
+        query="Admin Center SAML 2.0 Single Sign-On Organization Owner Metadata URL role mapping",
+        required_chunks=("KB-06",),
+        title="Configure Northwind Admin Center single sign-on",
+        sections=(
+            ("Overview", (
+                "Configure SAML single sign-on and map identity-provider groups to Northwind roles. [KB-06]",
+            )),
+            ("Prerequisites", (
+                "You need Organization Owner permissions. [KB-06]",
+            )),
+            ("Steps", (
+                "Open Settings > Security > Single Sign-On in Northwind Admin Center. [KB-06]",
+                "Paste the identity provider's SAML 2.0 Metadata URL. [KB-06]",
+                "Download the Northwind Service Provider certificate and upload it to the identity provider. [KB-06]",
+                "Test authentication with a non-admin test account before enforcing SSO organization-wide. [KB-06]",
+                "Map identity-provider groups to Support_Agent, Supply_Planner, Store_Manager, or Finance_Controller. [KB-06]",
+            )),
+            ("Example", (
+                "Test SSO with a non-admin account before enabling it for the organization. [KB-06]",
+            )),
+            ("Troubleshooting", (
+                "Role mapping changes take effect on the user's next sign-in. [KB-06]",
+            )),
+        ),
+        facts_path="samples/product-access.md",
     ),
 )
 
@@ -101,7 +194,9 @@ def _render_markdown(sample: DemoSample, include_citations: bool = True) -> str:
     lines = [f"# {sample.title}", "", "Version: 1.0", "Last updated: 2026-12-09"]
     for heading, paragraphs in sample.sections:
         lines.extend(("", f"## {heading}", ""))
-        for paragraph in paragraphs:
+        for index, paragraph in enumerate(paragraphs, start=1):
+            if heading == "Steps":
+                paragraph = f"{index}. {paragraph}"
             lines.append(re.sub(r"\s*\[KB-\d+\]", "", paragraph) if not include_citations else paragraph)
             lines.append("")
     return "\n".join(lines).rstrip() + "\n"
@@ -164,7 +259,11 @@ def run(output_dir: Path, expected_dir: Path) -> list[dict]:
         raw_path.write_text(source_text, encoding="utf-8")
         before = _tool_result(validate_draft(str(raw_path)))
 
-        retrieval = _tool_result(search_product_facts(sample.query, top_k=6))
+        retrieval = _tool_result(search_product_facts(
+            sample.query,
+            top_k=6,
+            facts_path=sample.facts_path,
+        ))
         retrieved_ids = {
             chunk["id"] for chunk in retrieval.get("matches", [])
         }
@@ -176,12 +275,16 @@ def run(output_dir: Path, expected_dir: Path) -> list[dict]:
 
         verified_path = sample_out / "draft-v2.md"
         verified_path.write_text(_render_markdown(sample), encoding="utf-8")
-        dita_path = sample_out / "draft-final.dita"
+        dita_path = sample_out / sample.final_dita_name
         dita_path.write_text(_render_dita(sample), encoding="utf-8")
 
-        after = _tool_result(validate_draft(str(verified_path), str(dita_path)))
+        after = _tool_result(validate_draft(
+            str(verified_path),
+            str(dita_path),
+            facts_path=sample.facts_path,
+        ))
         terminology = _tool_result(check_terminology(str(verified_path)))
-        claims = _tool_result(verify_claims(str(verified_path)))
+        claims = _tool_result(verify_claims(str(verified_path), facts_path=sample.facts_path))
         dita_pass = after.get("checks", {}).get("dita_xml", {}).get("pass", False)
         if (
             after.get("readiness") != "Ready"
@@ -194,7 +297,7 @@ def run(output_dir: Path, expected_dir: Path) -> list[dict]:
                 f"{json.dumps({'validation': after, 'terminology': terminology, 'claims': claims})}"
             )
 
-        final_markdown = sample_out / "draft-final.md"
+        final_markdown = sample_out / sample.final_markdown_name
         final_markdown.write_text(
             _render_markdown(sample, include_citations=False),
             encoding="utf-8",
@@ -207,6 +310,7 @@ def run(output_dir: Path, expected_dir: Path) -> list[dict]:
         report = {
             "sample": sample.name,
             "source": sample.source,
+            "facts_source": sample.facts_path,
             "retrieved_chunks": sorted(retrieved_ids),
             "before": {
                 "score": before.get("score"),
