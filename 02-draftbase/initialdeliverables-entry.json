@@ -1061,7 +1061,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "KB",
       "source": "02-draftbase/KB/draft-kb-admin/draft-admin-sso-configuration/draft-final.md",
       "title": "initial-admin-sso-configuration",
@@ -1070,7 +1070,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "KB",
       "source": "02-draftbase/KB/draft-kb-admin/draft-kbprepared-5-admin-transcript/draft-final.md",
       "title": "initial-kbprepared-5-admin-transcript",
@@ -1079,7 +1079,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "KB",
       "source": "02-draftbase/KB/draft-kb-finance/draft-finance-month-end-reconciliation/draft-final.md",
       "title": "initial-finance-month-end-reconciliation",
@@ -1088,7 +1088,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "KB",
       "source": "02-draftbase/KB/draft-kb-finance/draft-kbprepared-4-finance-wiki/draft-final.md",
       "title": "initial-kbprepared-4-finance-wiki",
@@ -1097,7 +1097,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "KB",
       "source": "02-draftbase/KB/draft-kb-finance/draft-sample-4-finance-wiki/draft-final.md",
       "title": "initial-sample-4-finance-wiki",
@@ -1106,7 +1106,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "KB",
       "source": "02-draftbase/KB/draft-kb-general/draft-consolidcomplete/draft-final.md",
       "title": "initial-consolidcomplete",
@@ -1115,7 +1115,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "KB",
       "source": "02-draftbase/KB/draft-kb-general/draft-general-kb-inputs/draft-final.md",
       "title": "initial-general-kb-inputs",
@@ -1124,7 +1124,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "KB",
       "source": "02-draftbase/KB/draft-kb-general/draft-kbprepared-2-wiki/draft-final.md",
       "title": "initial-kbprepared-2-wiki",
@@ -1133,7 +1133,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "KB",
       "source": "02-draftbase/KB/draft-kb-general/draft-pmm-transcripts/draft-final.md",
       "title": "initial-pmm-transcripts",
@@ -1142,7 +1142,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "KB",
       "source": "02-draftbase/KB/draft-kb-retail/draft-kbprepared-3-retail-marketing/draft-final.md",
       "title": "initial-kbprepared-3-retail-marketing",
@@ -1151,7 +1151,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "KB",
       "source": "02-draftbase/KB/draft-kb-retail/draft-retail-pos-sync-marketing/draft-final.md",
       "title": "initial-retail-pos-sync-marketing",
@@ -1160,7 +1160,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "KB",
       "source": "02-draftbase/KB/draft-kb-supply-chain/draft-kbprepared-2-supply-chain-transcript/draft-final.md",
       "title": "initial-kbprepared-2-supply-chain-transcript",
@@ -1169,7 +1169,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "KB",
       "source": "02-draftbase/KB/draft-kb-supply-chain/draft-supply-chain-low-stock-reorder/draft-final.md",
       "title": "initial-supply-chain-low-stock-reorder",
@@ -1178,7 +1178,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/draft-PMM-admin/draft-admin-sso-configuration/draft-final.md",
       "title": "initial-sales-one-pager-admin-sso-configuration",
@@ -1187,7 +1187,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/draft-PMM-admin/draft-pmmprepared-5-admin-transcript/draft-final.md",
       "title": "initial-sales-one-pager-pmmprepared-5-admin-transcript",
@@ -1196,7 +1196,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/draft-PMM-finance/draft-finance-month-end-reconciliation/draft-final.md",
       "title": "initial-launch-brief-finance-month-end-reconciliation",
@@ -1205,7 +1205,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/draft-PMM-finance/draft-pmmprepared-4-finance-wiki/draft-final.md",
       "title": "initial-launch-brief-pmmprepared-4-finance-wiki",
@@ -1214,7 +1214,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/draft-PMM-finance/draft-sample-4-finance-wiki/draft-final.md",
       "title": "initial-launch-brief-sample-4-finance-wiki",
@@ -1223,7 +1223,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/draft-PMM-general/draft-general-kb-inputs/draft-final.md",
       "title": "initial-sales-one-pager-general-kb-inputs",
@@ -1232,7 +1232,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/draft-PMM-general/draft-pmm-transcripts/draft-final.md",
       "title": "initial-datasheet-pmm-transcripts",
@@ -1241,7 +1241,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/draft-PMM-general/draft-pmmprepared-2-wiki/draft-final.md",
       "title": "initial-launch-brief-pmmprepared-2-wiki",
@@ -1250,7 +1250,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/draft-PMM-retail/draft-pmmprepared-3-retail-marketing/draft-final.md",
       "title": "initial-datasheet-pmmprepared-3-retail-marketing",
@@ -1259,7 +1259,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/draft-PMM-retail/draft-retail-pos-sync-marketing/draft-final.md",
       "title": "initial-datasheet-retail-pos-sync-marketing",
@@ -1268,7 +1268,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/draft-PMM-supply-chain/draft-pmmprepared-2-supply-chain-transcript/draft-final.md",
       "title": "initial-sales-one-pager-pmmprepared-2-supply-chain-transcript",
@@ -1277,7 +1277,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/draft-PMM-supply-chain/draft-supply-chain-low-stock-reorder/draft-final.md",
       "title": "initial-sales-one-pager-supply-chain-low-stock-reorder",
@@ -1286,7 +1286,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/admin/buyers-guide/draft-final.md",
       "title": "initial-buyers-guide-admin",
@@ -1295,7 +1295,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/admin/competitive-battlecard/draft-final.md",
       "title": "initial-competitive-battlecard-admin",
@@ -1304,7 +1304,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/admin/launch-brief/draft-final.md",
       "title": "initial-launch-brief-admin",
@@ -1313,7 +1313,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/admin/positioning-messaging-house/draft-final.md",
       "title": "initial-positioning-messaging-house-admin",
@@ -1322,7 +1322,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/admin/sales-datasheet/draft-final.md",
       "title": "initial-sales-datasheet-admin",
@@ -1331,7 +1331,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/finance/buyers-guide/draft-final.md",
       "title": "initial-buyers-guide-finance",
@@ -1340,7 +1340,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/finance/competitive-battlecard/draft-final.md",
       "title": "initial-competitive-battlecard-finance",
@@ -1349,7 +1349,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/finance/launch-brief/draft-final.md",
       "title": "initial-launch-brief-finance",
@@ -1358,7 +1358,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/finance/positioning-messaging-house/draft-final.md",
       "title": "initial-positioning-messaging-house-finance",
@@ -1367,7 +1367,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/finance/sales-datasheet/draft-final.md",
       "title": "initial-sales-datasheet-finance",
@@ -1376,7 +1376,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/general/buyers-guide/draft-final.md",
       "title": "initial-buyers-guide-general",
@@ -1385,7 +1385,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/general/competitive-battlecard/draft-final.md",
       "title": "initial-competitive-battlecard-general",
@@ -1394,7 +1394,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/general/launch-brief/draft-final.md",
       "title": "initial-launch-brief-general",
@@ -1403,7 +1403,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/general/positioning-messaging-house/draft-final.md",
       "title": "initial-positioning-messaging-house-general",
@@ -1412,7 +1412,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/general/sales-datasheet/draft-final.md",
       "title": "initial-sales-datasheet-general",
@@ -1421,7 +1421,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/retail/buyers-guide/draft-final.md",
       "title": "initial-buyers-guide-retail",
@@ -1430,7 +1430,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/retail/competitive-battlecard/draft-final.md",
       "title": "initial-competitive-battlecard-retail",
@@ -1439,7 +1439,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/retail/launch-brief/draft-final.md",
       "title": "initial-launch-brief-retail",
@@ -1448,7 +1448,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/retail/positioning-messaging-house/draft-final.md",
       "title": "initial-positioning-messaging-house-retail",
@@ -1457,7 +1457,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/retail/sales-datasheet/draft-final.md",
       "title": "initial-sales-datasheet-retail",
@@ -1466,7 +1466,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/supply-chain/buyers-guide/draft-final.md",
       "title": "initial-buyers-guide-supply-chain",
@@ -1475,7 +1475,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/supply-chain/competitive-battlecard/draft-final.md",
       "title": "initial-competitive-battlecard-supply-chain",
@@ -1484,7 +1484,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/supply-chain/launch-brief/draft-final.md",
       "title": "initial-launch-brief-supply-chain",
@@ -1493,7 +1493,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/supply-chain/positioning-messaging-house/draft-final.md",
       "title": "initial-positioning-messaging-house-supply-chain",
@@ -1502,7 +1502,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/modules/supply-chain/sales-datasheet/draft-final.md",
       "title": "initial-sales-datasheet-supply-chain",
@@ -1511,7 +1511,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/01-positioning-messaging-house.md",
       "title": "initial-Positioning + Messaging House",
@@ -1520,7 +1520,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/02-buyers-guide.md",
       "title": "initial-Buyer's Guide",
@@ -1529,7 +1529,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/03-sales-datasheet.md",
       "title": "initial-Sales One-Pager Datasheet",
@@ -1538,7 +1538,7 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/04-competitive-battlecard.md",
       "title": "initial-Competitive Battlecard",
@@ -1547,12 +1547,147 @@
       "approved": true
     },
     {
-      "timestamp": "2026-12-09T17:40:35.196012+00:00",
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
       "area": "PMM",
       "source": "02-draftbase/PMM/05-launch-brief.md",
       "title": "initial-Launch Solutions Brief",
       "module": "01-initial-general-northwind-app",
       "html": "03-initialdeliverables/PMM/01-initial-general-northwind-app/initial-launch-solutions-brief.html",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
+      "area": "KB",
+      "source": "02-draftbase/KB/draft-kb-customer-support/draft-customer-support-ticket-escalation/draft-final.md",
+      "title": "initial-customer-support-ticket-escalation",
+      "module": "02-initial-customer-support",
+      "html": "03-initialdeliverables/KB/02-initial-customer-support/initial-customer-support-ticket-escalation.html",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
+      "area": "KB",
+      "source": "02-draftbase/KB/draft-kb-customer-support/draft-sample-1-customer-support-wiki/draft-final.md",
+      "title": "initial-sample-1-customer-support-wiki",
+      "module": "02-initial-customer-support",
+      "html": "03-initialdeliverables/KB/02-initial-customer-support/initial-sample-1-customer-support-wiki.html",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
+      "area": "PMM",
+      "source": "02-draftbase/PMM/draft-PMM-customer-support/draft-customer-support-ticket-escalation/draft-final.md",
+      "title": "initial-launch-brief-customer-support-ticket-escalation",
+      "module": "02-initial-customer-support",
+      "html": "03-initialdeliverables/PMM/02-initial-customer-support/initial-launch-brief-customer-support-ticket-escalation.html",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
+      "area": "PMM",
+      "source": "02-draftbase/PMM/draft-PMM-customer-support/draft-customer-support-v85-buyers-guide/draft-final.md",
+      "title": "initial-buyers-guide-customer-support",
+      "module": "02-initial-customer-support",
+      "html": "03-initialdeliverables/PMM/02-initial-customer-support/initial-buyers-guide-customer-support.html",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
+      "area": "PMM",
+      "source": "02-draftbase/PMM/draft-PMM-customer-support/draft-customer-support-v85-competitive-battlecard/draft-final.md",
+      "title": "initial-competitive-battlecard-customer-support",
+      "module": "02-initial-customer-support",
+      "html": "03-initialdeliverables/PMM/02-initial-customer-support/initial-competitive-battlecard-customer-support.html",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
+      "area": "PMM",
+      "source": "02-draftbase/PMM/draft-PMM-customer-support/draft-customer-support-v85-datasheet/draft-final.md",
+      "title": "initial-datasheet-customer-support",
+      "module": "02-initial-customer-support",
+      "html": "03-initialdeliverables/PMM/02-initial-customer-support/initial-datasheet-customer-support.html",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
+      "area": "PMM",
+      "source": "02-draftbase/PMM/draft-PMM-customer-support/draft-customer-support-v85-launch-brief/draft-final.md",
+      "title": "initial-launch-brief-customer-support",
+      "module": "02-initial-customer-support",
+      "html": "03-initialdeliverables/PMM/02-initial-customer-support/initial-launch-brief-customer-support.html",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
+      "area": "PMM",
+      "source": "02-draftbase/PMM/draft-PMM-customer-support/draft-customer-support-v85-positioning-messaging-house/draft-final.md",
+      "title": "initial-positioning-messaging-house-customer-support",
+      "module": "02-initial-customer-support",
+      "html": "03-initialdeliverables/PMM/02-initial-customer-support/initial-positioning-messaging-house-customer-support.html",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
+      "area": "PMM",
+      "source": "02-draftbase/PMM/draft-PMM-customer-support/draft-pmmprepared-1-customer-support-wiki/draft-final.md",
+      "title": "initial-launch-brief-pmmprepared-1-customer-support-wiki",
+      "module": "02-initial-customer-support",
+      "html": "03-initialdeliverables/PMM/02-initial-customer-support/initial-launch-brief-pmmprepared-1-customer-support-wiki.html",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
+      "area": "PMM",
+      "source": "02-draftbase/PMM/draft-PMM-customer-support/draft-sample-1-customer-support-wiki/draft-final.md",
+      "title": "initial-launch-brief-sample-1-customer-support-wiki",
+      "module": "02-initial-customer-support",
+      "html": "03-initialdeliverables/PMM/02-initial-customer-support/initial-launch-brief-sample-1-customer-support-wiki.html",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
+      "area": "PMM",
+      "source": "02-draftbase/PMM/modules/customer-support/buyers-guide/draft-final.md",
+      "title": "initial-buyers-guide-customer-support",
+      "module": "02-initial-customer-support",
+      "html": "03-initialdeliverables/PMM/02-initial-customer-support/initial-buyers-guide-customer-support.html",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
+      "area": "PMM",
+      "source": "02-draftbase/PMM/modules/customer-support/competitive-battlecard/draft-final.md",
+      "title": "initial-competitive-battlecard-customer-support",
+      "module": "02-initial-customer-support",
+      "html": "03-initialdeliverables/PMM/02-initial-customer-support/initial-competitive-battlecard-customer-support.html",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
+      "area": "PMM",
+      "source": "02-draftbase/PMM/modules/customer-support/launch-brief/draft-final.md",
+      "title": "initial-launch-brief-customer-support",
+      "module": "02-initial-customer-support",
+      "html": "03-initialdeliverables/PMM/02-initial-customer-support/initial-launch-brief-customer-support.html",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
+      "area": "PMM",
+      "source": "02-draftbase/PMM/modules/customer-support/positioning-messaging-house/draft-final.md",
+      "title": "initial-positioning-messaging-house-customer-support",
+      "module": "02-initial-customer-support",
+      "html": "03-initialdeliverables/PMM/02-initial-customer-support/initial-positioning-messaging-house-customer-support.html",
+      "approved": true
+    },
+    {
+      "timestamp": "2026-12-10T01:37:19.251075+00:00",
+      "area": "PMM",
+      "source": "02-draftbase/PMM/modules/customer-support/sales-datasheet/draft-final.md",
+      "title": "initial-sales-datasheet-customer-support",
+      "module": "02-initial-customer-support",
+      "html": "03-initialdeliverables/PMM/02-initial-customer-support/initial-sales-datasheet-customer-support.html",
       "approved": true
     }
   ]

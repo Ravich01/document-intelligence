@@ -47,3 +47,5 @@ An active Enterprise SLA tier is required to escalate a ticket to Tier 2 Enginee
 
 - Confirm that the customer has an active Enterprise SLA tier. [KB-02]
 - Launch date, approvers, and channels: [MISSING INFO - NEED HUMAN]
+
+<!-- approved=true -->

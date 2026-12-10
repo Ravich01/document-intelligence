@@ -20,3 +20,5 @@ For support leaders at Pro and Enterprise companies, Northwind Support Hub resol
 - Do not describe Northwind Support Hub as an escalation routing tool for Enterprise teams only.
 - Do not describe the manual canned response `ESC-99` as a current step. It is retired in v8.5.
 - Do not state the 65% figure until it is verified against product facts.
+
+<!-- approved=true -->

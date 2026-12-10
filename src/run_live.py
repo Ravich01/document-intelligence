@@ -29,6 +29,8 @@ INPUTS = (  # (name, input file stem, query)
      "month-end invoice reconciliation Finance Accounts Payable variance 2% $50 Finance_Controller audit log CSV PDF"),
     ("supply-chain-low-stock-reorder", "supply-chain-low-stock-reorder",
      "Supply Chain low stock reorder threshold Warehouse Rules bulk CSV 5 MB $10,000 Finance Manager EDI"),
+    ("supply-chain-wiki", "sample-2-supply-chain-wiki",
+     "Supply Chain demand sensing forecasting multi-vendor split routing spend cap ERP API sync Warehouse Rules $10,000 Finance Manager"),
     ("admin-sso-configuration", "admin-sso-configuration",
      "Admin Center SAML 2.0 single sign-on Organization Owner metadata URL role mapping Support_Agent Finance_Controller"),
     ("retail-pos-sync-marketing", "retail-pos-sync-marketing",

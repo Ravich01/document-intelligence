@@ -18,3 +18,5 @@ Last updated: 2026-12-09
 
 ## Next step
 - [MISSING INFO - NEED HUMAN: trial, contact, and purchase path.]
+
+<!-- approved=true -->

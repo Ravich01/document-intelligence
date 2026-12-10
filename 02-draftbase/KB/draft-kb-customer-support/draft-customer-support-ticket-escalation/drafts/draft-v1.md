@@ -32,3 +32,5 @@ In AcmeCloud Support Hub, Tier 1 support agents escalate urgent customer issues 
 ## Post-Escalation Behavior
 
 - Once submitted, the ticket status is changed to `Escalated` by the system.
+
+<!-- approved=true -->

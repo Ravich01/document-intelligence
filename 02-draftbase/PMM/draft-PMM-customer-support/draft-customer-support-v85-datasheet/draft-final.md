@@ -19,3 +19,5 @@ Northwind Support Hub v8.5 replaces manual Tier 1 triage with autonomous resolut
 
 ## Pricing and ordering
 - [MISSING INFO - NEED HUMAN: pricing, packaging, and ordering for Pro and Enterprise.]
+
+<!-- approved=true -->

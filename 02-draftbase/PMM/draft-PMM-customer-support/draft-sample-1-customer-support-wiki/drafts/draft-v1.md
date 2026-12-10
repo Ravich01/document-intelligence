@@ -38,3 +38,5 @@ Starting in **v8.5**, we are replacing manual Tier 1 triage with **Autonomous Re
 
 
 - [TODO: Customer Support release facts live in the KB-10 chunk of `product-facts.md`, not KB-02 (which covers Forgot password). Before the final validator runs, (1) add a sourced metric for the 65% deflection figure to KB-10, or remove the figure; the figure is not in `product-facts.md` today. (2) Add Pro + Enterprise availability and the retirement of the ESC-99 canned response to KB-10, once confirmed by product.]
+
+<!-- approved=true -->

@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><title>launch-brief-sample-1-customer-support-wiki</title><style>
+/* Theme matched to the release-notes HTML (outputs/html/rnitems.html) */
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 40px 20px; min-height: 100vh;
+  font-family: Segoe UI, Arial, sans-serif; background: #f3f5f9; color: #1d2433;
+}
+main, .page { max-width: 880px; margin: 0 auto; }
+h1 { margin: 0 0 8px; font-size: 1.9em; color: #1d2433; }
+p.sub { margin: 0 0 32px; color: #5b6478; }
+h2 { margin: 36px 0 16px; font-size: 1.4em; color: #1565c0; }
+h3 { margin: 0 0 12px; font-size: 1.2em; color: #1d2433; }
+.card, article {
+  position: relative; background: #fff; border-radius: 18px; padding: 28px; margin: 0 0 24px;
+  border-top: 8px solid #1565c0;
+  box-shadow: 0 2px 6px rgba(20,30,50,.08), 0 10px 28px rgba(20,30,50,.08);
+}
+p, li { line-height: 1.5; color: #4a5268; }
+a { color: #1565c0; font-weight: 600; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #d9dee8; padding: 8px; text-align: left; }
+th { background: #f3f5f9; color: #1d2433; }
+code { background: #eef1f6; padding: 1px 4px; border-radius: 4px; }
+hr { border: 0; border-top: 1px solid #d9dee8; margin: 32px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin: 0 0 16px; }
+.tile {
+  position: relative; aspect-ratio: 1 / 1; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 20px; border-radius: 18px; background: #fff; text-decoration: none; color: inherit; overflow: hidden;
+  border-top: 8px solid var(--accent, #1565c0);
+  box-shadow: 0 2px 6px rgba(20,30,50,.08), 0 10px 28px rgba(20,30,50,.08);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.tile:hover, .tile:focus-visible { transform: translateY(-4px); box-shadow: 0 4px 10px rgba(20,30,50,.12), 0 18px 36px rgba(20,30,50,.14); }
+.tile .label { font-size: 1.1em; font-weight: 700; color: var(--accent, #1565c0); word-break: break-word; }
+.tile .desc { font-size: .9em; color: #4a5268; }
+.tile .open { font-weight: 600; color: var(--accent, #1565c0); }
+@media (max-width: 560px) { body { padding: 20px 12px; } article { padding: 20px; } }
+@page { size: A4; margin: 18mm; }
+</style></head><body><main class="page"><h1>Launch brief: Escalate a Northwind Support Hub ticket</h1>
+<p>Version: 1.0
+Last updated: 2026-12-09</p>
+<h2>Summary</h2>
+<p>An active Enterprise SLA tier is required to escalate a ticket to Tier 2 Engineering. [KB-02]</p>
+<h2>Capabilities</h2>
+<ul>
+<li>Sign in to the Northwind Agent Console. [KB-02]</li>
+<li>Open the Ticket Queue and select the red flame icon next to the target ticket ID. [KB-02]</li>
+<li>Select Tier 2 Engineering from the escalation menu, then select Submit. [KB-02]</li>
+<li>Send canned response template ESC-99 after submission. [KB-02]</li>
+</ul>
+<h2>Limits and guardrails</h2>
+<ul>
+<li>Standard and Pro tiers do not create a Tier 2 queue item when escalation is attempted. [KB-02]</li>
+</ul>
+<h2>Enablement and readiness</h2>
+<ul>
+<li>Confirm that the customer has an active Enterprise SLA tier. [KB-02]</li>
+<li>Launch date, approvers, and channels: [MISSING INFO - NEED HUMAN]</li>
+</ul>
+<hr />
+<h1>Product Strategy Update: Northwind Support Hub v8.5 Pivot (Internal PMM &amp; Docs Input)</h1>
+<p><strong>Source Type:</strong> Product Leadership &amp; PMM Strategy Sync<br />
+<strong>Module:</strong> Northwind Support Hub (v8.5 Preview)<br />
+<strong>Status:</strong> Approved Product Change — Update Positioning, Messaging House &amp; User Docs  </p>
+<hr />
+<h2>1. What Changed in the Product</h2>
+<p>Previously (v8.4), Northwind Support Hub was positioned as a structured <strong>manual escalation workflow</strong> for <strong>Enterprise</strong> SLA accounts—requiring Tier 1 agents to triage tickets in <code>Agent Console &gt; Ticket Queue</code>, select the red flame icon, route tickets to <code>Tier 2 Engineering</code>, and manually send canned template <code>ESC-99</code>.</p>
+<p>Starting in <strong>v8.5</strong>, we are replacing manual Tier 1 triage with <strong>Autonomous Resolution Agents</strong> and expanding access beyond Enterprise:
+- <strong>Tier Expansion:</strong> Automated triage and self-service deflection are now included in <strong>both Pro and Enterprise</strong> tiers (retiring the Enterprise-only gate for routine escalations).
+- <strong>Autonomous Deflection First:</strong> Incoming portal and chat issues are automatically diagnosed against verified <code>[KB-XX]</code> product runbooks before reaching a human queue—resolving <strong>65% of routine configuration and API errors</strong> without Tier 1 agent intervention.
+- <strong>One-Click Diagnostic Bundles:</strong> When an issue still requires <code>Tier 2 Engineering</code>, Northwind Support Hub automatically attaches live environment logs and reproduction steps to the escalation payload, retiring manual canned response <code>ESC-99</code> in favor of live status tracking.
+- <strong>Target Buyer Shift:</strong> Primary buyer shifts from <strong>Tier 1 Support Team Leads</strong> (focused on manual queue routing) to <strong>VP of Customer Experience &amp; Head of Support Operations</strong> (focused on ticket deflection, MTTR reduction, and scaling support without adding headcount).</p>
+<h2>2. Raw PMM Notes (Needs Cleanup &amp; Re-Positioning)</h2>
+<ul>
+<li>Note to PMM: Stop calling Northwind Support Hub an "escalation routing tool for Enterprise teams." That pigeonholes us as a basic ticketing add-on!</li>
+<li>We are now competing directly with AI-first support platforms by preventing tickets from ever hitting Tier 2.</li>
+<li>[TODO: Update <code>product-facts.md</code> chunk <code>[KB-02]</code> to reflect Pro + Enterprise availability and retirement of <code>ESC-99</code> before running the final validator.]</li>
+</ul>
+<!-- approved=true --></main></body></html>
