@@ -87,7 +87,25 @@ def load_chunk_ids(store_path=STORE_PATH):
     return {c["id"] for c in data["chunks"]}
 
 
-def validate_draft_text(text, name="draft", chunk_ids=None, terms=None, banned=None):
+TODO_LINE_RE = re.compile(r"\[TODO:.*\]")
+
+
+def find_stale_todos(text, source_text):
+    """Return TODO notes in the draft that do not appear verbatim in the source input.
+
+    A draft can keep an old TODO after the source has been corrected (the additive
+    refresh keeps existing lines). Any TODO the source no longer states is stale.
+    """
+    stale = []
+    for line in text.splitlines():
+        for m in TODO_LINE_RE.finditer(line):
+            note = m.group(0)
+            if note not in source_text:
+                stale.append(note)
+    return stale
+
+
+def validate_draft_text(text, name="draft", chunk_ids=None, terms=None, banned=None, source_text=None):
     if terms is None or banned is None:
         terms, banned = load_terms()
     checks = []
@@ -117,6 +135,12 @@ def validate_draft_text(text, name="draft", chunk_ids=None, terms=None, banned=N
 
     gaps = text.count(MISSING_MARKER)
     add("no_open_gaps", gaps == 0, gap_markers=gaps)
+
+    if source_text is None:
+        add("no_stale_todos", True, detail="skipped: no source text given")
+    else:
+        stale = find_stale_todos(text, source_text)
+        add("no_stale_todos", not stale, stale_todos=stale)
 
     add("version_or_date_present", DATE_RE.search(text) is not None)
     add("images_have_alt_text", IMG_NO_ALT_RE.search(text) is None)
@@ -150,15 +174,17 @@ def validate_draft_text(text, name="draft", chunk_ids=None, terms=None, banned=N
     }
 
 
-def validate_draft_file(path):
+def validate_draft_file(path, source_path=None):
     path = Path(path)
     terms, banned = load_terms()
+    source_text = Path(source_path).read_text(encoding="utf-8") if source_path else None
     return validate_draft_text(
         path.read_text(encoding="utf-8"),
         name=path.name,
         chunk_ids=load_chunk_ids(),
         terms=terms,
         banned=banned,
+        source_text=source_text,
     )
 
 

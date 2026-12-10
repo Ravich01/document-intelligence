@@ -35,4 +35,6 @@ Starting in **v8.5**, we are replacing manual Tier 1 triage with **Autonomous Re
 - We are now competing directly with AI-first support platforms by preventing tickets from ever hitting Tier 2.
 - [TODO: Update `product-facts.md` chunk `[KB-02]` to reflect Pro + Enterprise availability and retirement of `ESC-99` before running the final validator.]
 
-<!-- approved=true -->
+
+
+- [TODO: Customer Support release facts live in the KB-10 chunk of `product-facts.md`, not KB-02 (which covers Forgot password). Before the final validator runs, (1) add a sourced metric for the 65% deflection figure to KB-10, or remove the figure; the figure is not in `product-facts.md` today. (2) Add Pro + Enterprise availability and the retirement of the ESC-99 canned response to KB-10, once confirmed by product.]

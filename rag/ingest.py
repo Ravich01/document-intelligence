@@ -4,6 +4,7 @@
 Chunk IDs have the form <file-stem>#<n> and match the [C:...] citations the Drafter writes.
 Run: python rag/ingest.py
 """
+import hashlib
 import json
 import re
 import sys
@@ -59,9 +60,14 @@ def split_long(text):
 
 def build():
     chunks = []
+    # sha256 per source file, so the guardrail monitor can tell when the index
+    # was built from KB text that has since changed.
+    sources = {}
     for path in sorted(KB_DIR.glob("*.md")):
         n = 0
-        for heading, body in split_sections(path.read_text(encoding="utf-8")):
+        raw = path.read_bytes()
+        sources[path.name] = hashlib.sha256(raw).hexdigest()
+        for heading, body in split_sections(raw.decode("utf-8")):
             for piece in split_long(body):
                 n += 1
                 tokens = tokenize(piece)
@@ -77,7 +83,13 @@ def build():
     for c in chunks:
         df.update(c["tf"].keys())
     avg_len = sum(c["len"] for c in chunks) / len(chunks) if chunks else 0.0
-    store = {"n_chunks": len(chunks), "avg_len": avg_len, "df": dict(df), "chunks": chunks}
+    store = {
+        "n_chunks": len(chunks),
+        "avg_len": avg_len,
+        "df": dict(df),
+        "sources": sources,
+        "chunks": chunks,
+    }
     STORE.parent.mkdir(parents=True, exist_ok=True)
     STORE.write_text(json.dumps(store, indent=2), encoding="utf-8")
     return store

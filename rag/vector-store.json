@@ -1,6 +1,6 @@
 {
-  "n_chunks": 23,
-  "avg_len": 76.82608695652173,
+  "n_chunks": 24,
+  "avg_len": 73.625,
   "df": {
     "northwind": 14,
     "app": 9,
@@ -32,8 +32,8 @@
     "covered": 1,
     "support": 5,
     "hub": 3,
-    "supply": 5,
-    "chain": 3,
+    "supply": 6,
+    "chain": 4,
     "retail": 3,
     "pos": 3,
     "sync": 3,
@@ -54,7 +54,7 @@
     "supported": 5,
     "kb-02": 2,
     "customer": 3,
-    "module": 9,
+    "module": 10,
     "prerequisite": 2,
     "active": 3,
     "enterprise": 1,
@@ -304,8 +304,8 @@
     "effect": 1,
     "s": 1,
     "sign-in": 3,
-    "26": 6,
-    "12": 6,
+    "26": 7,
+    "12": 7,
     "synthetic": 1,
     "demo": 1,
     "data": 1,
@@ -867,6 +867,11 @@
     "section": 1,
     "terms": 1,
     "terminology": 1
+  },
+  "sources": {
+    "product-access.md": "3d717f60949f866b3918fd45f80f1b1464a3e791575d9ddc14f5a3157887471d",
+    "product-facts.md": "5530f27039e4005ee7754725ede38de2575765da3e239c55ab332c84923d6950",
+    "style-guide.md": "e56d196357e01c6f2e0461e0ed2b465eb94d4c03681d77b15e090b26e210ef64"
   },
   "chunks": [
     {
@@ -1499,7 +1504,7 @@
       "id": "product-facts#8",
       "source": "product-facts.md",
       "heading": "Admin Staff Module 26.12",
-      "text": "## Admin Staff Module 26.12\nSource: `consolidcomplete.html`, Northwind Admin Staff Module 26.12 Release Notes.\n- Added dark mode option in admin system settings (All users). Action: None.\n- Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes (IT administrators). Action: Connect HRIS directory sync in Identity Settings.\n- Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy (Office administrators). Action: None.\n- Faster sign in on slow networks (Mobile users). Action: None.\n- Dashboard loads 40% faster for large teams (Team admins). Action: None.\n- Improved search relevance (All users). Action: None.\n- Centralized audit log viewer supports filtering user sign in events, permission escalations, and configuration edits by IP address and date range (Security administrators). Action: None.\n- Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles (HR administrators). Action: None.\n- Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed (System administrators). Action: Set inactivity threshold in License Management.\n- Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking (Facilities coordinators). Action: None.\n- Fixed dashboard not saving preferences (All users). Action: None.\n- Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs (IT administrators). Action: None.\n- Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes (HR administrators). Action: None.\n- Fixed custom email notification templates reverting to default branding after system maintenance updates (System administrators). Action: None.\n- Known issue: Notifications may arrive up to 5 minutes late on Android (Android users). Action: Check notification settings after update.\n\n<!-- KB-08 -->",
+      "text": "## Admin Staff Module 26.12\n\nSource: `consolidcomplete.html`, Northwind Admin Staff Module 26.12 Release Notes.\n- Added dark mode option in admin system settings (All users). Action: None.\n- Automated employee onboarding and offboarding workflows provision SSO accounts, assign module licenses, and revoke API tokens based on HR directory status changes (IT administrators). Action: Connect HRIS directory sync in Identity Settings.\n- Visitor management and desk-booking portal lets office coordinators issue temporary building badges and track daily workspace occupancy (Office administrators). Action: None.\n- Faster sign in on slow networks (Mobile users). Action: None.\n- Dashboard loads 40% faster for large teams (Team admins). Action: None.\n- Improved search relevance (All users). Action: None.\n- Centralized audit log viewer supports filtering user sign in events, permission escalations, and configuration edits by IP address and date range (Security administrators). Action: None.\n- Bulk user import wizard validates email uniqueness, department codes, and manager hierarchies before creating staff profiles (HR administrators). Action: None.\n- Automated license utilization alerts notify department heads when inactive user seats exceed 30 days so unused licenses can be reclaimed (System administrators). Action: Set inactivity threshold in License Management.\n- Facility maintenance ticketing routes IT hardware, HVAC, and office supply requests to designated vendor queues with SLA tracking (Facilities coordinators). Action: None.\n- Fixed dashboard not saving preferences (All users). Action: None.\n- Fixed an issue where SAML 2.0 single sign-on sessions expired prematurely when users switched between sub-modules in separate browser tabs (IT administrators). Action: None.\n- Resolved CSV export formatting errors that dropped leading zeros from employee badge IDs and cost-center codes (HR administrators). Action: None.\n- Fixed custom email notification templates reverting to default branding after system maintenance updates (System administrators). Action: None.\n- Known issue: Notifications may arrive up to 5 minutes late on Android (Android users). Action: Check notification settings after update.\n\n<!-- KB-08 -->",
       "tf": {
         "admin": 3,
         "staff": 3,
@@ -1692,7 +1697,7 @@
       "id": "product-facts#9",
       "source": "product-facts.md",
       "heading": "Retail Module 26.12",
-      "text": "## Retail Module 26.12\nSource: `consolidcomplete.html`, Northwind Retail Module 26.12 Release Notes.\n- Added scheduled exports (Team admins). Action: None.\n- Sign in now remembers device for 30 days (All users). Action: None.\n- Fixed incorrect time zone on weekly reports (Analysts). Action: None.\n- Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment (Store associates). Action: Enable Ship-to-Home Routing in Store Fulfillment Settings.\n- Breaking change: Removed legacy v1 export API; use the v2 export endpoint instead (Integration developers). Action: Migrate to v2 export endpoint before upgrading.\n\n<!-- KB-09 -->",
+      "text": "## Retail Module 26.12\n\nSource: `consolidcomplete.html`, Northwind Retail Module 26.12 Release Notes.\n- Added scheduled exports (Team admins). Action: None.\n- Sign in now remembers device for 30 days (All users). Action: None.\n- Fixed incorrect time zone on weekly reports (Analysts). Action: None.\n- Endless-aisle kiosk mode allows out-of-stock sizes or colors to be ordered at the register with free ship-to-home fulfillment (Store associates). Action: Enable Ship-to-Home Routing in Store Fulfillment Settings.\n- Breaking change: Removed legacy v1 export API; use the v2 export endpoint instead (Integration developers). Action: Migrate to v2 export endpoint before upgrading.\n\n<!-- KB-09 -->",
       "tf": {
         "retail": 2,
         "module": 2,
@@ -1767,7 +1772,7 @@
       "id": "product-facts#10",
       "source": "product-facts.md",
       "heading": "Finance Module 26.12",
-      "text": "## Finance Module 26.12\nSource: `consolidcomplete.html`, Northwind Finance Module 26.12 Release Notes.\n- ASC 606 and IFRS 15 revenue recognition engine automates deferred revenue amortization schedules for multi-year subscription contracts (Revenue accountants). Action: None.\n- Real-time cash flow forecasting dashboard models 13-week liquidity projections using open receivables, scheduled payables, and payroll commitments (Financial planners). Action: None.\n- Accounts receivable dunning workflows allow customizable escalation cadences and automated payment link generation based on customer risk scores (Accounts receivable specialists). Action: None.\n- General ledger journal entry bulk uploader validates balanced debit and credit totals and active account codes prior to posting (Staff accountants). Action: None.\n- Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts (Finance controllers). Action: None.\n- Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses (Treasury analysts). Action: None.\n- Known issue: Audit trail export may truncate user approval timestamps for journal entries exceeding 200 line items (Finance administrators). Action: None.\n\n<!-- KB-10 -->",
+      "text": "## Finance Module 26.12\n\nSource: `consolidcomplete.html`, Northwind Finance Module 26.12 Release Notes.\n- ASC 606 and IFRS 15 revenue recognition engine automates deferred revenue amortization schedules for multi-year subscription contracts (Revenue accountants). Action: None.\n- Real-time cash flow forecasting dashboard models 13-week liquidity projections using open receivables, scheduled payables, and payroll commitments (Financial planners). Action: None.\n- Accounts receivable dunning workflows allow customizable escalation cadences and automated payment link generation based on customer risk scores (Accounts receivable specialists). Action: None.\n- General ledger journal entry bulk uploader validates balanced debit and credit totals and active account codes prior to posting (Staff accountants). Action: None.\n- Month-end close checklist tracks sub-ledger lock dependencies across accounts receivable, accounts payable, and fixed assets with automated sign-off alerts (Finance controllers). Action: None.\n- Fixed duplicate ACH payment batch submissions when a treasury approver clicked Submit twice during slow gateway responses (Treasury analysts). Action: None.\n- Known issue: Audit trail export may truncate user approval timestamps for journal entries exceeding 200 line items (Finance administrators). Action: None.\n\n<!-- KB-10 -->",
       "tf": {
         "finance": 4,
         "module": 2,
@@ -1901,7 +1906,7 @@
       "id": "product-facts#11",
       "source": "product-facts.md",
       "heading": "Customer Support Module 26.12",
-      "text": "## Customer Support Module 26.12\nSource: `consolidcomplete.html`, Northwind Customer Support Module 26.12 Release Notes.\n- AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue (Support agents). Action: None.\n- Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline (Support agents). Action: None.\n- New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket (Support administrators). Action: Enable the Knowledge Base widget in Portal Settings.\n- Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation (Support agents). Action: None.\n- SLA countdown timer now pauses automatically when a ticket status is set to Awaiting Customer Response and resumes upon reply (Support agents). Action: None.\n- Canned response templates support dynamic customer variables such as account tier, open order ID, and regional support hours (Support agents). Action: None.\n- CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure (Support administrators). Action: Configure the CSAT delay timer in Notification Settings.\n- Agent collision detection displays a live banner when two agents open or type in the same customer ticket simultaneously (Support agents). Action: None.\n- Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages (Support agents). Action: None.\n- Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients (Support agents). Action: None.\n- Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues (Support administrators). Action: None.\n- Fixed filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records (Support agents). Action: None.\n\n<!-- KB-11 -->",
+      "text": "## Customer Support Module 26.12\n\nSource: `consolidcomplete.html`, Northwind Customer Support Module 26.12 Release Notes.\n- AI-assisted ticket routing automatically classifies incoming customer emails by urgency and assigns them to the right tier-1 or tier-2 queue (Support agents). Action: None.\n- Added multi-channel conversation merging so agents can combine live chat, email, and phone logs from the same customer into one timeline (Support agents). Action: None.\n- New self-service Knowledge Base widget allows customers to search troubleshooting articles directly inside the support portal before submitting a ticket (Support administrators). Action: Enable the Knowledge Base widget in Portal Settings.\n- Added real-time sentiment analysis indicators on incoming chat transcripts to flag frustrated customers for priority supervisor escalation (Support agents). Action: None.\n- SLA countdown timer now pauses automatically when a ticket status is set to Awaiting Customer Response and resumes upon reply (Support agents). Action: None.\n- Canned response templates support dynamic customer variables such as account tier, open order ID, and regional support hours (Support agents). Action: None.\n- CSAT survey triggers can be configured to send after a custom delay window rather than immediately upon ticket closure (Support administrators). Action: Configure the CSAT delay timer in Notification Settings.\n- Agent collision detection displays a live banner when two agents open or type in the same customer ticket simultaneously (Support agents). Action: None.\n- Added automatic language detection and inline machine translation for incoming customer chat and email messages across 25 supported languages (Support agents). Action: None.\n- Fixed an issue where inline screenshots pasted into ticket replies failed to render for customers using desktop email clients (Support agents). Action: None.\n- Resolved duplicate webhook notifications triggered when a support supervisor reassigned a ticket across regional queues (Support administrators). Action: None.\n- Fixed filter pagination on the Escalated Tickets dashboard when viewing more than 500 open records (Support agents). Action: None.\n\n<!-- KB-11 -->",
       "tf": {
         "customer": 8,
         "support": 18,
@@ -2067,17 +2072,31 @@
       "id": "product-facts#12",
       "source": "product-facts.md",
       "heading": "Supply Chain Module 26.12",
-      "text": "## Supply Chain Module 26.12\nSource: `consolidcomplete.html`, Northwind Supply Chain Module 26.12 Release Notes.\n- Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan (Logistics coordinators). Action: None.\n- Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers (Procurement specialists). Action: None.\n- Purchase order discrepancy resolver highlights quantity and unit-price mismatches between ASN manifests and warehouse receiving logs (Warehouse operators). Action: None.\n- Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch (Trade compliance specialists). Action: Enable HS Code Pre-Check in Compliance Settings.\n- Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs (Inventory planners). Action: None.\n- Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim (Warehouse operators). Action: Configure default carrier return accounts in Warehouse Settings.\n- Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes (Inventory planners). Action: Review and update lead-time buffers in Inventory Rules.\n- Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates (Logistics coordinators). Action: None.\n- Lot traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds (Quality assurance teams). Action: None.\n- Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration (Logistics coordinators). Action: Configure carrier free-time thresholds in Freight Rules.\n- Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD (Procurement specialists). Action: None.\n- Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map (Logistics coordinators). Action: None.\n- Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers (Logistics coordinators). Action: None.\n- Fixed an issue where split shipments across multiple containers showed partial fulfillment as closed in the vendor portal (Logistics coordinators). Action: None.\n- Resolved EDI 856 parsing failures when supplier tracking numbers contained alphanumeric prefixes (Supply chain administrators). Action: None.\n- Fixed inventory allocation locks that remained active after a backordered transfer request was canceled (Inventory planners). Action: None.\n- Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches (Warehouse operators). Action: None.\n- Known issue: Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations (Inventory planners). Action: None.",
+      "text": "## Supply Chain Module 26.12",
       "tf": {
-        "supply": 3,
-        "chain": 3,
-        "module": 2,
-        "26": 2,
-        "12": 2,
+        "supply": 1,
+        "chain": 1,
+        "module": 1,
+        "26": 1,
+        "12": 1
+      },
+      "len": 5
+    },
+    {
+      "id": "product-facts#13",
+      "source": "product-facts.md",
+      "heading": "Supply Chain Module 26.12",
+      "text": "Source: `consolidcomplete.html`, Northwind Supply Chain Module 26.12 Release Notes.\n- Real-time carrier exception alerts notify logistics coordinators when a shipment is delayed at customs or misses a scheduled hub scan (Logistics coordinators). Action: None.\n- Added vendor SLA scorecard view to track on-time delivery rates, ASN accuracy, and defect claims across suppliers (Procurement specialists). Action: None.\n- Purchase order discrepancy resolver highlights quantity and unit-price mismatches between ASN manifests and warehouse receiving logs (Warehouse operators). Action: None.\n- Automated customs HS code validation flags missing commercial invoice fields and tariff mismatches before cross-border dispatch (Trade compliance specialists). Action: Enable HS Code Pre-Check in Compliance Settings.\n- Demand forecasting engine incorporates promotional lift overrides and regional holiday calendars for SKU replenishment runs (Inventory planners). Action: None.\n- Automated RMA and reverse-logistics label generation allows warehouse teams to issue return shipping labels directly from a damaged-goods claim (Warehouse operators). Action: Configure default carrier return accounts in Warehouse Settings.\n- Safety stock threshold alerts now factor in regional transit lead times and seasonal demand spikes (Inventory planners). Action: Review and update lead-time buffers in Inventory Rules.\n- Bulk CSV import for freight rate cards validates currency codes and weight brackets before committing updates (Logistics coordinators). Action: None.\n- Lot traceability search now resolves backward and forward batch genealogy across raw materials, sub-assemblies, and finished goods in under 3 seconds (Quality assurance teams). Action: None.\n- Demurrage and detention cost estimator calculates daily container storage penalties 48 hours prior to free-time expiration (Logistics coordinators). Action: Configure carrier free-time thresholds in Freight Rules.\n- Resolved currency conversion rounding errors on multi-leg air freight invoices billed in EUR and settled in USD (Procurement specialists). Action: None.\n- Fixed duplicate carrier webhook status updates that caused delivered pallets to revert to In Transit on the Control Tower map (Logistics coordinators). Action: None.\n- Added automated carbon footprint calculation per shipment leg to track Scope 3 emissions across ocean, air, and road carriers (Logistics coordinators). Action: None.\n- Fixed an issue where split shipments across multiple containers showed partial fulfillment as closed in the vendor portal (Logistics coordinators). Action: None.\n- Resolved EDI 856 parsing failures when supplier tracking numbers contained alphanumeric prefixes (Supply chain administrators). Action: None.\n- Fixed inventory allocation locks that remained active after a backordered transfer request was canceled (Inventory planners). Action: None.\n- Fixed unit-of-measure conversion mismatches when supplier Advance Shipping Notices listed cartons instead of individual eaches (Warehouse operators). Action: None.\n- Known issue: Dead-stock ageing reports excluding quarantined inventory held in bonded storage locations (Inventory planners). Action: None.",
+      "tf": {
         "source": 1,
         "consolidcomplete": 1,
         "html": 1,
         "northwind": 1,
+        "supply": 2,
+        "chain": 2,
+        "module": 1,
+        "26": 1,
+        "12": 1,
         "release": 1,
         "notes": 1,
         "real-time": 1,
@@ -2319,7 +2338,7 @@
         "bonded": 1,
         "locations": 1
       },
-      "len": 366
+      "len": 361
     },
     {
       "id": "style-guide#1",

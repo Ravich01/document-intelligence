@@ -26,8 +26,6 @@ Competitor names, capabilities, and pricing: [MISSING INFO - NEED HUMAN]
 
 Competitor sources and verified facts: [MISSING INFO - NEED HUMAN]
 
-
-
 # Competitive battlecard: Escalate a Northwind Support Hub ticket
 
 Version: 1.0

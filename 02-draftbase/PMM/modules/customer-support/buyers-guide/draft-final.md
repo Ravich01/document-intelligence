@@ -22,8 +22,6 @@ An active Enterprise SLA tier is required to escalate a ticket to Tier 2 Enginee
 
 Buyer trial, contact, and purchase path: [MISSING INFO - NEED HUMAN]
 
-
-
 # Buyer's guide: Escalate a Northwind Support Hub ticket
 
 Version: 1.0

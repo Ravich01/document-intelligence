@@ -9,6 +9,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from mcp.server.fastmcp import FastMCP  # noqa: E402
+from guardrail_monitor import run_monitor  # noqa: E402
 from validate_core import (  # noqa: E402
     check_terminology_file,
     validate_dita_file,
@@ -41,6 +42,12 @@ def check_terminology(text_path: str) -> dict:
 def verify_claims(draft_path: str, kb_path: str = "") -> dict:
     """Check that every number, role ID, and template code in a draft is cited with [KB-NN] and appears in that chunk."""
     return verify_claims_file(draft_path, kb_path or None)
+
+
+@mcp.tool()
+def monitor_guardrails(draft_paths: list[str]) -> dict:
+    """Guardrail check for agent output. Fails if the RAG index is older than the KB, or if a draft states a claim that no KB chunk contains (ahead_of_kb)."""
+    return run_monitor(draft_paths)
 
 
 if __name__ == "__main__":

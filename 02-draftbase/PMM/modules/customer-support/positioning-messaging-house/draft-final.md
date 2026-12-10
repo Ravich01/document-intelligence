@@ -25,8 +25,6 @@ An active Enterprise SLA tier is required to escalate a ticket to Tier 2 Enginee
 
 Pricing, competitor, and performance claims not supported by these facts: [MISSING INFO - NEED HUMAN]
 
-
-
 # Positioning and messaging house: Escalate a Northwind Support Hub ticket
 
 Version: 1.0
